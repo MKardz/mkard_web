@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Robot garage</title>
-<meta name="claude:search" content="Interactive prototype of a robot launcher app with a dark graphite look, styled like a handheld game console home screen. A person drags a carousel of project cards with battery icons, where the selected card is larger, adds, renames and edits projects, and opens one through a loading screen with tips to see a see-through grayscale 3D model with failed parts glowing pinkish red, plus diagnostics charts and a sweep test. Works by touch, mouse, keyboard or game controller. Icons open small connection, notification and settings panels, and a photo can be set as the background of the garage, loading screen and project menu, and card color, transparency, artwork and order can be changed. Opens with a short animated logo splash. Uses sample data.">
+<meta name="claude:search" content="Interactive prototype of a robot launcher app with a dark graphite look, styled like a handheld game console home screen. A person drags a carousel of project cards with battery icons, where the selected card is larger, adds, renames and edits projects, and opens one through a loading screen with tips to see a see-through grayscale 3D model with failed parts glowing pinkish red, plus diagnostics charts and a sweep test. A Config tab shows each part's settings, glowing orange on the model, and breathing while they are edited. A Drive tab shows the car from above with turning wheels, path lines, speed and a stop button. Works by touch, mouse, keyboard or game controller. Icons open small connection, notification and settings panels, and a photo can be set as the background of the garage, loading screen and project menu, and card color, transparency, artwork and order can be changed. Opens with a short animated logo splash. Uses sample data.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MKARD">
@@ -111,7 +111,7 @@ if(on)document.getElementById('splash').classList.add('play')}
 <div id="pill"><span id="clock"></span><svg id="pad" viewBox="0 0 24 24" role="img" aria-label="No controller"><path d="M7 7h10a5 5 0 0 1 5 6l-.6 3a2.3 2.3 0 0 1-4 .9L15.500 15h-7l-1.900 1.900a2.300 2.300 0 0 1-4-.9L2 13a5 5 0 0 1 5-6zM8 9.500v3M6.500 11h3M16 10.500v0M17.500 12v0"/></svg><button id="wifi" aria-label="Connection" aria-haspopup="dialog" aria-expanded="false" aria-controls="pop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a13 13 0 0 1 18 0M6.500 13.500a8 8 0 0 1 11 0M10 17a3 3 0 0 1 4 0"/></svg></button><button id="bell" aria-haspopup="dialog" aria-expanded="false" aria-controls="pop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 1.500h-15zM10 20.500a2.200 2.200 0 0 0 4 0"/></svg><b id="cnt" hidden></b></button><button id="gear" aria-label="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="pop"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path id="cog"/></svg></button></div>
 <style>
 #pill button{position:relative;width:40px;padding:0;margin:-5px 0;display:grid;place-items:center;border-radius:14px}#pill button[aria-expanded=true]{background:rgba(255,255,255,.18)}
-#pill{padding-right:5px}#pill #wifi{margin-left:-8px;margin-right:-6px}#pill #bell{margin-left:-6px}#pill #gear{margin-left:-8px}#pill.in #clock{display:none}
+#pill{padding-right:5px}#pill #wifi{margin-left:-8px;margin-right:-6px}#pill #bell{margin-left:-6px}#pill #gear{margin-left:-8px}
 #cnt{position:absolute;right:2px;top:5px;min-width:17px;height:17px;border-radius:9px;background:var(--bad);color:#26060d;font-size:12px;line-height:17px;font-weight:700;text-align:center}
 #pop{position:absolute;right:calc(20px + var(--sr));top:calc(62px + var(--st));width:min(360px,calc(100% - 40px));max-height:calc(100% - 76px - var(--st) - var(--sb));overflow-y:auto;background:#2b2b2d;border-radius:20px;padding:18px 20px 12px;z-index:4;box-shadow:0 14px 40px rgba(0,0,0,.5);transform-origin:85% 0;animation:pop .16s ease-out}
 @keyframes pop{from{opacity:0;transform:scale(.94)}}
@@ -150,32 +150,58 @@ if(on)document.getElementById('splash').classList.add('play')}
 #bar h1{font-size:20px;margin-right:10px;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
 #tabs{display:flex;align-items:center;gap:4px}#tabs button{color:var(--mute);font-weight:500;border-radius:22px}#tabs [aria-current=page]{color:#161518;background:#fff}
 #tabs button i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--bad);margin-left:7px;vertical-align:1px}
-#scene{position:absolute;right:210px;top:8px;background:rgba(0,0,0,.35);border:0;border-radius:22px;padding:0 12px;font-size:16px;max-width:190px}
 #call{position:absolute;left:20px;top:72px;background:var(--bad);color:#26060d;border-radius:12px;padding:8px 14px;text-align:left;line-height:1.25}#call b{display:block;font-weight:600}
 #sheet{position:absolute;right:20px;top:72px;bottom:20px;width:270px;background:var(--panel);border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:center;overflow-y:auto;pointer-events:auto}
 #sheet h2{font-size:24px}#sheet .main{width:100%;flex:none}
+.mid{margin-top:8px;overflow-y:auto;scrollbar-width:none;flex:0 1 auto;-webkit-mask-image:linear-gradient(#000 calc(100% - 14px),transparent);mask-image:linear-gradient(#000 calc(100% - 14px),transparent)}.mid .stats{margin:5px 0 14px}.pad #dtl .ch{display:none}@media(min-width:641px){#sheet:has(.mid){width:300px}}#sheet:has(.mid){justify-content:flex-start;overflow:hidden;padding:18px}
+#det{border-top:1px solid var(--line);padding:9px 0 14px}#det>p:first-child{font-size:15px}.ln{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}.ln:first-of-type{margin-top:8px}.ln span:first-child{color:var(--mute);flex:none}.ln span:last-child{text-align:right;font-weight:500}
+.acts{display:flex;gap:8px;margin-top:auto;padding-top:10px;flex:none}#dtl{flex:1 1 0;border-radius:22px;background:rgba(255,255,255,.12);font-weight:600;padding:0 8px;display:flex;align-items:center;justify-content:center;gap:7px}#sheet .acts .main{flex:1.25 1 0;width:auto;padding:0 8px;gap:7px}.ch{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}[aria-expanded=true]>.ch{transform:rotate(180deg)}
+:root{--org:#ff9a3d}#diag.flt{--org:#ff6a4d}
+#parts .org{background:var(--org)!important;color:#2b1300!important;font-weight:600}
+.chd{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:8px;background:#17161a;margin:-22px -22px 0;padding:16px 22px 10px;border-radius:18px 18px 0 0}.chd>div{flex:1}#body .chd h2{font-size:24px}.chd .state{font-size:15px}.chd .state.o,.chd .state .o{color:var(--org)}
+.chd button{flex:none}.alt2{border-radius:22px;background:rgba(255,255,255,.12);font-weight:600;padding:0 16px}#body:has(.chd){gap:6px}
+.cr{border-top:1px solid var(--line);padding:10px 0}.cr>div:first-child,.cr>label:first-child{display:flex;justify-content:space-between;gap:14px;align-items:baseline}.cr span{color:var(--mute)}.cr b{font-weight:600;text-align:right}
+.cr input[type=range]{width:100%;height:38px;margin:2px 0 -6px;accent-color:var(--org);touch-action:pan-y}.cho{display:flex;gap:6px;margin-top:9px}.cho button{flex:1;padding:0 6px;border-radius:12px;background:rgba(255,255,255,.1);font-weight:500}.cho [aria-pressed=true]{background:var(--org);color:#2b1300;font-weight:600}
+.cr.sw2{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left}.cr.sw2[aria-checked=true]>.tg{background:var(--org)}
+.askb{border:1.5px solid var(--org);border-radius:14px;padding:12px 14px;margin:4px 0 10px}.askb p{font-weight:600;margin-bottom:9px}.askb div{display:flex;gap:8px;flex-wrap:wrap}
 .state{color:var(--mute);font-weight:500;margin-top:3px}.state.bad{color:var(--bad)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.stats .num{font-size:22px;display:block}
 #sheet .stats{grid-template-columns:1fr 1fr}
-@media(max-width:1000px){#scene{right:20px;top:auto;bottom:20px;right:310px}}
-@media(max-width:640px){#pill.in{display:none}#bar{padding:0 12px 0 4px}#bar h1,#tabs .key{display:none}#tabs{margin-left:auto}#sheet{left:12px;right:12px;top:auto;bottom:12px;width:auto}#sheet .stats{grid-template-columns:repeat(3,minmax(0,1fr))}#scene{top:70px;bottom:auto;right:12px;max-width:44vw}#call{left:12px}}
+@media(max-width:640px){#pill.in{display:none}#bar{padding:0 12px 0 4px}#bar h1,#tabs .key{display:none}#tabs{margin-left:auto}#sheet{left:12px;right:12px;top:auto;bottom:12px;width:auto}#sheet .stats{grid-template-columns:repeat(3,minmax(0,1fr))}#sheet:has(.mid){max-height:56%}#tabs button{white-space:nowrap}.chd{margin:-18px -16px 0;padding:14px 16px 10px}#body .chd h2{font-size:21px}.chd button{padding:0 13px}#proj.cfgv #diag{top:300px;background:none;padding-bottom:16px}#tabs button{font-size:15px}#call{left:12px}}
 </style>
 <section id="proj" aria-label="Project" hidden>
-<div id="bar"><button id="back"><span class="key">B</span><svg class="chev" viewBox="0 0 12 16" aria-hidden="true"><path d="M9 2L3 8l6 6"/></svg> Garage</button><h1 id="pname"></h1><div id="tabs"><span class="key">LB</span><button id="n-over">Overview</button><button id="n-diag">Diagnostics</button><span class="key">RB</span></div></div>
-<select id="scene" aria-label="Simulated condition"><option value="jam">Servo jammed</option><option value="plug">Servo unplugged</option><option value="hot">Motor overheating</option><option value="ok">All healthy</option></select>
+<div id="bar"><button id="back" aria-label="Back to garage"><span class="key">B</span><svg class="chev" viewBox="0 0 12 16" aria-hidden="true"><path d="M9 2L3 8l6 6"/></svg><span class="gw"> Garage</span></button><h1 id="pname"></h1><div id="tabs"><span class="key">LB</span><button id="n-drive">Drive</button><button id="n-over">Overview</button><button id="n-diag">Diagnostics</button><button id="n-cfg">Config</button><span class="key">RB</span></div></div>
 <button id="call" hidden></button><div id="sheet" aria-live="polite"></div>
 
 <style>
 #diag{position:absolute;right:0;top:60px;bottom:0;width:62%;overflow-y:auto;padding:0 28px 32px 8px;pointer-events:auto}
 #parts{display:flex;gap:4px;overflow-x:auto;padding:6px 0 10px;scrollbar-width:none}
 #parts button{flex:none;color:var(--mute);border-radius:22px;font-weight:500}#parts [aria-pressed=true]{background:rgba(255,255,255,.14);color:#fff}#parts .bad{color:var(--bad)!important}
+#temp{margin-top:12px;border:1.5px dashed rgba(255,255,255,.28);border-radius:18px;padding:16px 22px 18px}#temp h3{font-size:17px;display:flex;align-items:center;gap:10px;margin-bottom:4px}#temp h3 span{font-size:13px;font-weight:500;background:rgba(255,255,255,.14);border-radius:10px;padding:3px 9px}
+#scene{width:100%;max-width:320px;margin-top:12px;background:#2f2e33;border:0;border-radius:12px;padding:0 12px;font-size:16px}
 #body{display:grid;gap:26px;background:var(--panel);border-radius:18px;padding:22px}
 #body h2{font-size:32px}#body h3{font-size:19px;margin-bottom:8px}#body .say{font-size:18px;margin-top:6px;max-width:44ch}
 .chart{height:170px;width:100%;display:block}.chart text{font:500 13px Figtree,sans-serif}
 ol{margin:0;padding:0;list-style:none}ol li{padding:12px 0;border-top:1px solid var(--line)}ol b{display:block;font-weight:600}#res{margin-top:12px}
 @media(max-width:640px){#diag{width:100%;padding:0 12px 24px;background:#161518}#body{padding:18px 16px}}
 </style>
-<div id="diag" hidden><div id="parts" role="group" aria-label="Parts"></div><div id="body"></div></div>
+<style>
+#drive{position:absolute;inset:0}#dpad{position:absolute;inset:60px 0 0;pointer-events:auto;touch-action:none}
+#dspd{position:absolute;left:32px;top:84px}#dspd b{display:block;font-weight:600;font-size:clamp(64px,10.500vw,112px);line-height:.9;letter-spacing:-.03em}
+#dthr{position:absolute;left:32px;top:calc(84px + clamp(64px,10.500vw,112px) + 34px);width:180px}#dthr div{height:7px;border-radius:4px;background:rgba(255,255,255,.18);margin-top:7px;overflow:hidden}#dthr i{display:block;height:100%;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
+#dgear{position:absolute;left:32px;bottom:24px;display:flex;gap:6px}#dgear button{width:44px;padding:0;border-radius:12px;background:rgba(255,255,255,.1);color:var(--mute);font-weight:600}#dgear [aria-pressed=true]{background:#fff;color:#161518}
+#dst{position:absolute;right:28px;top:76px;width:190px}#dst div{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-top:1px solid var(--line)}#dst div:first-child{border:0}#dst b{font-weight:600;font-size:19px}#dst i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#96969b;margin-right:7px}#dst.ok i{background:#c8f031}
+#dgo{position:absolute;right:28px;bottom:24px;width:190px;height:60px;border-radius:18px;background:#fff;color:#161518;font-weight:600;font-size:21px;display:flex;align-items:center;justify-content:center;gap:10px}#dgo .key{background:#161518;color:#fff}#dgo:disabled{background:rgba(255,255,255,.12);color:var(--mute);cursor:default}
+#dmsg{position:absolute;left:50%;top:64px;transform:translateX(-50%);font-weight:600;font-size:16px;white-space:nowrap;padding:5px 13px;border-radius:14px;background:rgba(27,27,28,.7)}#dmsg.bad{background:var(--bad);color:#26060d}
+.stk{position:absolute;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:50%;border:2px solid rgba(255,255,255,.4);pointer-events:none}.stk i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(255,255,255,.85)}
+@media(max-width:640px){.gw{display:none}#back{min-width:44px}#back .chev{margin:0}#tabs button{padding:0 8px}#dspd,#dthr,#dgear{left:20px}#dspd{top:112px}#dthr{top:212px;width:130px}#dst{right:20px;top:104px;width:166px}#dst b{font-size:17px}#dgo{right:20px;width:170px}}
+</style>
+<div id="drive" hidden><div id="dpad"></div><div id="dspd"><b>0.0</b><span class="small">mph</span></div><div id="dthr"><span class="small">Throttle</span><div><i></i></div></div>
+<div id="dst"><div><span class="small">Link</span><span><i></i><b id="d-l"></b></span></div><div><span class="small">Battery</span><b id="d-b"></b></div><div><span class="small">Motor</span><b id="d-m"></b></div><div><span class="small">Steering</span><b id="d-s"></b></div></div>
+<div id="dmsg" role="status"></div><div class="stk" id="stk1" hidden><i></i></div><div class="stk" id="stk2" hidden><i></i></div>
+<div id="dgear" role="group" aria-label="Gear"><button data-g="-1" aria-label="Reverse">R</button><button data-g="0" aria-label="Neutral">N</button><button data-g="1" aria-label="Drive">D</button></div><button id="dgo"></button></div>
+<div id="diag" hidden><div id="parts" role="group" aria-label="Parts"></div><div id="body"></div>
+<div id="temp"><h3>Simulated condition <span>Temporary</span></h3><p class="small">For testing the design until a real robot is connected. It changes what the car reports on every tab.</p><select id="scene" aria-label="Simulated condition"><option value="jam">Servo jammed</option><option value="plug">Servo unplugged</option><option value="hot">Motor overheating</option><option value="ok">All healthy</option></select></div></div>
 </section>
 <style>
 #load{position:absolute;inset:0;z-index:6;background:#0e0e0e;font-family:Helvetica,Arial,sans-serif;font-weight:700;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
@@ -191,6 +217,7 @@ ol{margin:0;padding:0;list-style:none}ol li{padding:12px 0;border-top:1px solid 
 #lpc{font-size:clamp(36px,4.800vw,70px);line-height:1}#ltrk{height:clamp(5px,.650vw,9px);border-radius:9px;background:#303030;overflow:hidden;margin:7px 0 9px}#ltrk i{display:block;height:100%;width:100%;border-radius:9px;background:#fff;transform:translateX(-100%)}#lmsg{font-size:clamp(15px,1.900vw,27px);white-space:nowrap}
 #lcan{position:absolute;left:calc(var(--mx) - 12px);bottom:calc(var(--my) - 10px + var(--sb));color:#b9b9bd;font:500 15px Figtree,sans-serif}
 @media(max-width:640px){#load{--mx:20px;--my:20px}#lid{max-width:56%}#ltip{top:30%;max-width:calc(100% - 40px)}#ltip h2{font-size:27px}#ltip p{font-size:17px;margin-left:4px}#lbar{bottom:130px;width:calc(100% - 40px)}#lpc{font-size:52px}#lmsg{font-size:18px}}
+@media(min-width:641px) and (max-width:1000px){#bar h1{max-width:min(98px,11.6vw)}.pad #bar h1{max-width:min(72px,8.5vw)}.pad .gw{display:none}#tabs button{padding:0 10px}}
 </style>
 <div id="load" role="dialog" aria-label="Loading project" aria-hidden="true"><div id="lbg"></div><img src="logo.png" alt="MKARD" width="720" height="226"><div id="lid"><div id="lname"></div><div id="lst"><i></i><span></span></div></div>
 <div id="ltip"><h2></h2><p></p></div>
@@ -285,7 +312,7 @@ function chart(el,c){
 }
 const stats=a=>`<div class="stats">${a.map(([k,v])=>`<div><span class="num">${v}</span><span class="small">${k}</span></div>`).join('')}</div>`;
 
-$('wash').innerHTML='<div style="background:radial-gradient(ellipse 46% 60% at 70% 38%,#3a3a3c,#1f1f1f)"></div><div style="background:radial-gradient(ellipse 60% 80% at 42% 50%,#444147,#1b1b1c)"></div>';
+$('wash').innerHTML='<div style="background:#1f1f1f"></div><div style="background:#1f1f1f"></div>';
 const WARN='<svg viewBox="0 0 22 20" role="img" aria-label="Battery problem"><path d="M11 1.500L21 18.500H1z" fill="#fff" stroke="#1f1f1f" stroke-width="2" stroke-linejoin="round"/><path d="M11 7v5.500M11 15.300v.2" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round"/></svg>';
 const cards=()=>{$('row').innerHTML=R.map((b,i)=>`<button data-i="${i}" id="k${i}"><span class="art"><span class="fill"></span><span class="ro"></span><span class="live ${b.off?'':'ok'}" role="img" aria-label="${b.off?'Offline':'Connected'}"></span>${fault(b)?'<span class="dot" role="img" aria-label="1 fault">1</span>':''}${b.warn?`<span class="bat">${WARN}</span>`:b.bat==null?'<span class="bat" role="img" aria-label="No battery reading"></span>':`<span class="bat" role="img" aria-label="Battery ${b.bat}%"><i style="width:${b.bat}%"></i><b>${b.bat}</b></span>`}</span><span class="nm">${esc(b.name)}</span></button>`).join('');
  tint()};
@@ -294,18 +321,86 @@ const CS={all:true,a:{t:0,c:null,m:true},per:{}};
 {const hex=c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c)?c:null,look=x=>({t:Math.max(0,Math.min(100,+x?.t||0)),c:hex(x?.c),m:x?.m!==false});let v;try{v=JSON.parse(localStorage.getItem('garage-cards'))}catch{}
  if(v){CS.all=v.all!==false;CS.a=look(v.a);for(const k in v.per||{})CS.per[k]=look(v.per[k])}}
 const lookOf=b=>CS.all?CS.a:CS.per[b.id]||CS.a;
-const shade=(h,k)=>'rgb('+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*k)).join()+')';
-const tint=()=>R.forEach((b,i)=>{const e=$('k'+i)?.firstChild;if(!e)return;const{t,c,m}=lookOf(b),g=c?[c,shade(c,.62),shade(c,.18)]:b.c;
- e.children[0].style.background=c||b.kind?`radial-gradient(circle at 60% 35%,${g[0]},${g[1]} 55%,${g[2]})`:'#7d7d7d';e.children[0].style.opacity=1-t/100;
+const tint=()=>R.forEach((b,i)=>{const e=$('k'+i)?.firstChild;if(!e)return;const{t,c,m}=lookOf(b),g=c||(b.kind?b.c[0]:'#7d7d7d');
+ e.children[0].style.background=g;e.children[0].style.opacity=1-t/100;
  e.children[1].style.backgroundImage=b.pic&&m?`url(${b.pic})`:'';e.style.boxShadow=t?`inset 0 0 0 1.5px rgba(255,255,255,${(t/100*.35).toFixed(2)})`:''});
 let art=()=>{};
+let detail=false;
+const details=on=>{detail=on;$('dtl').setAttribute('aria-expanded',on);$('det').hidden=!on;const m=$('mid');m.scrollTo({top:on?$('det').offsetTop-m.offsetTop:0,behavior:still?'auto':'smooth'})};
+// Settings for each part: [key, label, type, default, ...]. Ranges add min, max, step, unit. Choices add their options.
+const RG=(k,l,d,min,max,step,u)=>({k,l,d,min,max,step,u}),CH=(k,l,d,...o)=>({k,l,d,o}),SW=(k,l,d)=>({k,l,d,sw:1});
+const SETUP={
+ car:{servo:[RG('trim','Center trim',0,-10,10,1,'°'),RG('left','Left limit',25,10,30,1,'°'),RG('right','Right limit',25,10,30,1,'°'),RG('warn','Warn above',1.2,.5,2.5,.05,' A')],
+  motor:[RG('top','Top speed',12,2,12,1,' mph'),CH('acc','Acceleration','Normal','Gentle','Normal','Quick'),RG('warn','Warn above',85,60,100,1,' °C')],
+  esc:[RG('max','Maximum power',100,20,100,5,'%'),CH('brk','When you let go','Coast','Coast','Brake')],
+  battery:[RG('low','Low battery alert',25,10,50,5,'%'),RG('cut','Stop driving below',6.6,6,7.2,.1,' V')],
+  esp:[RG('fail','Stop motors after losing signal',300,100,1000,50,' ms'),CH('rate','Readings per second','20','10','20','50')],
+  sonar:[SW('on','Slow down near obstacles',true),RG('gap','Start slowing at',50,10,200,10,' cm')]},
+ bot:{weapon:[RG('max','Top speed',80,10,100,5,'%'),CH('spin','Spin-up','Normal','Gentle','Normal','Quick')],
+  left:[RG('max','Top speed',100,20,100,5,'%'),SW('rev','Reverse direction',false)],right:[RG('max','Top speed',100,20,100,5,'%'),SW('rev','Reverse direction',true)],
+  pivot:[RG('crab','Crab-walk angle',90,45,90,1,'°'),RG('trim','Center trim',0,-10,10,1,'°')],
+  battery:[RG('cut','Stop driving below',9.9,9,10.8,.1,' V')],esp:[RG('fail','Stop motors after losing signal',200,100,1000,50,' ms')]},
+ drone:{motors:[RG('warn','Warn above',70,50,90,1,' °C')],fc:[],jetson:[RG('warn','Warn above',85,60,95,1,' °C'),CH('fan','Fan','Auto','Quiet','Auto','Full')],
+  battery:[RG('low','Low battery alert',30,20,50,5,'%')],gps:[RG('sat','Fewest satellites for takeoff',6,6,14,1,'')]}};
+let saved={};try{const v=JSON.parse(localStorage.getItem('garage-config'));if(v&&typeof v==='object')saved=v}catch{}
+const okv=(i,v)=>i.sw?typeof v==='boolean':i.o?i.o.includes(v):typeof v==='number'&&v>=i.min&&v<=i.max;
+const conf=(b,id)=>Object.fromEntries((SETUP[b.kind]?.[id]||[]).map(i=>{const v=saved[b.id]?.[id]?.[i.k];return[i.k,okv(i,v)?v:i.d]}));
+const sv=(i,v)=>i.sw?(v?'On':'Off'):i.o?v:(i.step<1?v.toFixed(i.step<.1?2:1):String(v)).replace('-','−')+i.u;
+// Details in Overview show the saved settings, not a second copy of them
+const LINK={servo:{'Turning range':c=>`−${c.left}° to ${c.right}°`,'Warns above':c=>c.warn.toFixed(2)+' A'},motor:{'Warns above':c=>c.warn+' °C or 12 A'},esp:{'Stops motors after':c=>c.fail+' ms with no signal'},battery:{'Warns below':(c,v)=>c.cut?c.cut.toFixed(2)+' V':v},motors:{'Warns above':c=>c.warn+' °C'},jetson:{'Warns above':c=>c.warn+' °C'},gps:{Needs:c=>c.sat+' or more satellites'}};
+let draft=null,after=null,justSaved=false;
+const dirty=()=>{if(!draft)return false;const c=conf(cur3,sel);return Object.keys(draft).some(k=>draft[k]!==c[k])};
+// Anything that would leave the editor goes through here, so changes are never lost by accident
+const leave=fn=>{if(dirty()){after=fn;config();$('diag').scrollTop=0;$('ak')?.focus({preventScroll:true})}else{draft=null;after=null;justSaved=false;fn()}};
+const saveCfg=()=>{const c=saved[cur3.id]||={};c[sel]={...draft};if(cur3.off)(c.wait||={})[sel]=true;store('garage-config',saved);draft=null;justSaved=true;const f=after;after=null;if(f){justSaved=false;f()}else config()};
+const editCfg=()=>{if(!SETUP[cur3.kind]?.[sel]?.length)return;draft=conf(cur3,sel);justSaved=false;config();$('body').querySelector('[data-c]')?.focus({preventScroll:true})};
+const cancelCfg=()=>{draft=null;after=null;config()};
+function config(){
+ const id=sel||=order()[0],b=cur3,L=SETUP[b.kind]?.[id]||[],c=draft||conf(b,id),wait=saved[b.id]?.wait?.[id],ed=!!draft,flt=fault()?.part===id?fault():null;$('diag').classList.toggle('flt',!!flt);
+ $('parts').innerHTML=order().map(k=>`<button data-k="${k}" class="${k===id?'org':fault()?.part===k?'bad':''}" aria-pressed="${k===id}">${b.P[k].name}</button>`).join('');
+ $('parts').querySelector('[aria-pressed=true]').scrollIntoView({block:'nearest',inline:'nearest'});
+ const st=ed?'Editing, not saved yet':justSaved&&!b.off?'Saved':wait?'Saved here, waiting to send':b.own?'Starting settings':b.off?'Settings from last session':'Current settings';
+ $('body').innerHTML=`<div class="chd"><div><h2>${b.P[id].name}</h2><p class="state ${ed||wait?'o':''}" role="status">${flt?`<span class="o">${flt.short}</span>, `+(ed?'editing':st.charAt(0).toLowerCase()+st.slice(1)):st}</p></div>${!L.length?'':ed?'<button class="alt2" id="c-x"><span class="key">B</span> Cancel</button><button class="main" id="c-s"><span class="key">A</span>Save</button>':'<button class="main" id="c-e"><span class="key">A</span>Edit</button>'}</div>
+ ${after?'<div class="askb" role="alertdialog" aria-label="Unsaved changes"><p>Save your changes first?</p><div><button class="main" id="ak">Save</button><button class="alt2" id="ad">Discard</button><button class="alt2" id="ac">Keep editing</button></div></div>':''}
+ <div>${!L.length?'<p style="padding:10px 0">Flight settings stay in QGroundControl, where PX4 can check them before you fly.</p>':L.map(i=>!ed?`<div class="cr"><div><span>${i.l}</span><b>${sv(i,c[i.k])}</b></div></div>`:i.sw?`<button class="cr sw2" role="switch" data-c="${i.k}" aria-checked="${c[i.k]}"><span>${i.l}</span><span class="tg"></span></button>`:i.o?`<div class="cr"><div><span>${i.l}</span></div><div class="cho" role="group" aria-label="${i.l}">${i.o.map(o=>`<button data-c="${i.k}" data-o="${o}" aria-pressed="${c[i.k]===o}">${o}</button>`).join('')}</div></div>`:`<div class="cr"><label for="r-c-${i.k}"><span>${i.l}</span><b id="v-c-${i.k}">${sv(i,c[i.k])}</b></label><input type="range" id="r-c-${i.k}" data-c="${i.k}" min="${i.min}" max="${i.max}" step="${i.step}" value="${c[i.k]}"></div>`).join('')}
+ ${wait&&!ed?'<p class="small" style="padding-top:8px">This robot is offline. The app will ask before sending these when it reconnects.</p>':''}${ed?'<button class="alt2" id="c-d" style="margin-top:8px">Use default settings</button>':''}</div>`;
+ const on=(i,f)=>{if($(i))$(i).onclick=f};
+ on('c-e',editCfg);on('c-s',saveCfg);on('c-x',()=>{dirty()?leave(cancelCfg):cancelCfg()});on('ak',saveCfg);on('ad',()=>{const f=after;draft=null;after=null;f()});on('ac',()=>{after=null;config()});
+ on('c-d',()=>{draft=Object.fromEntries(L.map(i=>[i.k,i.d]));config()});
+ $('body').querySelectorAll('input[data-c]').forEach(e=>e.oninput=()=>{const i=L.find(x=>x.k===e.dataset.c);draft[i.k]=+(+e.value).toFixed(2);$('v-c-'+i.k).textContent=sv(i,draft[i.k])});
+ $('body').querySelectorAll('button[data-c]').forEach(e=>e.onclick=()=>{const k=e.dataset.c,o=e.dataset.o;draft[k]=o??!draft[k];if(o)e.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===e));else e.setAttribute('aria-checked',draft[k])});
+}
+// Controller and arrow keys while editing: up and down pick a setting, left and right change it
+const nudge=k=>{const E=[...$('body').querySelectorAll('input[data-c],.sw2,.cho [aria-pressed=true]')],i=E.findIndex(e=>e===document.activeElement||(e.dataset.o&&e.parentNode.contains(document.activeElement))),e=E[i];
+ if(k==='up'||k==='down'){const n=E[Math.max(0,Math.min(E.length-1,i+(k==='up'?-1:1)))];n?.focus();n?.scrollIntoView({block:'center'});return}
+ if(!e)return E[0]?.focus();const d=k==='left'?-1:1;if(e.type==='range'){e[d<0?'stepDown':'stepUp']();e.dispatchEvent(new Event('input'))}else if(e.dataset.o){const n=d<0?e.previousElementSibling:e.nextElementSibling;if(n){n.click();n.focus()}}else e.click()};
+// What each part is. First line says what it does, the rest are facts. Sample info until real parts are entered.
+const INFO={
+ car:{servo:['Turns the front wheels left and right.',['Model','MG996R servo'],['Signal pin','GPIO 18'],['Power','5 V servo line'],['Turning range','−25° to 25°'],['Warns above','1.20 A'],['Installed','Nov 3, 2026']],
+  motor:['Spins the rear wheels through the gears.',['Model','550 brushed motor'],['Connects to','Motor driver, output A'],['Top speed','14,000 rpm'],['Warns above','85 °C or 12 A'],['Installed','Nov 3, 2026']],
+  esc:['Controls how much power the motor gets.',['Model','BTS7960 driver'],['Signal pins','GPIO 25 and 26'],['Power','Battery, 7.4 V'],['Rated for','43 A peak'],['Installed','Nov 3, 2026']],
+  battery:['Powers the whole car.',['Type','2S LiPo'],['Capacity','5,000 mAh'],['Full charge','8.40 V'],['Warns below','6.60 V'],['Charges so far','18']],
+  esp:['The car\'s brain. Reads the sensors and talks to this app.',['Board','ESP32 DevKit V1'],['Address','192.168.1.42'],['Firmware','0.3.1'],['Stops motors after','300 ms with no signal'],['Power','5 V regulator']],
+  sonar:['Measures how far away the nearest object ahead is.',['Model','HC-SR04'],['Signal pins','GPIO 5 and 17'],['Range','2 cm to 4 m'],['Reads','20 times a second'],['Installed','Nov 9, 2026']]},
+ bot:{weapon:['Spins both disks at the front.',['Type','Brushless outrunner'],['Drives','Dual vertical disks'],['Top speed','9,400 rpm'],['Warns above','45 A'],['Lock','Fit before connecting battery']],
+  left:['Drives both left wheels through a belt.',['Type','Brushed gearmotor'],['Drives','2 left wheels'],['Gear ratio','20 to 1'],['Warns above','12 A']],
+  right:['Drives both right wheels through a belt.',['Type','Brushed gearmotor'],['Drives','2 right wheels'],['Gear ratio','20 to 1'],['Warns above','12 A']],
+  pivot:['Turns all four wheels sideways for the crab walk.',['Type','Metal gear servo'],['Turning range','0° to 90°'],['Signal pin','GPIO 19'],['Warns above','2.20 A']],
+  battery:['Powers the drive and the weapon.',['Type','3S LiPo'],['Capacity','850 mAh'],['Full charge','12.6 V'],['Warns below','9.90 V']],
+  esp:['Takes your commands and controls every motor.',['Board','ESP32-S3 Mini'],['Firmware','0.1.4'],['Stops motors after','200 ms with no signal']]},
+ drone:{motors:['Four motors that lift and steer the drone.',['Type','2212, 920 KV'],['Propellers','10 x 4.5 in'],['Count','4'],['Warns above','70 °C']],
+  fc:['Keeps the drone level and flies it.',['Software','PX4'],['Connects to','Jetson, by serial'],['Sensors','Gyro, compass, barometer'],['Power','5 V power module']],
+  jetson:['Runs the heavy work, like cameras and AI.',['Role','Companion computer'],['Reach it by','WiFi, over SSH'],['Mounted','On top of the body'],['Warns above','85 °C']],
+  battery:['Powers the motors and electronics.',['Type','4S LiPo'],['Capacity','5,200 mAh'],['Full charge','16.8 V'],['Warns below','14.0 V']],
+  gps:['Tells the drone where it is and which way it faces.',['Type','GPS and compass'],['Mounted','On a mast, away from motors'],['Needs','6 or more satellites']]}};
 function sheet(){
  const f=fault(),b=cur3,k=Object.keys(b.P).length;
  if(!sel){$('sheet').innerHTML=`<h2>${f?'1 part needs attention':b.own?'Not paired yet':b.off?'Last session':'Ready to drive'}</h2><p class="state ${f?'bad':''}">${f?b.P[f.part].name+': '+f.short.toLowerCase():b.own?'Pair its ESP32 to see live readings':b.off?b.on:`All ${k} parts are healthy`}</p>${stats(b.vit)}<button class="main" id="more"><span class="key">A</span>${f?'See the problem':'Inspect parts'}</button>`;
   $('more').onclick=()=>act('a');return}
- const p=info(sel);
- $('sheet').innerHTML=`<h2>${p.name}</h2><p class="state ${p.bad?'bad':''}">${p.bad?p.short:p.none?'No readings yet':'Healthy'}</p>${stats(p.stats)}<button class="main" id="more"><span class="key">A</span>Open in Diagnostics</button>`;
- $('more').onclick=()=>act('a');
+ const p=info(sel),d=INFO[b.kind]?.[sel];
+ $('sheet').innerHTML=`<h2>${p.name}</h2><p class="state ${p.bad?'bad':''}">${p.bad?p.short:p.none?'No readings yet':'Healthy'}</p><div class="mid" id="mid">${stats(p.stats)}<div id="det" ${detail?'':'hidden'} role="region" aria-label="Details"><p>${d[0]}</p>${b.own?'<p class="small" style="margin-top:8px">No details saved for this part yet.</p>':d.slice(1).map(([k,v])=>`<div class="ln"><span>${k}</span><span>${LINK[sel]?.[k]?LINK[sel][k](conf(b,sel),v):v}</span></div>`).join('')+'<p class="small" style="padding-top:8px">Sample details</p>'}</div></div>
+ <div class="acts"><button id="dtl" aria-expanded="${detail}" aria-controls="det"><span class="key">X</span>Details<svg class="ch" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5"/></svg></button><button class="main" id="more" aria-label="Open in Diagnostics"><span class="key">A</span>Diagnostics</button></div>`;
+ $('more').onclick=()=>act('a');$('dtl').onclick=()=>details(!detail);if(detail)$('mid').scrollTop=$('det').offsetTop-$('mid').offsetTop;
 }
 const order=()=>Object.keys(cur3.P).sort((a,b)=>(fault()?.part===b)-(fault()?.part===a));
 function diag(){
@@ -335,18 +430,19 @@ function sweep(p){
  };tick();
 }
 
+const dgo2=()=>{const e=$('dgo');e.disabled=!!cur3.off;e.innerHTML=cur3.off?'Offline':dr.run?'<span class="key">X</span>Stop':'<span class="key">A</span>Start'};
 function draw(){paintUI();chrome();photo()}
 function paintUI(){
  const f=fault(),b=cur3,home=view==='home';test++;
  $('home').hidden=!home;$('proj').hidden=home;$('pill').className=home?'':'in';
  [...$('wash').children].forEach((d,i)=>d.style.opacity=+(home?i===0:i===1));
  if(home){cards();lay();$('hero').innerHTML=`<h1 class="${b.name.length>14?'long':''}">${esc(b.name)}</h1><p>${b.kind?b.on+(b.bat==null?'':`, ${b.bat}% battery`):'Pick a type to get started'}${f?`<br>${b.P[f.part].name}: ${f.short.toLowerCase()}`:''}</p><div class="btns"><button class="main" id="open"><span class="key">A</span>${!b.kind?'Set up':b.own?'Look inside':b.off?'View last session':'Open'}</button>${b.kind?'<button class="alt" id="edit">Edit</button>':''}</div>`;$('open').onclick=()=>act('a');if($('edit'))$('edit').onclick=()=>form(cur3);return}
- $('pname').textContent=b.name;$('scene').hidden=b.id!=='car'||view==='diag';
- $('sheet').hidden=view!=='over';$('diag').hidden=view!=='diag';
- for(const v of['over','diag']){$('n-'+v).removeAttribute('aria-current');if(view===v)$('n-'+v).setAttribute('aria-current','page')}
+ $('pname').textContent=b.name;$('temp').hidden=b.id!=='car'||view==='cfg';
+ $('sheet').hidden=view!=='over';$('drive').hidden=view!=='drive';$('proj').classList.toggle('drv',view==='drive');$('n-drive').hidden=!canDrive(b);$('diag').hidden=view!=='diag'&&view!=='cfg';$('proj').classList.toggle('cfgv',view==='cfg');
+ for(const v of['drive','over','diag','cfg']){$('n-'+v).removeAttribute('aria-current');if(view===v)$('n-'+v).setAttribute('aria-current','page')}
  $('n-diag').innerHTML='Diagnostics'+(f?'<i role="img" aria-label="1 fault"></i>':'');
  $('call').hidden=!f||!!sel||view!=='over';if(f)$('call').innerHTML=`<b>${b.P[f.part].name}</b>${f.short}`;
- view==='over'?sheet():diag();
+ view==='drive'?dgo2():view==='over'?sheet():view==='cfg'?config():diag();
 }
 // Carousel. pos is which card is selected, as a decimal while moving. Card width follows pos,
 // and each card starts one fixed gap after the one before it, so spacing never changes.
@@ -386,7 +482,7 @@ const notes=()=>R.flatMap(b=>{const f=fault(b),o=[];
  if(b.own)o.push({b,t:`${b.name} isn't paired`,d:b.kind?'Connect its ESP32 to get readings':'Finish setting it up'});return o}).sort((a,b)=>(b.bad||0)-(a.bad||0));
 const nid=n=>n.b.id.replace(/^u.*/,'u')+n.t+n.d;
 const chrome=()=>{const n=notes().filter(x=>!seen.includes(nid(x))).length;$('cnt').hidden=!n;$('cnt').textContent=n;$('bell').setAttribute('aria-label',n?`Notifications, ${n} new`:'Notifications');
- $('row').classList.toggle('nums',SET.nums);const PS={A:'✕',B:'○',LB:'L1',RB:'R1'};document.querySelectorAll('.key').forEach(e=>{const k=e.dataset.k||=e.textContent;e.textContent=isPS?PS[k]:k})};
+ $('row').classList.toggle('nums',SET.nums);const PS={A:'✕',B:'○',LB:'L1',RB:'R1',X:'□'};document.querySelectorAll('.key').forEach(e=>{const k=e.dataset.k||=e.textContent;e.textContent=isPS?PS[k]:k})};
 // The same photo behind the loading screen and the project menu, each with its own look
 const BX={load:{on:false,gray:true,br:45},proj:{on:false,gray:true,br:35}};
 try{const v=JSON.parse(localStorage.getItem('garage-bgx'));for(const k in BX)if(v?.[k])BX[k]={on:!!v[k].on,gray:!!v[k].gray,br:Math.max(10,Math.min(150,+v[k].br||45))}}catch{}
@@ -436,10 +532,10 @@ function cardTab(){
  $('c-pick').oninput=e=>{$('pop').querySelectorAll('[name=cc]').forEach(x=>x.checked=false);$('c-own').className='sel';$('c-own').style.setProperty('--c',e.target.value);set({c:e.target.value})};
  $('c-reset').onclick=()=>{set({t:0,c:null,m:true});cardTab()};
 }
-function popup(which){open=which;for(const k of['wifi','bell','gear'])$(k).setAttribute('aria-expanded',k===which);const p=$('pop');p.hidden=!which;if(!which)return;
+function popup(which){if(which&&dr.run)stop();open=which;for(const k of['wifi','bell','gear'])$(k).setAttribute('aria-expanded',k===which);const p=$('pop');p.hidden=!which;if(!which)return;
  if(which==='bell'){const l=notes();p.innerHTML=`<h2 id="popt">Notifications</h2>${l.length?l.map((n,i)=>`<button class="it ${n.bad?'bad':''}" data-n="${i}"><em></em><span><b>${esc(n.t)}</b><span class="small">${esc(n.d)}</span></span></button>`).join(''):'<p class="small" style="padding:8px 0 12px">Nothing needs your attention.</p>'}`;
   seen=l.map(nid);store('garage-seen',seen);chrome();
-  p.querySelectorAll('[data-n]').forEach(e=>e.onclick=()=>{const n=l[+e.dataset.n],i=R.indexOf(n.b);popup(null);if(view!=='home'){view='home';sel=null;draw()}pick(i);if(n.part)launch(n.part);else if(!n.b.kind)form(n.b)});
+  p.querySelectorAll('[data-n]').forEach(e=>e.onclick=()=>{popup(null);leave(()=>{const n=l[+e.dataset.n],i=R.indexOf(n.b);popup(null);if(view!=='home'){view='home';sel=null;draw()}pick(i);if(n.part)launch(n.part);else if(!n.b.kind)form(n.b)})});
  }else if(which==='wifi'){const on=navigator.onLine,live=R.filter(b=>!b.off);p.innerHTML=`<h2 id="popt">Connection</h2><div class="kv"><b>This device</b><span>Internet</span><span>${on?'Online':'Offline'}</span><span>Controller</span><span style="text-align:right;max-width:190px;overflow-wrap:anywhere">${padName?esc(padName.replace(/\s*\(.*$/,'').replace(/ Extended Gamepad$/i,'')):'Not detected'}</span></div>${live.map(b=>`<div class="kv"><b>${esc(b.name)}</b><span>Network</span><span>Workshop 2.4 GHz</span><span>Signal at robot</span><span>−54 dBm, strong</span><span>Address</span><span>192.168.1.42</span><span>Delay</span><span>11 ms</span></div>`).join('')}<p class="small" style="padding-bottom:10px">Reported by the robot. Sample data.</p>`;
  }else if(stab==='cards')cardTab();
  else{const row2=(k,t,d)=>`<button class="it" role="switch" id="set-${k}" aria-checked="${SET[k]}"><span><b>${t}</b><span class="small">${d}</span></span><span class="tg"></span></button>`;
@@ -464,6 +560,7 @@ const splashEnd=()=>{splash.classList.add('bye');spGuard(400)},splashPlay=()=>{s
 splash.addEventListener('animationend',e=>{if(e.target===splash)spDone()});splash.onclick=splashEnd;
 let ld=null,tipN={};
 function launch(part){
+ detail=false;
  const b=cur3,on=!b.off,l=TIPS[b.kind],n=tipN[b.kind]=((tipN[b.kind]??-1)+1)%l.length,ms=on?2600:900,t0=performance.now();popup(null);
  $('lname').textContent=b.name;$('lst').className=on?'ok':'';$('lst').lastChild.textContent=on?'Connected':b.own?'Offline mode, not paired':'Offline mode, l'+b.on.split(', l')[1];
  $('ltip').children[0].textContent=l[n][0];$('ltip').children[1].textContent=l[n][1];$('load').classList.add('go');$('load').setAttribute('aria-hidden','false');$('lcan').focus({preventScroll:true});
@@ -472,7 +569,7 @@ function launch(part){
   // eases into each quarter, like real steps finishing one by one
   const q=on?4:1,k=Math.min(q-1,Math.floor(t*q)),f=t*q-k,p=Math.round((k+1-(1-f)**3)/q*100),m=STEPS[on?'on':'off'].filter(x=>p>=x[0]).pop()[1];
   $('lpc').textContent=p+'%';$('ltrk').firstChild.style.transform=`translateX(${p-100}%)`;$('ltrk').setAttribute('aria-valuenow',p);if(m!==msg)$('lmsg').textContent=msg=m;
-  if(t<1)requestAnimationFrame(go);else setTimeout(()=>{if(ld!==me)return;view='over';sel=part||null;draw();endLoad()},180)};
+  if(t<1)requestAnimationFrame(go);else setTimeout(()=>{if(ld!==me)return;view=!part&&!b.off&&!fault()&&canDrive(b)?'drive':'over';sel=part||null;draw();endLoad()},180)};
  go(t0);
 }
 const endLoad=()=>{ld=null;$('load').classList.remove('go');$('load').setAttribute('aria-hidden','true');document.activeElement?.blur()};
@@ -490,7 +587,52 @@ $('addf').onsubmit=e=>{e.preventDefault();const d=new FormData($('addf')),v={nam
  if(editing&&!editing.own){const n=$('aname').value.trim();if(n)editing.name=n;saveNames();shut();draw();return}
  const b=editing||mk(v);if(editing){Object.assign(b,v,{c:COL[v.ci]});fit(b)}else R.push(b);art(b);keep();shut();const i=R.indexOf(b);if(i===ri){draw();glide(i)}else{draw();pick(i)}};
 $('adel').onclick=()=>{const i=R.indexOf(editing);R.splice(i,1);keep();shut();ri=Math.min(ri,R.length-1);cur3=R[ri];pos=ri;sel=null;draw()};
-function step(d){const o=order(),i=o.indexOf(sel);sel=o[(i+d+o.length)%o.length];if(i<0)sel=o[0];draw();$('diag').scrollTop=0}
+function step(d){leave(()=>step1(d))}
+function step1(d){const o=order(),i=o.indexOf(sel);sel=o[(i+d+o.length)%o.length];if(i<0)sel=o[0];draw();$('diag').scrollTop=0}
+// Drive. Everything shown is what the car reports (dr.act), not what was asked for (dr.cmd).
+const dr={run:false,gear:1,steer:0,thr:0,cmd:0,act:0,v:0,X:0,Z:0,h:0,far:0,temp:46,note:''},keys=new Set(),touch={};
+const canDrive=b=>b.kind==='car'||b.kind==='bot',TABV=()=>canDrive(cur3)?['drive','over','diag','cfg']:['over','diag','cfg'];
+const stop=note=>{dr.run=false;dr.thr=dr.steer=0;keys.clear();for(const k in touch)delete touch[k];$('stk1').hidden=$('stk2').hidden=true;dr.note=note||'';dgo()};
+const start=()=>{if(cur3.off||view!=='drive')return;const tip=pdrive?'':matchMedia('(pointer:coarse)').matches?'Left thumb steers, right thumb drives':'Arrow keys to drive, space to stop';dr.note=tip;dr.run=true;dgo();setTimeout(()=>{if(dr.note===tip)dr.note=''},2600)};
+const dgo=()=>{dgo2();chrome()};
+const gear=g=>{if(cur3.off)return;if(Math.abs(dr.v)>.6&&g*dr.gear<0){dr.note='Stop before changing direction';return}dr.note='';dr.gear=g;document.querySelectorAll('#dgear button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===g))};
+const put=(id,t)=>{const e=$(id);if(e.textContent!==t)e.textContent=t};
+// One step of the made-up car. In the real app, v, act and temp come from the ESP32 instead.
+function driveStep(dt,pad){
+ const live=!cur3.off,sc=cur3.id==='car'?scene:'ok',K=(a,b)=>keys.has(a)||keys.has(b)?1:0;
+ let s=0,t=0;
+ if(dr.run){s=pad?.s||touch.s?.v||K('ArrowRight','d')-K('ArrowLeft','a');t=pad?.t||touch.t?.v||K('ArrowUp','w')-K('ArrowDown','s')}
+ dr.steer+=(s-dr.steer)*Math.min(1,dt*12);dr.thr=t;{const c=conf(cur3,'servo');dr.cmd=dr.steer*((dr.steer<0?c.left:c.right)||25)}const mc=conf(cur3,'motor');
+ let want=dr.cmd;if(sc==='jam')want=Math.min(want,4);if(sc==='plug')want=0;
+ dr.act+=Math.max(-160*dt,Math.min(160*dt,want-dr.act));
+ const max=(sc==='jam'||sc==='plug'?Math.min(3,mc.top||3):sc==='hot'?Math.min(5,mc.top||12):mc.top||12)*(dr.gear<0?.4:1),go=dr.run?Math.max(0,t)*max*dr.gear:0,rate=t<0||!dr.run?14:Math.abs(go)>Math.abs(dr.v)?({Gentle:3,Quick:11}[mc.acc]||6):4;
+ dr.v+=Math.max(-rate*dt,Math.min(rate*dt,go-dr.v));
+ const m=dr.v*.8*dt;dr.h+=Math.tan(dr.act*Math.PI/180)/2.7*m;dr.X+=Math.cos(dr.h)*m;dr.Z+=Math.sin(dr.h)*m;dr.far+=m;
+ dr.temp+=((sc==='hot'?94:46+Math.abs(dr.v)*1.1)-dr.temp)*Math.min(1,dt*.4);
+ // readouts
+ const deg=Math.round(dr.act),off=Math.abs(dr.cmd-dr.act)>6&&(sc==='jam'||sc==='plug');
+ put2($('dspd').firstChild,live?Math.abs(dr.v).toFixed(1):'–');$('dthr').querySelector('i').style.transform=`scaleX(${Math.max(0,t).toFixed(2)})`;
+ put('d-l',live?'11 ms':'Offline');$('dst').className=live?'ok':'';put('d-b',cur3.bat==null?'–':cur3.bat+'%');put('d-m',live?Math.round(dr.temp)+' °C':'–');put('d-s',!live?'–':!deg?'Straight':Math.abs(deg)+(deg<0?'° left':'° right'));
+ const f=fault();let msg=dr.note,bad=false;
+ if(!msg){if(!live)msg=cur3.own?'Pair this robot to drive it':'Offline. Driving needs a live link';
+  else if(off){msg=`Steering stuck: asked ${Math.abs(Math.round(dr.cmd))}°, at ${Math.abs(deg)}°`;bad=true}
+  else if(f&&(!dr.run||sc==='hot')){msg=sc==='hot'?'Motor hot: limited to 5 mph':`${P[f.part].name}: limited to 3 mph`;bad=true}
+  else if(!dr.run)msg='Press Start to drive';else if(dr.gear<0)msg='Reversing, no rear sensor';else msg=(1.2+2.6*(.5+.5*Math.cos(dr.far/4))).toFixed(1)+' m clear'}
+ put('dmsg',msg);$('dmsg').className=bad?'bad':'';
+}
+const put2=(e,t)=>{if(e.textContent!==t)e.textContent=t};
+$('dgo').onclick=()=>dr.run?stop():start();$('dgear').onclick=e=>{const g=e.target.dataset.g;if(g)gear(+g)};gear(1);
+// Thumbs: a stick appears wherever you touch. Left half steers, right half is throttle (down brakes).
+{const pad=$('dpad'),end=e=>{for(const k of['s','t'])if(touch[k]?.id===e.pointerId){delete touch[k];$(k==='s'?'stk1':'stk2').hidden=true}};
+pad.addEventListener('pointerdown',e=>{if(!dr.run||e.button)return;const k=e.clientX<innerWidth/2?'s':'t';if(touch[k])return;pad.setPointerCapture(e.pointerId);touch[k]={id:e.pointerId,x:e.clientX,y:e.clientY,v:0};const q=$(k==='s'?'stk1':'stk2'),r=$('drive').getBoundingClientRect();q.style.left=e.clientX-r.left+'px';q.style.top=e.clientY-r.top+'px';q.firstChild.style.transform='';q.hidden=false});
+pad.addEventListener('pointermove',e=>{for(const k of['s','t']){const o=touch[k];if(o?.id!==e.pointerId)continue;const d=Math.max(-56,Math.min(56,k==='s'?e.clientX-o.x:e.clientY-o.y));o.v=(k==='s'?d:-d)/56;$(k==='s'?'stk1':'stk2').firstChild.style.transform=k==='s'?`translateX(${d}px)`:`translateY(${d}px)`}});
+pad.addEventListener('pointerup',end);pad.addEventListener('pointercancel',end)}
+const DK=/^(Arrow(Up|Down|Left|Right)|[wasd])$/;
+addEventListener('keydown',e=>{if(view!=='drive'||open||ld||e.target.tagName==='SELECT')return;const k=e.key.length===1?e.key.toLowerCase():e.key;if(k===' '){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)dr.run?stop():start()}else if(DK.test(k)){e.preventDefault();e.stopImmediatePropagation();if(dr.run)keys.add(k)}},true);
+addEventListener('keyup',e=>keys.delete(e.key.length===1?e.key.toLowerCase():e.key));
+// Leaving the app always stops the motors
+addEventListener('visibilitychange',()=>{if(document.hidden&&dr.run)stop('Stopped because you left the app')});addEventListener('blur',()=>{if(dr.run)stop('Stopped because you left the app')});
+const go=v=>v===view?0:leave(()=>go1(v)),go1=v=>{if(view==='drive')stop();if(v==='drive'){sel=null;dr.note='';Object.assign(dr,{act:0,v:0,cmd:0})}view=v;draw()};
 // One set of actions for touch, keyboard and controller
 function act(k){
  if(splashOn())return splashEnd();
@@ -498,27 +640,30 @@ function act(k){
  if(open){const l=[...$('pop').querySelectorAll('button,input:not([hidden])')],i=l.indexOf(document.activeElement);if(k==='b'){const o=open;popup(null);$(o).focus({preventScroll:true})}else if(k==='down')l[Math.min(l.length-1,i+1)]?.focus();else if(k==='up')l[Math.max(0,i-1)]?.focus();else if(k==='a'&&i>=0)l[i].click();else if((k==='left'||k==='right')&&l[i]?.type==='range'){l[i][k==='left'?'stepDown':'stepUp']();l[i].dispatchEvent(new Event('input'))}return}
  if(!$('add').hidden){if(k==='b')shut();return}
  if(k==='a'&&view==='home'&&!cur3.kind)return form(cur3);
+ if(view==='drive'&&/^(left|right|up|down)$/.test(k))return;
+ if(view==='cfg'){if(draft&&/^(left|right|up|down)$/.test(k))return nudge(k);if(k==='a')return after?saveCfg():draft?saveCfg():editCfg();if(k==='b'&&draft)return after?(after=null,config()):dirty()?leave(cancelCfg):cancelCfg();if(k==='up'||k==='down')return $('diag').scrollBy({top:k==='up'?-120:120})}
  if(k==='left'||k==='right'){const d=k==='left'?-1:1;view==='home'?pick(ri+d):step(d)}
- else if(k==='up'||k==='down'){if(view==='diag')$('diag').scrollBy({top:k==='up'?-160:160,behavior:still?'auto':'smooth'})}
- else if(k==='a'){if(view==='home')launch();else if(view==='over'){if(!sel)step(1);else{view='diag';draw()}}else $('sweep')?.click()}
- else if(k==='b'){if(view==='diag')view='over';else if(view==='over'){if(sel)sel=null;else view='home'}draw()}
- else if((k==='lb'||k==='rb')&&view!=='home'){view=k==='lb'?'over':'diag';draw()}
+ else if(k==='up'||k==='down'){if(view==='over'&&detail)$('mid')?.scrollBy({top:k==='up'?-90:90,behavior:still?'auto':'smooth'});if(view==='diag')$('diag').scrollBy({top:k==='up'?-160:160,behavior:still?'auto':'smooth'})}
+ else if(view==='drive'&&k==='gu')gear(1);else if(view==='drive'&&k==='gd')gear(-1);else if(k==='x'){if(dr.run)stop();else if(view==='over'&&sel)details(!detail)}
+ else if(k==='a'){if(view==='drive')start();else if(view==='home')launch();else if(view==='over'){if(!sel)step(1);else{view='diag';draw()}}else $('sweep')?.click()}
+ else if(k==='b'){if(view==='drive'){if(dr.run)return stop();view='home'}else if(view==='diag'||view==='cfg'){view='over';draft=null}else if(view==='over'){if(sel)sel=null;else view='home'}draw()}
+ else if((k==='lb'||k==='rb')&&view!=='home'&&!dr.run){const l=TABV();go(l[Math.max(0,Math.min(l.length-1,l.indexOf(view)+(k==='lb'?-1:1)))])}
 }
 $('row').onclick=e=>{if(performance.now()-dragged<120)return;const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;i===ri?act('a'):pick(i)};
-$('parts').onclick=e=>{const k=e.target.dataset.k;if(k){sel=k;draw();$('diag').scrollTop=0}};
-$('back').onclick=()=>{view='home';sel=null;draw()};$('n-over').onclick=()=>act('lb');$('n-diag').onclick=()=>act('rb');
-$('call').onclick=()=>{sel=fault().part;draw()};$('scene').onchange=e=>{scene=e.target.value;sel=null;draw()};
+$('parts').onclick=e=>{const k=e.target.dataset.k;if(k&&k!==sel)leave(()=>{sel=k;draw();$('diag').scrollTop=0})};
+$('back').onclick=()=>leave(()=>{stop();view='home';sel=null;draw()});for(const v of['drive','over','diag','cfg'])$('n-'+v).onclick=()=>go(v);
+$('call').onclick=()=>{sel=fault().part;draw()};$('scene').onchange=e=>{scene=e.target.value;sel=null;draw();$('diag').scrollTop=0};
 addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||(e.target.tagName==='INPUT'&&e.key!=='Escape')||(!$('add').hidden&&e.key!=='Escape'))return;const k={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',Escape:'b',q:'lb',e:'rb'}[e.key]||(e.key==='Enter'&&e.target.tagName!=='BUTTON'?'a':0);if(k){e.preventDefault();act(k)}});
 const ro=new ResizeObserver(()=>view==='diag'&&plot(cur));ro.observe($('diag'));
 const tick=()=>$('clock').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});tick();setInterval(tick,5000);
 draw();
 
 // Controller: standard Gamepad API
-let held={},spin=[0,0];
+let held={},spin=[0,0],pdrive=null;
 const pads=()=>{let g=null;try{g=[...navigator.getGamepads()].find(Boolean)}catch{return}
- const name=g?g.id||'Controller':'';if(name!==padName){padName=name;isPS=PSRE.test(name)&&!/xbox/i.test(name);document.body.classList.toggle('pad',!!g);$('pad').setAttribute('aria-label',g?'Controller connected':'No controller');if(!g)held={};chrome();if(open==='wifi')popup('wifi')}
- if(!g){spin=[0,0];return}const b=i=>g.buttons[i]?.pressed,x=g.axes[0]||0,y=g.axes[1]||0,s={view:b(8),menu:b(9),a:b(0),b:b(1),lb:b(4),rb:b(5),up:b(12)||y<-.6,down:b(13)||y>.6,left:b(14)||x<-.6,right:b(15)||x>.6};
- for(const k in s){if(s[k]&&!held[k])ld?act(k):splashOn()?act(k):k==='view'?popup(open==='bell'?null:'bell'):k==='menu'?popup(open==='gear'?null:'gear'):act(k);held[k]=s[k]}const z=v=>Math.abs(v)>.15?v:0;spin=[z(g.axes[2]||0),z(g.axes[3]||0)]};
+ const name=g?g.id||'Controller':'';if(name!==padName){padName=name;isPS=PSRE.test(name)&&!/xbox/i.test(name);document.body.classList.toggle('pad',!!g);$('pad').setAttribute('aria-label',g?'Controller connected':'No controller');if(!g){held={};if(dr.run)stop('Controller disconnected, motors stopped')}chrome();if(open==='wifi')popup('wifi')}
+ if(!g){spin=[0,0];pdrive=null;return}const b=i=>g.buttons[i]?.pressed,x=g.axes[0]||0,y=g.axes[1]||0,s={view:b(8),menu:b(9),x:b(2),gu:b(12),gd:b(13),a:b(0),b:b(1),lb:b(4),rb:b(5),up:b(12)||y<-.6,down:b(13)||y>.6,left:b(14)||x<-.6,right:b(15)||x>.6};
+ for(const k in s){if(s[k]&&!held[k])ld?act(k):splashOn()?act(k):k==='view'?popup(open==='bell'?null:'bell'):k==='menu'?popup(open==='gear'?null:'gear'):act(k);held[k]=s[k]}const z=v=>Math.abs(v)>.15?v:0;spin=[z(g.axes[2]||0),z(g.axes[3]||0)];pdrive={s:z(x),t:(g.buttons[7]?.value||0)-(g.buttons[6]?.value||0)}};
 
 // ---------- 3D ----------
 try{
@@ -557,7 +702,7 @@ try{
   o=part('servo',1.16,.51,.14);add(o,box(.42,.32,.2),0x928e96);add(o,box(.58,.04,.2),0xaaa6ae,0,.08);add(o,cyl(.07,.07),0xc8c4cc,.1,.19);horn=new THREE.Group();horn.position.set(.1,.24,0);horn.userData.id='servo';o.add(horn);add(horn,box(.09,.035,.34),0xe0dce4,0,0,-.12);
   rod=add(g,cyl(.022,1.16),0x99959d,1.52,.5,0,H);o=part('sonar',2.02,.55,0);add(o,box(.04,.2,.46),0x6d6971);for(const z of[-.12,.12])add(o,cyl(.075,.1),0xc8c4cc,.06,0,z,0,H);
   const w=[];for(const x of[-1.35,1.35])for(const z of[-.76,.76]){const[h,k]=wheel(x,.44,z,.44,.3);w.push(k);if(x>0)fronts.push(h)}
-  b.tick.push(dt=>{if(!fault()){w.forEach(k=>k.rotation.z-=dt*5);pin.rotation.y+=dt*12}});
+  b.tick.push(dt=>{if(!fault()){const q=view==='drive'?dr.v*.8/.44:5;w.forEach(k=>k.rotation.z-=dt*q);pin.rotation.y+=dt*q*2.4}});
  }
  { // Combat robot: dual vertical disks, four pivoting wheels
   const b=KIND.bot,{g,part,add,skin,wheel,esp,motor}=kit(b),s=new THREE.Shape();s.moveTo(-1.5,.24);s.lineTo(1.05,.2);s.lineTo(1.3,.36);s.lineTo(.95,.78);s.lineTo(-1.35,.88);s.lineTo(-1.6,.6);s.lineTo(-1.5,.24);
@@ -579,6 +724,15 @@ try{
   q=part('jetson',-.05,1.31,0);add(q,box(.74,.06,.58),0x6d6971);for(let i=0;i<8;i++)add(q,box(.035,.16,.46),0xc4c0c8,-.26+i*.075,.1);q=part('gps',-.72,1.52,0);add(q,cyl(.03,.55),0x7a767e,0,-.26);add(q,cyl(.17,.07),0xe0dce4,0,.04);
   b.tick.push((dt,now)=>{if(view==='home'){pr.forEach((p,i)=>p.rotation.y+=dt*(i%3?17:-17));g.position.y=.42+Math.sin(now/800)*.06}else g.position.y+=(.1-g.position.y)*Math.min(1,dt*5)});g.position.y=.42;
  }
+ // ground dots and path lines for Drive. Car frame: forward is +x, right is +z, rear axle at x -1.35.
+ const aid=new THREE.Group();aid.visible=false;sc.add(aid);
+ const fade=(frag,attr='')=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{c:{value:new THREE.Color(0xffffff)},o:{value:1}},vertexShader:attr+'varying float q;void main(){'+frag+'gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_PointSize='+(3.2*Math.min(devicePixelRatio,2)).toFixed(1)+';}',fragmentShader:'uniform vec3 c;uniform float o;varying float q;void main(){gl_FragColor=vec4(c,q*o);}'});
+ const GN=17,dots=new THREE.Points(new THREE.BufferGeometry(),fade('q=.42*(1.-smoothstep(1.5,5.6,length(position.xz)));'));dots.geometry.setAttribute('position',new THREE.BufferAttribute(new Float32Array(GN*GN*3),3));dots.frustumCulled=false;aid.add(dots);
+ const PN=16,rib=()=>{const g=new THREE.BufferGeometry(),t=new Float32Array(PN*2),ix=[];for(let i=0;i<PN;i++){t[i*2]=t[i*2+1]=1-i/(PN-1);if(i<PN-1){const a=i*2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}}g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(PN*6),3));g.setAttribute('t',new THREE.BufferAttribute(t,1));g.setIndex(ix);const m=new THREE.Mesh(g,fade('q=.1+.85*t;','attribute float t;'));m.frustumCulled=false;aid.add(m);return m};
+ const ribs=[rib(),rib()],asks=[rib(),rib()];asks.forEach(m=>{m.material.uniforms.c.value.set(0xff5c7c);m.material.uniforms.o.value=.8});
+ const bend=(m,deg,side,dir)=>{const t=Math.tan((deg||.01)*Math.PI/180)/2.7,p=m.geometry.attributes.position,F=dir<0?-.95:3.62;for(let i=0;i<PN;i++){const a=dir*(.12+i/(PN-1)*2.1)*t,cs=Math.cos(a),sn=Math.sin(a);for(const j of[0,1]){const o=side*.82+(j-.5)*.075;p.setXYZ(i*2+j,-1.35+sn/t+cs*F-sn*o,.02,(1-cs)/t+sn*F+cs*o)}}p.needsUpdate=true};
+ const ground=()=>{const p=dots.geometry.attributes.position,G=.75,ax=dr.X-1.35*0,az=dr.Z,i0=Math.round(ax/G),j0=Math.round(az/G),c=Math.cos(dr.h),s=Math.sin(dr.h);let n=0;for(let i=-8;i<=8;i++)for(let j=-8;j<=8;j++){const x=(i0+i)*G-ax,z=(j0+j)*G-az;p.setXYZ(n++,-1.35+x*c+z*s,.01,-x*s+z*c)}p.needsUpdate=true;
+  const d=dr.gear<0?-1:1;ribs.forEach((m,i)=>bend(m,dr.act,i?1:-1,d));const ask=Math.abs(dr.cmd-dr.act)>6;asks.forEach((m,i)=>{m.visible=ask;if(ask)bend(m,dr.cmd,i?1:-1,d)});ribs.forEach(m=>m.visible=!cur3.off&&cur3.kind==='car')};
  // soft contact shadow
  const sh=document.createElement('canvas');sh.width=sh.height=128;const x2=sh.getContext('2d'),gr=x2.createRadialGradient(64,64,8,64,64,64);gr.addColorStop(0,'rgba(0,0,0,.6)');gr.addColorStop(1,'rgba(0,0,0,0)');x2.fillStyle=gr;x2.fillRect(0,0,128,128);
  const fl=new THREE.Mesh(new THREE.PlaneGeometry(6,3.6),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sh),transparent:true,depthWrite:false}));fl.rotation.x=-H;sc.add(fl);
@@ -586,7 +740,7 @@ try{
  // card art rendered from the same models
  R.forEach(b=>b.own&&fit(b));
  r.setPixelRatio(Math.min(devicePixelRatio,2));
- let W=1,h=1,yaw=.72,pitch=.32,drag=null,touched=still,look=V(0,.6,0),st=0,sol=1,rg=null;
+ let W=1,h=1,yaw=.72,pitch=.32,drag=null,touched=still,look=V(0,.6,0),st=0,sol=1,rg=null,flat=false;
  const size=()=>{W=$('app').clientWidth;h=$('app').clientHeight;if(!W||!h)return;r.setSize(W,h,false);cam.aspect=W/h;rg=null};const so=new ResizeObserver(size);so.observe($('app'));
  // card art, rendered from the same models in the project's color
  const shot=b=>{if(!b.g)return;for(const k in KIND)KIND[k].g.visible=KIND[k].g===b.g;b.accent.set(b.c[0]);for(const k in b.mats)for(const m of b.mats[k]){m.material.color.set(m.userData.c);m.material.emissiveIntensity=0}
@@ -594,31 +748,35 @@ try{
  art=b=>{shot(b);r.setPixelRatio(Math.min(devicePixelRatio,2));size()};R.forEach(art);draw();
  const region=()=>{const n=W<=640; // x centre, y centre, width, height
   if(view==='home')return n?[W/2,(230+h-210)/2,W*1.05,h-440]:[W*.7,h*.36,W*.58,h*.7];
+  if(view==='drive')return n?[W/2,(262+h-150)/2,W*.7,h-420]:[W/2,(62+h)/2+8,W*.34,h-74];
   if(view==='over'){const s=$('sheet').offsetHeight;return n?[W/2,(110+h-s)/2,W-20,h-s-150]:[(W-290)/2,h*.54,W-330,h-110]}
+  if(n)return[W/2,182,W*1.02,236];
   return[W*.19,h*.54,W*.4,h*.8]};
  const scr=id=>{const p=cur3.parts[id].getWorldPosition(V(0,0,0)).project(cam);return[(p.x+1)/2*W,(1-p.y)/2*h]};
- c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,m:0};touched=true};
+ c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,m:0};touched=true;flat=false};
  c.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m+=Math.abs(dx)+Math.abs(dy);yaw-=dx*.008;pitch=Math.max(.08,Math.min(1.45,pitch+dy*.006));drag.x=e.clientX;drag.y=e.clientY};
  c.onpointercancel=()=>drag=null;
  c.onpointerup=e=>{const tap=drag&&drag.m<8;drag=null;if(!tap)return;if(view==='home')return bg?0:act('a');
   const q=c.getBoundingClientRect(),x=e.clientX-q.left,y=e.clientY-q.top,ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2(x/W*2-1,1-y/h*2),cam);
   let id=ray.intersectObjects(Object.values(cur3.mats).flat())[0]?.object.userData.id;if(!id){let best=34;for(const k in cur3.parts){const[a,d]=scr(k),m=Math.hypot(a-x,d-y);if(m<best){best=m;id=k}}}
-  if(id){sel=id;draw()}else if(view==='over'){sel=null;draw()}};
- const pink=new THREE.Color(0xff3d66).convertSRGBToLinear(),white=new THREE.Color(0xffffff),col=new THREE.Color();
+  if(id&&id!==sel)leave(()=>{sel=id;draw()});else if(!id&&view==='over'){sel=null;draw()}};
+ const pink=new THREE.Color(0xff3d66).convertSRGBToLinear(),amber=new THREE.Color(0xff7a0a).convertSRGBToLinear(),ember=new THREE.Color(0xff4526).convertSRGBToLinear(),white=new THREE.Color(0xffffff),col=new THREE.Color();
  let last=0;const frame=now=>{requestAnimationFrame(frame);pads();if(view==='diag'&&W<=640)return;
   const dt=Math.min(.05,(now-last)/1000);last=now;const f=fault(),home=view==='home',k=still?1:1-Math.exp(-dt*5);
   for(const q in KIND)KIND[q].g.visible=KIND[q].g===cur3.g;
   if(!cur3.g||(home&&bg)){for(const q in KIND)KIND[q].g.visible=false;fl.visible=false;sol=1;r.render(sc,cam);$('wire').innerHTML='';return}fl.visible=true;cur3.accent.set(cur3.c[0]);if(!still)cur3.tick.forEach(t=>t(dt,now));
-  if(!touched)yaw+=(.68+Math.sin(now/2600)*.2-yaw)*k;yaw-=spin[0]*dt*2.4;pitch=Math.max(.08,Math.min(1.45,pitch+spin[1]*dt*1.6));
+  const drv=view==='drive';if(drv){driveStep(dt,pdrive);flat=true;touched=still;yaw+=(-Math.PI/2+Math.PI*2*Math.round((yaw+Math.PI/2)/(Math.PI*2))-yaw)*k;pitch+=(1.54-pitch)*k;ground()}
+  else{if(flat){pitch+=(.32-pitch)*k;if(still)yaw=.72;if(Math.abs(pitch-.32)<.02)flat=false}if(!touched)yaw+=(.68+Math.sin(now/2600)*.2-yaw)*k;yaw-=spin[0]*dt*2.4;pitch=Math.max(.08,Math.min(flat?1.54:1.45,pitch+spin[1]*dt*1.6))}
+  aid.visible=drv;
   sol+=((home?1:0)-sol)*(still?1:1-Math.exp(-dt*3.2));if(Math.abs(sol-+home)<.004)sol=+home;paint(sol);fl.material.opacity=.35+.65*sol;
   const t=region();rg=rg?rg.map((v,i)=>v+(t[i]-v)*k):t;slide*=1-k*1.2;if(Math.abs(slide)<.002)slide=0;
-  look.lerp(sel?cur3.parts[sel].position.clone().multiply(V(.8,1,.8)):V(0,cur3.kind==='drone'?1:.62,0),k);
-  const ppu=Math.min(rg[2]/(cur3.kind==='drone'&&home?5.6:4.5),rg[3]/2.5)*(sel?1.45:1);const T15=Math.tan(Math.PI/12),want=h/(2*T15*ppu);cam.userData.d=(cam.userData.d||want)+(want-(cam.userData.d||want))*k;const d=cam.userData.d;
+  look.lerp(sel?cur3.parts[sel].position.clone().multiply(V(.8,1,.8)):drv?V(cur3.off?0:.95*(dr.gear<0?-1:1),.4,0):V(0,cur3.kind==='drone'?1:.62,0),k);
+  const ppu=Math.min(rg[2]/(cur3.kind==='drone'&&home?5.6:4.5),rg[3]/2.5)*(sel?1.45:1)*1;const ppd=Math.min(rg[2]/2.4,rg[3]/7);const T15=Math.tan(Math.PI/12),want=h/(2*T15*(drv?ppd:ppu));cam.userData.d=(cam.userData.d||want)+(want-(cam.userData.d||want))*k;const d=cam.userData.d;
   cam.setViewOffset(W,h,W/2-rg[0]-(still?0:slide*W*.5),h/2-rg[1],W,h);
   cam.position.set(look.x+Math.sin(yaw)*Math.cos(pitch)*d,look.y+Math.sin(pitch)*d,look.z+Math.cos(yaw)*Math.cos(pitch)*d);cam.lookAt(look);
-  const a=cur3.id==='car'&&scene==='jam'?4:cur3.id==='car'&&scene==='plug'||still?0:Math.sin(now/900)*20;st+=(a*Math.PI/180-st)*k;fronts.forEach(q=>q.rotation.y=-st);horn.rotation.y=-st;rod.position.z=st*.25;
+  const a=cur3.id==='car'&&scene==='jam'?4:cur3.id==='car'&&scene==='plug'||still?0:Math.sin(now/900)*20;st+=(a*Math.PI/180-st)*k;if(drv&&cur3.id==='car')st=dr.act*Math.PI/180;fronts.forEach(q=>q.rotation.y=-st);horn.rotation.y=-st;rod.position.z=st*.25;
   const pulse=still?.45:.38+.22*Math.sin(now/330);
-  for(const id in cur3.mats)for(const m of cur3.mats[id]){const bad=f?.part===id;col.set(m.userData.c);if(bad)col.lerp(pink,.85);else if(sel===id)col.lerp(white,.65);else if(!home&&(f||sel))col.multiplyScalar(.72);m.material.color.copy(col);m.material.emissive.copy(pink);m.material.emissiveIntensity=bad?pulse:0}
+  for(const id in cur3.mats)for(const m of cur3.mats[id]){const bad=f?.part===id;col.set(m.userData.c);if(bad)col.lerp(pink,.85);else if(sel===id)col.lerp(white,.65);else if(!home&&(f||sel))col.multiplyScalar(.72);m.material.color.copy(col);m.material.emissive.copy(pink);m.material.emissiveIntensity=bad?pulse:0;if(view==='cfg'&&sel===id){const q=draft?.5+.5*Math.sin(now/560):.72,orange=bad?ember:amber;m.material.color.set(m.userData.c).lerp(orange,.9).multiplyScalar(.3+.55*q);m.material.emissive.copy(orange);m.material.emissiveIntensity=.04+.4*q}}
   r.render(sc,cam);
   if(f&&!sel&&view==='over'){const[x,y]=scr(f.part),b=$('call'),bx=b.offsetLeft+$('proj').offsetLeft+26,by=b.offsetTop+$('proj').offsetTop+b.offsetHeight;$('wire').innerHTML=`<path d="M${bx} ${by}V${Math.max(by+10,y-Math.abs(x-bx))}L${x} ${y}" fill="none" stroke="#ff5c7c" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="13" fill="none" stroke="#ff5c7c" stroke-width="1.5"/>`}else $('wire').innerHTML='';
  };requestAnimationFrame(frame);
