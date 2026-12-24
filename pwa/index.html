@@ -30,20 +30,14 @@ body:not(.pad) .key{display:none!important}.chev{width:12px;height:16px;fill:non
 section{position:absolute;inset:var(--st) var(--sr) var(--sb) var(--sl);pointer-events:none}section button,section select,.hit{pointer-events:auto}
 @media(prefers-reduced-motion:reduce){*:not(#splash,#splash *),*::before,*::after{animation:none!important;transition:none!important}}
 
-/* Temporary: side spacing slider in Settings. --g = distance from the screen edge to the content */
-html.gap{--sl:0px;--sr:0px}
-html.gap #pill{right:var(--g)}html.gap #pop{right:var(--gp);width:min(360px,calc(100% - 2*var(--gp)))}
-html.gap #hero{left:var(--g);max-width:min(460px,calc(100vw - 2*var(--g)))}html.gap #plus{right:calc(var(--g) - 8px)}
-html.gap #bar{padding:0 var(--g) 0 0}html.gap #back{margin-left:calc(var(--g) - 13px)}
-html.gap #call{left:var(--g)}html.gap #sheet{right:var(--g)}html.gap #diag{padding-right:var(--g)}
-html.gap :is(#dspd,#dthr,#dgear){left:var(--g)}html.gap :is(#dst,#dgo){right:var(--g)}
-html.gap #load{--mx:var(--g)}
-@media(min-width:641px){html.gap #hero{max-width:min(46vw,460px)}}
-@media(max-width:640px){html.gap #sheet{left:var(--g)}html.gap #diag{padding-left:var(--g)}html.gap :is(#lbar,#ltip){max-width:calc(100% - 2*var(--g))}}
-#pop #gapf{border-top:1px solid var(--line);padding:11px 0}#gapf .tag{background:rgba(255,255,255,.12);border-radius:6px;padding:2px 7px;font-size:12px;font-weight:500;margin-left:6px}
-#gapf .r{display:flex;justify-content:space-between;align-items:center;gap:10px}#gapf input{width:100%;height:44px;margin:0;accent-color:#3f8cff;touch-action:none}
-#gapf output{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}#gapf button{flex:none;height:36px;min-height:0;border-radius:18px;padding:0 14px;background:rgba(255,255,255,.12);font-size:14px}
-#pop.peek{background:none;box-shadow:none;overflow:hidden}#pop.peek>*{opacity:0}#pop.peek #gapf{opacity:1;background:#2b2b2d;border-radius:16px;border:0;padding:11px 14px;margin:0 -14px}
+/* Side spacing in landscape, measured from the edge of the glass: 64px on phones with a camera cutout, 20px on other screens */
+@media(min-width:641px){
+:root{--g:clamp(20px,calc(max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))*99),64px);--sl:0px;--sr:0px}
+html #pill,html #pop{right:var(--g)}html #hero{left:var(--g)}html #plus{right:calc(var(--g) - 8px)}
+html #bar{padding:0 var(--g) 0 0}html #back{margin-left:calc(var(--g) - 13px)}
+html #call{left:var(--g)}html #sheet{right:var(--g)}html #diag{padding-right:var(--g)}
+html #dspd,html #dthr,html #dgear{left:var(--g)}html #dst,html #dgo{right:var(--g)}html #load{--mx:var(--g)}
+}
 </style></head><body>
 <style>
 /* Splash. Order and positions follow the Figma recording; every change is a soft crossfade. */
@@ -465,18 +459,7 @@ function paintUI(){
 // Carousel. pos is which card is selected, as a decimal while moving. Card width follows pos,
 // and each card starts one fixed gap after the one before it, so spacing never changes.
 const row=$('row'),GAP=24;let pos=0,raf=0,dg=null,dragged=0,wt=0;
-// Side spacing, kept separately for landscape and portrait. null = the built-in layout
-const GAPS={};try{Object.assign(GAPS,JSON.parse(localStorage.getItem('garage-gap'))||{})}catch{}
-const gapKey=()=>innerWidth>innerHeight?'land':'port',gapOf=()=>{const v=GAPS[gapKey()];return typeof v==='number'?v:null};
-const gapSet=pop=>{const v=gapOf(),r=document.documentElement;r.classList.toggle('gap',v!==null);r.style.setProperty('--g',(v??0)+'px');if(pop)r.style.setProperty('--gp',(v??0)+'px');if($('k0'))lay()};
-const gapNow=()=>Math.round(gapOf()??innerWidth-$('pill').getBoundingClientRect().right);
-const gapHtml=()=>`<div id="gapf"><div class="r"><label for="gapr"><b>Side spacing</b><span class="tag">Temporary</span></label><output id="gapo">${gapNow()} px</output></div><input type="range" id="gapr" min="0" max="${gapKey()==='land'?100:48}" value="${gapNow()}"><div class="r"><span class="small">For ${gapKey()==='land'?'landscape':'portrait'}. Turn the phone to set the other.</span><button id="gapx">Reset</button></div></div>`;
-const gapWire=()=>{const i=$('gapr'),p=$('pop'),end=()=>{p.classList.remove('peek');gapSet(true)};if(!i)return;
- i.oninput=()=>{if(gapOf()===null)document.documentElement.style.setProperty('--gp',gapNow()+'px');GAPS[gapKey()]=+i.value;$('gapo').textContent=i.value+' px';store('garage-gap',GAPS);gapSet()};
- i.onpointerdown=()=>p.classList.add('peek');i.onpointerup=i.onpointercancel=i.onchange=end;
- $('gapx').onclick=()=>{delete GAPS[gapKey()];store('garage-gap',GAPS);gapSet(true);i.value=gapNow();$('gapo').textContent=gapNow()+' px'}};
-addEventListener('resize',()=>{gapSet(true);if($('gapr')&&open==='gear')popup('gear')});
-const dims=()=>{const H=row.clientHeight-36,big=H*16/9;return{H,big,low:big*.6,at:(gapOf()??(innerWidth<=640?20:32))-row.offsetLeft}};
+const dims=()=>{const H=row.clientHeight-36,big=H*16/9;return{H,big,low:big*.6,at:$('hero').offsetLeft-row.offsetLeft}};
 const lay=()=>{if(!row.clientWidth)return;const{big,low,at}=dims(),q=Math.max(0,Math.min(R.length-1,pos)),w=R.map((_,i)=>low+(big-low)*Math.max(0,1-Math.abs(i-q))),n=Math.floor(q);
  let x=at-(pos-n)*(w[n]+GAP);for(let i=0;i<n;i++)x-=w[i]+GAP;
  R.forEach((_,i)=>{const e=$('k'+i);e.style.transform=`translateX(${x.toFixed(2)}px)`;e.style.width=w[i].toFixed(2)+'px';e.firstChild.style.height=(w[i]*9/16).toFixed(2)+'px';e.lastChild.style.opacity=Math.min(1,Math.abs(i-q)).toFixed(2);e.classList.toggle('on',i===ri);e.setAttribute('aria-pressed',i===ri);x+=w[i]+GAP})};
@@ -493,7 +476,8 @@ const drop=e=>{if(!dg||e.pointerId!==dg.id)return;const d=dg;dg=null;row.classLi
  dragged=performance.now();const v=e.timeStamp-d.pt>90?0:d.v,n=Math.max(0,Math.min(R.length-1,Math.round(pos-v*180/stride())));if(n!==ri)choose(n);glide(n)};
 row.addEventListener('pointerup',drop);row.addEventListener('pointercancel',drop);
 row.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(raf);const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;move(Math.max(0,Math.min(R.length-1,pos+d/stride())));clearTimeout(wt);wt=setTimeout(()=>glide(ri),140)},{passive:false});
-gapSet(true);const rowo=new ResizeObserver(()=>lay());rowo.observe(row);
+try{localStorage.removeItem('garage-gap')}catch{}
+const rowo=new ResizeObserver(()=>lay());rowo.observe(row);
 function choose(i){slide=Math.sign(i-ri);const f=row.contains(document.activeElement);ri=i;cur3=R[i];sel=null;draw();if(f)$('k'+i).focus({preventScroll:true})}
 function pick(i){i=Math.max(0,Math.min(R.length-1,i));if(i!==ri)choose(i);glide(i)}
 // Notifications and settings
@@ -581,9 +565,9 @@ function popup(which){if(which&&dr.run)stop();open=which;for(const k of['wifi','
  }else if(which==='wifi'){const on=navigator.onLine,live=R.filter(b=>!b.off);p.innerHTML=`<h2 id="popt">Connection</h2><div class="kv"><b>This device</b><span>Internet</span><span>${on?'Online':'Offline'}</span><span>Controller</span><span style="text-align:right;max-width:190px;overflow-wrap:anywhere">${padName?esc(padName.replace(/\s*\(.*$/,'').replace(/ Extended Gamepad$/i,'')):'Not detected'}</span></div>${live.map(b=>`<div class="kv"><b>${esc(b.name)}</b><span>Network</span><span>Workshop 2.4 GHz</span><span>Signal at robot</span><span>−54 dBm, strong</span><span>Address</span><span>192.168.1.42</span><span>Delay</span><span>11 ms</span></div>`).join('')}<p class="small" style="padding-bottom:10px">Reported by the robot. Sample data.</p>`;
  }else if(stab==='cards')cardTab();
  else{const row2=(k,t,d)=>`<button class="it" role="switch" id="set-${k}" aria-checked="${SET[k]}"><span><b>${t}</b><span class="small">${d}</span></span><span class="tg"></span></button>`;
-  p.innerHTML=TABS()+`${gapHtml()}${row2('nums','Battery numbers on every card','Off shows a fill level on smaller cards')}${row2('skyOn','Time of day and weather','Stars, headlights and light rain')}${!SET.skyOn?'':`<div class="sk"><div class="cho" role="group" aria-label="Sky">${['Auto','Day','Night','Rain'].map(x=>`<button data-sky="${x}" aria-pressed="${SET.sky===x}">${x}</button>`).join('')}</div></div>`}${row2('splash','Splash screen','Plays your logo when the app opens')}<div class="two"><button id="spplay">Play it now</button></div>${installed?'':`<button class="it" role="switch" id="fs" aria-checked="${!!fsEl()}"><span><b>Full screen</b><span class="small" id="fsmsg" aria-live="polite">Hides the bars around the app</span></span><span class="tg"></span></button>`}<div class="pic"><span><b>Background image</b><span class="small" id="bgmsg" aria-live="polite">${bg?'Replaces the large model in the garage':'Use your own photo in place of the large model'}</span></span>${bg?`<span class="th" style="background-image:url(${bg})"></span>`:''}</div><div class="two"><button class="main" id="bgpick">${bg?'Change image':'Choose image'}</button>${bg?'<button id="bgoff">Remove</button>':''}</div>${bg?bgRow('load','Use on the loading screen','Shows behind the tips and progress bar')+bgRow('proj','Use in the project menu','Shows behind the see-through model'):''}<input type="file" id="bgfile" accept="image/*" hidden>`;
+  p.innerHTML=TABS()+`${row2('nums','Battery numbers on every card','Off shows a fill level on smaller cards')}${row2('skyOn','Time of day and weather','Stars, headlights and light rain')}${!SET.skyOn?'':`<div class="sk"><div class="cho" role="group" aria-label="Sky">${['Auto','Day','Night','Rain'].map(x=>`<button data-sky="${x}" aria-pressed="${SET.sky===x}">${x}</button>`).join('')}</div></div>`}${row2('splash','Splash screen','Plays your logo when the app opens')}<div class="two"><button id="spplay">Play it now</button></div>${installed?'':`<button class="it" role="switch" id="fs" aria-checked="${!!fsEl()}"><span><b>Full screen</b><span class="small" id="fsmsg" aria-live="polite">Hides the bars around the app</span></span><span class="tg"></span></button>`}<div class="pic"><span><b>Background image</b><span class="small" id="bgmsg" aria-live="polite">${bg?'Replaces the large model in the garage':'Use your own photo in place of the large model'}</span></span>${bg?`<span class="th" style="background-image:url(${bg})"></span>`:''}</div><div class="two"><button class="main" id="bgpick">${bg?'Change image':'Choose image'}</button>${bg?'<button id="bgoff">Remove</button>':''}</div>${bg?bgRow('load','Use on the loading screen','Shows behind the tips and progress bar')+bgRow('proj','Use in the project menu','Shows behind the see-through model'):''}<input type="file" id="bgfile" accept="image/*" hidden>`;
   for(const k in SET)if($('set-'+k))$('set-'+k).onclick=()=>{SET[k]=!SET[k];$('set-'+k).setAttribute('aria-checked',SET[k]);store('garage-set',SET);chrome();if(k==='skyOn'){popup('gear');$('set-skyOn').focus({preventScroll:true})}};
-  if($('fs'))$('fs').onclick=toggleFs;$('spplay').onclick=splashPlay;gapWire();p.querySelectorAll('[data-sky]').forEach(e=>e.onclick=()=>{SET.sky=e.dataset.sky;store('garage-set',SET);p.querySelectorAll('[data-sky]').forEach(x=>x.setAttribute('aria-pressed',x===e))});tabs();bgWire();$('bgpick').onclick=()=>$('bgfile').click();$('bgfile').onchange=e=>e.target.files[0]&&useImage(e.target.files[0]);if($('bgoff'))$('bgoff').onclick=()=>{bg='';try{localStorage.removeItem('garage-bg')}catch{}draw();popup('gear')};}
+  if($('fs'))$('fs').onclick=toggleFs;$('spplay').onclick=splashPlay;p.querySelectorAll('[data-sky]').forEach(e=>e.onclick=()=>{SET.sky=e.dataset.sky;store('garage-set',SET);p.querySelectorAll('[data-sky]').forEach(x=>x.setAttribute('aria-pressed',x===e))});tabs();bgWire();$('bgpick').onclick=()=>$('bgfile').click();$('bgfile').onchange=e=>e.target.files[0]&&useImage(e.target.files[0]);if($('bgoff'))$('bgoff').onclick=()=>{bg='';try{localStorage.removeItem('garage-bg')}catch{}draw();popup('gear')};}
 }
 for(const k of['wifi','bell','gear'])$(k).onclick=()=>popup(open===k?null:k);
 // A tap outside only closes the panel; it doesn't also press what is underneath
