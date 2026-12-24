@@ -38,6 +38,7 @@ html #bar{padding:0 var(--g) 0 0}html #back{margin-left:calc(var(--g) - 13px)}
 html #call{left:var(--g)}html #sheet{right:var(--g)}html #diag{padding-right:var(--g)}
 html #dspd,html #dthr,html #dgear{left:var(--g)}html #dst,html #dgo{right:var(--g)}html #load{--mx:var(--g)}
 }
+#wake{position:fixed;inset:0;width:100%;height:100%;border:0;border-radius:0;padding:0;background:rgba(12,12,13,.62);z-index:40;display:grid;place-items:center;color:#fff;pointer-events:auto;animation:wk .25s}#wake[hidden]{display:none}#wake>span{display:grid;justify-items:center;gap:4px;background:#2b2b2d;border-radius:20px;padding:20px 30px 22px;box-shadow:0 14px 40px rgba(0,0,0,.5);font-size:17px}#wake svg{width:40px;height:40px;margin-bottom:4px;fill:none;stroke:#c8f031;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}#wake:focus-visible{outline:0}@keyframes wk{from{opacity:0}}
 </style></head><body>
 <style>
 /* Splash. Order and positions follow the Figma recording; every change is a soft crossfade. */
@@ -132,7 +133,7 @@ if(on)document.getElementById('splash').classList.add('play')}
 .kv{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:8px 0 9px;border-top:1px solid var(--line)}.kv b{grid-column:1/-1;font-weight:600}.kv span:nth-of-type(odd){color:var(--mute)}.kv span:nth-of-type(even){text-align:right}
 #pop .pic{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}#pop .pic>span{flex:1}.pic b{display:block;font-weight:600}.pic .small{display:block}
 #pop .th{flex:none!important;width:72px;height:44px;border-radius:8px;background:#1f1f1f center/cover;border:1px solid var(--line)}
-#pop .sub{display:grid;grid-template-columns:1fr 84px;gap:0 16px;align-items:center;padding:0 0 10px 14px;border-left:2px solid var(--line);margin-bottom:8px}#pop .sub .it{border:0;min-height:44px;padding:4px 0;grid-column:1/-1}#pop .sub .fld{border:0;padding:4px 0 0}#pop .sub .pv{height:52px;border-radius:8px;background:center/cover;border:1px solid var(--line)}
+#pop .sub{display:grid;grid-template-columns:1fr 84px;gap:0 16px;align-items:center;padding:0 0 10px 14px;border-left:2px solid var(--line);margin-bottom:8px}#pop .sub .it{border:0;min-height:44px;padding:4px 0;grid-column:1/-1}#pop .sub .fld{border:0;padding:4px 0 0}#pop .bgr{align-items:center}#pop .bgr .th{margin:0 4px 0 0}#pop .th.off{opacity:.4;filter:grayscale(1)}#pop .lk{display:block;padding-right:2px}#pop .lk .cs{margin:0 -4px}#pop .lk .it{padding:6px 0}#pop .sub .pv{height:52px;border-radius:8px;background:center/cover;border:1px solid var(--line)}
 #pop .two{display:flex;gap:8px;padding-bottom:12px}#pop .two button{border-radius:22px;background:rgba(255,255,255,.12);font-weight:600;padding:0 16px}#pop .two .main{background:#fff}
 .ord{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0}.ord button{width:44px;padding:0;border-radius:12px;background:rgba(255,255,255,.1);font-weight:600}.ord [aria-pressed=true]{background:#fff;color:#161518}
 .seg{display:flex;background:#1f1f1f;border-radius:22px;padding:3px;margin:2px 0 10px}.seg button{flex:1;min-height:40px;border-radius:20px;color:var(--mute);font-weight:600}.seg [aria-selected=true]{background:#fff;color:#161518}
@@ -198,7 +199,7 @@ ol{margin:0;padding:0;list-style:none}ol li{padding:12px 0;border-top:1px solid 
 </style>
 <style>
 #drive{position:absolute;inset:0}#dpad{position:absolute;inset:60px 0 0;pointer-events:auto;touch-action:none}
-#dspd{position:absolute;left:32px;top:84px}#dspd b{display:block;font-weight:600;font-size:clamp(64px,10.500vw,112px);line-height:.9;letter-spacing:-.03em}
+#dspd{position:absolute;left:32px;top:84px}#drive #dspd{pointer-events:auto;background:none;border:0;padding:0;height:auto;min-height:0;color:inherit;text-align:left;transition:transform .18s;transform-origin:0 50%;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}#drive.run #dspd{pointer-events:none}#dspd.hold{transform:scale(.94)}#dspd .small{display:block}#dunit{position:absolute;pointer-events:auto;left:var(--ux,20px);top:var(--uy,190px);z-index:3;display:flex;gap:4px;background:#2b2b2d;border-radius:16px;padding:4px;box-shadow:0 10px 30px rgba(0,0,0,.45)}#dunit[hidden]{display:none}#dunit button{min-width:64px;height:44px;padding:0 10px;border-radius:13px;background:none;color:#fff;font-weight:600}#dunit [aria-pressed=true]{background:#fff;color:#161518}#dspd b{display:block;font-weight:600;font-size:clamp(64px,10.500vw,112px);line-height:.9;letter-spacing:-.03em}
 #dthr{position:absolute;left:32px;top:calc(84px + clamp(64px,10.500vw,112px) + 34px);width:180px}#dthr div{height:7px;border-radius:4px;background:rgba(255,255,255,.18);margin-top:7px;overflow:hidden}#dthr i{display:block;height:100%;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
 #dgear{position:absolute;left:32px;bottom:24px;display:flex;gap:6px}#dgear button{width:44px;padding:0;border-radius:12px;background:rgba(255,255,255,.1);color:var(--mute);font-weight:600}#dgear [aria-pressed=true]{background:#fff;color:#161518}
 #dst{position:absolute;right:28px;top:76px;width:190px}#dst div{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-top:1px solid var(--line)}#dst div:first-child{border:0}#dst b{font-weight:600;font-size:19px}#dst i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#96969b;margin-right:7px}#dst.ok i{background:#c8f031}
@@ -207,7 +208,7 @@ ol{margin:0;padding:0;list-style:none}ol li{padding:12px 0;border-top:1px solid 
 .stk{position:absolute;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:50%;border:2px solid rgba(255,255,255,.4);pointer-events:none}.stk i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(255,255,255,.85)}
 @media(max-width:640px){.gw{display:none}#back{min-width:44px}#back .chev{margin:0}#tabs button{padding:0 8px}#dspd,#dthr,#dgear{left:20px}#dspd{top:112px}#dthr{top:212px;width:130px}#dst{right:20px;top:104px;width:166px}#dst b{font-size:17px}#dgo{right:20px;width:170px}}
 </style>
-<div id="drive" hidden><div id="dpad"></div><div id="dspd"><b>0.0</b><span class="small">mph</span></div><div id="dthr"><span class="small">Throttle</span><div><i></i></div></div>
+<div id="drive" hidden><div id="dpad"></div><button id="dspd" aria-label="Speed, hold to change units"><b>0.0</b><span class="small">mph</span></button><div id="dunit" role="group" aria-label="Speed units" hidden><button data-u="mph">mph</button><button data-u="kph">km/h</button><button data-u="ms">m/s</button></div><div id="dthr"><span class="small">Throttle</span><div><i></i></div></div>
 <div id="dst"><div><span class="small">Link</span><span><i></i><b id="d-l"></b></span></div><div><span class="small">Battery</span><b id="d-b"></b></div><div><span class="small">Motor</span><b id="d-m"></b></div><div><span class="small">Steering</span><b id="d-s"></b></div></div>
 <div id="dmsg" role="status"></div><div class="stk" id="stk1" hidden><i></i></div><div class="stk" id="stk2" hidden><i></i></div>
 <div id="dgear" role="group" aria-label="Gear"><button data-g="-1" aria-label="Reverse">R</button><button data-g="0" aria-label="Neutral">N</button><button data-g="1" aria-label="Drive">D</button></div><button id="dgo"></button></div>
@@ -230,6 +231,7 @@ ol{margin:0;padding:0;list-style:none}ol li{padding:12px 0;border-top:1px solid 
 @media(max-width:640px){#load{--mx:20px;--my:20px}#lid{max-width:56%}#ltip{top:30%;max-width:calc(100% - 40px)}#ltip h2{font-size:27px}#ltip p{font-size:17px;margin-left:4px}#lbar{bottom:130px;width:calc(100% - 40px)}#lpc{font-size:52px}#lmsg{font-size:18px}}
 @media(min-width:641px) and (max-width:1000px){#bar h1{max-width:min(210px,24vw)}.pad #bar h1{max-width:min(150px,17.5vw)}#tabs button{padding:0 10px}}
 </style>
+<button id="wake" hidden><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 5 6l-.6 3a2.3 2.3 0 0 1-4 .9L15.500 15h-7l-1.900 1.900a2.300 2.300 0 0 1-4-.9L2 13a5 5 0 0 1 5-6zM8 9.500v3M6.500 11h3M16 10.500v0M17.500 12v0"/></svg><b>Tap to wake your controller</b><span class="small">Then press any button on it</span></span></button>
 <div id="load" role="dialog" aria-label="Loading project" aria-hidden="true"><div id="lbg"></div><img src="logo.png" alt="MKARD" width="720" height="226"><div id="lid"><div id="lname"></div><div id="lst"><i></i><span></span></div></div>
 <div id="ltip"><h2></h2><p></p></div>
 <div id="lbar"><div id="lpc">0%</div><div id="ltrk" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><i></i></div><div id="lmsg" aria-live="polite"></div></div>
@@ -328,8 +330,8 @@ const WARN='<svg viewBox="0 0 22 20" role="img" aria-label="Battery problem"><pa
 const cards=()=>{$('row').innerHTML=R.map((b,i)=>`<button data-i="${i}" id="k${i}"><span class="art"><span class="fill"></span><span class="ro"></span><span class="live ${b.off?'':'ok'}" role="img" aria-label="${b.off?'Offline':'Connected'}"></span>${fault(b)?'<span class="dot" role="img" aria-label="1 fault">1</span>':''}${b.warn?`<span class="bat">${WARN}</span>`:b.bat==null?'<span class="bat" role="img" aria-label="No battery reading"></span>':`<span class="bat" role="img" aria-label="Battery ${b.bat}%"><i style="width:${b.bat}%"></i><b>${b.bat}</b></span>`}</span><span class="nm">${esc(b.name)}</span></button>`).join('');
  tint()};
 // Card looks: one shared look, or one per card. t is transparency 0-100, c is a hex color or null for the project's own.
-const CS={all:true,a:{t:0,c:null,m:true},per:{}};
-{const hex=c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c)?c:null,look=x=>({t:Math.max(0,Math.min(100,+x?.t||0)),c:hex(x?.c),m:x?.m!==false});let v;try{v=JSON.parse(localStorage.getItem('garage-cards'))}catch{}
+const CS={all:true,a:{t:0,c:null,m:true,g:false,gc:null,i:true},per:{}};
+{const hex=c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c)?c:null,look=x=>({t:Math.max(0,Math.min(100,+x?.t||0)),c:hex(x?.c),m:x?.m!==false,g:!!x?.g,gc:hex(x?.gc),i:x?.i!==false});let v;try{v=JSON.parse(localStorage.getItem('garage-cards'))}catch{}
  if(v){CS.all=v.all!==false;CS.a=look(v.a);for(const k in v.per||{})CS.per[k]=look(v.per[k])}}
 const lookOf=b=>CS.all?CS.a:CS.per[b.id]||CS.a;
 const tint=()=>R.forEach((b,i)=>{const e=$('k'+i)?.firstChild;if(!e)return;const{t,c,m}=lookOf(b),g=c||(b.kind==='car'?'#5b5c62':b.kind?b.c[0]:'#7d7d7d');
@@ -354,7 +356,7 @@ const SETUP={
 let saved={};try{const v=JSON.parse(localStorage.getItem('garage-config'));if(v&&typeof v==='object')saved=v}catch{}
 const okv=(i,v)=>i.sw?typeof v==='boolean':i.o?i.o.includes(v):typeof v==='number'&&v>=i.min&&v<=i.max;
 const conf=(b,id)=>Object.fromEntries((SETUP[b.kind]?.[id]||[]).map(i=>{const v=saved[b.id]?.[id]?.[i.k];return[i.k,okv(i,v)?v:i.d]}));
-const sv=(i,v)=>i.sw?(v?'On':'Off'):i.o?v:(i.step<1?v.toFixed(i.step<.1?2:1):String(v)).replace('-','−')+i.u;
+const sv=(i,v)=>i.sw?(v?'On':'Off'):i.o?v:i.u===' mph'?spdT(v):(i.step<1?v.toFixed(i.step<.1?2:1):String(v)).replace('-','−')+i.u;
 // Details in Overview show the saved settings, not a second copy of them
 const LINK={servo:{'Turning range':c=>`−${c.left}° to ${c.right}°`,'Warns above':c=>c.warn.toFixed(2)+' A'},motor:{'Warns above':c=>c.warn+' °C or 12 A'},esp:{'Stops motors after':c=>c.fail+' ms with no signal'},battery:{'Warns below':(c,v)=>c.cut?c.cut.toFixed(2)+' V':v},motors:{'Warns above':c=>c.warn+' °C'},jetson:{'Warns above':c=>c.warn+' °C'},gps:{Needs:c=>c.sat+' or more satellites'}};
 let draft=null,after=null,justSaved=false;
@@ -481,12 +483,26 @@ const rowo=new ResizeObserver(()=>lay());rowo.observe(row);
 function choose(i){slide=Math.sign(i-ri);const f=row.contains(document.activeElement);ri=i;cur3=R[i];sel=null;draw();if(f)$('k'+i).focus({preventScroll:true})}
 function pick(i){i=Math.max(0,Math.min(R.length-1,i));if(i!==ri)choose(i);glide(i)}
 // Notifications and settings
-const SET={nums:false,splash:true,sky:'Auto',skyOn:true};
+const SET={nums:false,splash:true,sky:'Auto',skyOn:true,unit:'mph',bgOn:true};
 // The connected controller's name, and whether it is a PlayStation one (054c is Sony's USB id)
 let padName='',isPS=false;const PSRE=/054c|playstation|dualsense|dualshock|^wireless controller/i;
 let bg='';try{bg=localStorage.getItem('garage-bg')||'';if(!bg.startsWith('data:image/'))bg=''}catch{}
+// Ghost look (the see-through style from Status) for the large model. Cards keep theirs in CS, together or one by one. g = on, c = ghost color or null for gray, i = show the parts inside.
+const GRAY='#dcd9de',LOOK={big:{g:false,c:null,i:true,match:false}},bigLook=()=>{if(!LOOK.big.match)return LOOK.big;const l=lookOf(cur3);return{g:l.g,c:l.gc,i:l.i}};
+try{const v=JSON.parse(localStorage.getItem('garage-look'));for(const k in LOOK)if(v?.[k])LOOK[k]={g:!!v[k].g,c:/^#[0-9a-f]{6}$/i.test(v[k].c)?v[k].c:null,i:v[k].i!==false,match:!!v[k].match};
+ // the card ghost used to be stored here
+ if(v?.card){Object.assign(CS.a,{g:!!v.card.g,gc:/^#[0-9a-f]{6}$/i.test(v.card.c)?v.card.c:null,i:v.card.i!==false});for(const k in CS.per)Object.assign(CS.per[k],{g:CS.a.g,gc:CS.a.gc,i:CS.a.i});localStorage.setItem('garage-cards',JSON.stringify(CS));localStorage.setItem('garage-look',JSON.stringify(LOOK))}}catch{}
+const GC=COL.slice(0,5).map((c,i)=>[c[0],CN[i]]).concat([['#c8f031','Lime']]),lookName=c=>{return!c?'Gray':GC.find(x=>x[0]===c)?.[1]||'Custom'};
+const lookHtml=(k,v)=>{const own=v.c&&!GC.some(x=>x[0]===v.c);return`<div class="sub lk">${k!=='big'?'':`<button class="it" role="switch" id="lm" aria-checked="${v.match}"><span><b>Match card</b><span class="small">Same ghost look as the selected card</span></span><span class="tg"></span></button>`}${v.match?'</div>':`<button class="it" role="switch" id="lg-${k}" aria-checked="${v.g}"><span><b>Ghost</b><span class="small">See-through, like in Status</span></span><span class="tg"></span></button>${!v.g?'':`<div class="fld"><div class="t">Ghost color<span id="lc-${k}">${lookName(v.c)}</span></div><div class="cs" role="group" aria-label="Ghost color"><label style="--c:${GRAY}"><input type="radio" name="lk-${k}" value="" aria-label="Gray" ${v.c?'':'checked'}></label>${GC.map(([h,n])=>`<label style="--c:${h}"><input type="radio" name="lk-${k}" value="${h}" aria-label="${n}" ${v.c===h?'checked':''}></label>`).join('')}<label id="lo-${k}" class="${own?'sel':''}" style="--c:${own?v.c:'conic-gradient(red,yellow,lime,cyan,blue,magenta,red)'}"><input type="color" id="lp-${k}" value="${own?v.c:'#2f7bff'}" aria-label="Custom color"></label></div></div><button class="it" role="switch" id="li-${k}" aria-checked="${v.i}"><span><b>Show internals</b><span class="small">Motor, battery and other parts inside</span></span><span class="tg"></span></button>`}</div>`}`};
+let artT=0;const artQ=new Set(),reArt=(l=R)=>{l.forEach(b=>artQ.add(b));clearTimeout(artT);artT=setTimeout(()=>{for(const b of artQ)if(R.includes(b))art(b);artQ.clear();tint()},90)};
+const lookWire=(k,v,save)=>{if(k==='big'&&$('lm'))$('lm').onclick=()=>{v.match=!v.match;save();popup('gear');$('lm').focus({preventScroll:true})};if(!$('lg-'+k))return;const all=()=>document.querySelectorAll(`[name=lk-${k}]`),done=()=>{save();if($('lc-'+k))$('lc-'+k).textContent=lookName(v.c)};
+ $('lg-'+k).onclick=()=>{v.g=!v.g;done();popup('gear');$('lg-'+k).focus({preventScroll:true})};if(!v.g)return;
+ $('li-'+k).onclick=()=>{v.i=!v.i;$('li-'+k).setAttribute('aria-checked',v.i);done()};
+ all().forEach(e=>e.onchange=()=>{$('lo-'+k).className='';v.c=e.value||null;done()});
+ $('lp-'+k).oninput=e=>{all().forEach(x=>x.checked=false);$('lo-'+k).className='sel';$('lo-'+k).style.setProperty('--c',e.target.value);v.c=e.target.value;done()}};
 const cardM=()=>CS.all?CS.a.m:R.some(b=>lookOf(b).m),setCardM=m=>{CS.a.m=m;for(const k in CS.per)CS.per[k].m=m;store('garage-cards',CS);tint()};
 try{Object.assign(SET,JSON.parse(localStorage.getItem('garage-set'))||{})}catch{}
+if(!['mph','kph','ms'].includes(SET.unit))SET.unit='mph';
 // Large garage model: its own switch. People who already had an image keep the look they had.
 if(typeof SET.big!=='boolean'){SET.big=!bg;try{localStorage.setItem('garage-set',JSON.stringify(SET))}catch{}}
 let seen=[],open=null;try{seen=JSON.parse(localStorage.getItem('garage-seen'))||[]}catch{}
@@ -505,7 +521,7 @@ try{const v=JSON.parse(localStorage.getItem('garage-bgx'));for(const k in BX)if(
 const look=x=>`grayscale(${x.gray?1:0}) brightness(${x.br/100})`;
 let bgKey='';
 const photo=()=>{const key=bg.length+bg.slice(-40);if(bg&&key!==bgKey)for(const k of['bg','bgp','lbg'])$(k).style.backgroundImage=`url(${bg})`;bgKey=key;
- const has=!!bg,L=has&&BX.load.on,Q=has&&BX.proj.on;$('bg').style.opacity=+(has&&view==='home');$('bgp').style.opacity=+(Q&&view!=='home');$('bgp').style.filter=look(BX.proj);
+ const has=!!bg&&SET.bgOn,L=has&&BX.load.on,Q=has&&BX.proj.on;$('bg').style.opacity=+(has&&view==='home');$('bgp').style.opacity=+(Q&&view!=='home');$('bgp').style.filter=look(BX.proj);
  $('lbg').style.opacity=+L;$('lbg').style.filter=look(BX.load);$('load').classList.toggle('pic',L)};
 const bgRow=(k,t,d)=>{const x=BX[k];return`<button class="it" role="switch" id="b-${k}" aria-checked="${x.on}"><span><b>${t}</b><span class="small">${d}</span></span><span class="tg"></span></button>${x.on?`<div class="sub"><button class="it" role="switch" id="g-${k}" aria-checked="${x.gray}"><span><b>Grayscale</b></span><span class="tg"></span></button><div class="fld"><label class="t" for="r-${k}">Brightness<span id="v-${k}">${x.br}%</span></label><input type="range" id="r-${k}" min="10" max="150" step="5" value="${x.br}"></div><div class="pv" id="p-${k}" role="img" aria-label="Preview" style="background-image:url(${bg});filter:${look(x)}"></div></div>`:''}`};
 const bgWire=()=>{for(const k in BX){const x=BX[k],done=()=>{store('garage-bgx',BX);photo();if($('p-'+k))$('p-'+k).style.filter=look(x)};if(!$('b-'+k))continue;
@@ -527,7 +543,7 @@ const sky=(()=>{const c=$('sky'),x=c.getContext('2d');let W=0,H=0,mode='',stars=
 // Shrinks the photo so it loads fast and fits in browser storage
 function useImage(file){const u=URL.createObjectURL(file),im=new Image(),say=t=>{if($('bgmsg'))$('bgmsg').textContent=t};say('Loading…');
  im.onload=()=>{const k=Math.min(1,1920/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));const x=c.getContext('2d');x.fillStyle='#1f1f1f';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
-  bg=c.toDataURL('image/jpeg',.84);let ok=true;try{localStorage.setItem('garage-bg',bg)}catch{ok=false;try{localStorage.removeItem('garage-bg')}catch{}}
+  bg=c.toDataURL('image/jpeg',.84);SET.bgOn=true;store('garage-set',SET);let ok=true;try{localStorage.setItem('garage-bg',bg)}catch{ok=false;try{localStorage.removeItem('garage-bg')}catch{}}
   draw();popup('gear');if(!ok)say('Showing now, but this browser could not save it for next time')};
  im.onerror=()=>{URL.revokeObjectURL(u);say('That file could not be opened as an image. Try a JPEG or PNG.')};im.src=u}
 const online=()=>{$('wifi').style.opacity=navigator.onLine?1:.45;if(open==='wifi')popup('wifi')};addEventListener('online',online);addEventListener('offline',online);online();
@@ -541,25 +557,25 @@ const swap=(i,j)=>{[R[i],R[j]]=[R[j],R[i]];ri=R.indexOf(cur3);saveOrder();if(vie
 const TABS=()=>`<h2 id="popt">Settings</h2><div class="seg" role="tablist"><button role="tab" id="tab-app" aria-selected="${stab==='app'}">General</button><button role="tab" id="tab-cards" aria-selected="${stab==='cards'}">Cards</button></div>`;
 const tabs=()=>{for(const k of['app','cards'])$('tab-'+k).onclick=()=>{stab=k;ct=null;popup('gear');$('tab-'+k).focus({preventScroll:true})}};
 function cardTab(){
- const b=R.find(x=>x.id===ct)||cur3;ct=b.id;const v=lookOf(b),HX=COL.map(c=>c[0]),own=v.c&&!HX.includes(v.c),cn=()=>{const c=lookOf(b).c;return!c?(CS.all?"Each project's own":"Project's own"):CN[HX.indexOf(c)]||'Custom'};
+ const b=R.find(x=>x.id===ct)||cur3;ct=b.id;const v=lookOf(b),gv={g:v.g,c:v.gc,i:v.i},HX=COL.map(c=>c[0]),own=v.c&&!HX.includes(v.c),cn=()=>{const c=lookOf(b).c;return!c?(CS.all?"Each project's own":"Project's own"):CN[HX.indexOf(c)]||'Custom'};
  const chips=pad=>`<div class="chips" style="padding:${pad}" role="group" aria-label="Choose a card">${R.map(x=>`<button data-c="${x.id}" aria-pressed="${x===b}">${esc(x.name)}</button>`).join('')}</div>`,top=$('pop').scrollTop;
  $('pop').innerHTML=TABS()+`<button class="it" role="switch" id="c-all" aria-checked="${CS.all}"><span><b>Change all cards together</b><span class="small">${CS.all?'Turn off to style one card at a time':'Pick a card below to change it'}</span></span><span class="tg"></span></button>
  ${CS.all?'':chips('2px 0 10px')}
  <div class="fld"><label class="t" for="c-t">Transparency<span id="c-tv">${v.t}%</span></label><input type="range" id="c-t" min="0" max="100" step="5" value="${v.t}"></div>
  <div class="fld"><div class="t">Background color<span id="c-cv">${cn()}</span></div><div class="cs" role="group" aria-label="Background color"><label style="--c:conic-gradient(#2f7bff 33%,#12b8a6 0 66%,#ff9a1f 0)"><input type="radio" name="cc" value="" aria-label="Project's own color" ${v.c?'':'checked'}></label>${HX.map((h,i)=>`<label style="--c:${h}"><input type="radio" name="cc" value="${h}" aria-label="${CN[i]}" ${v.c===h?'checked':''}></label>`).join('')}<label id="c-own" class="${own?'sel':''}" style="--c:${own?v.c:'conic-gradient(red,yellow,lime,cyan,blue,magenta,red)'}"><input type="color" id="c-pick" value="${own?v.c:'#7d7d7d'}" aria-label="Custom color"></label></div></div>
- <button class="it" role="switch" id="c-m" aria-checked="${v.m}"><span><b>${CS.all?'Show models on cards':'Show model on this card'}</b><span class="small">Turn off for a plain color card</span></span><span class="tg"></span></button>
+ <button class="it" role="switch" id="c-m" aria-checked="${v.m}"><span><b>${CS.all?'Show models on cards':'Show model on this card'}</b><span class="small">Turn off for a plain color card</span></span><span class="tg"></span></button>${v.m&&(CS.all||b.kind)?lookHtml('card',gv):''}
  <div class="fld"><div class="t">Card order<span>${esc(b.name)}</span></div>${CS.all?chips('8px 0 8px'):''}<div class="ord" role="group" aria-label="Position of ${esc(b.name)}">${R.map((x,i)=>`<button data-p="${i}" aria-pressed="${x===b}" aria-label="${x===b?`Position ${i+1}, current`:`Swap with ${esc(x.name)} in position ${i+1}`}">${i+1}</button>`).join('')}</div><p class="small" id="c-om" aria-live="polite">Tap a number to swap places with that card</p></div>
  <div class="two" style="padding-top:8px"><button id="c-reset">${CS.all?'Reset all cards':'Reset this card'}</button></div>`;
  tabs();$('pop').scrollTop=top;{const n=$('pop').querySelector('.chips [aria-pressed=true]');if(n)n.parentNode.scrollLeft=n.offsetLeft-n.parentNode.offsetLeft-24}
  const set=o=>{if(CS.all)Object.assign(CS.a,o);else CS.per[b.id]={...lookOf(b),...o};store('garage-cards',CS);tint();$('c-cv').textContent=cn()};
- $('c-all').onclick=()=>{CS.all=!CS.all;store('garage-cards',CS);tint();cardTab();$('c-all').focus({preventScroll:true})};
+ $('c-all').onclick=()=>{CS.all=!CS.all;store('garage-cards',CS);tint();reArt();cardTab();$('c-all').focus({preventScroll:true})};
  $('pop').querySelectorAll('[data-c]').forEach(e=>e.onclick=()=>{ct=e.dataset.c;const l=$('pop').querySelector('.chips').scrollLeft;if(view==='home')pick(R.findIndex(x=>x.id===ct));cardTab();$('pop').querySelector('.chips').scrollLeft=l;const n=$('pop').querySelector('.chips [aria-pressed=true]');n.scrollIntoView({block:'nearest',inline:'nearest'});n.focus({preventScroll:true})});
- $('c-m').onclick=()=>{const m=!lookOf(b).m;set({m});$('c-m').setAttribute('aria-checked',m)};
+ $('c-m').onclick=()=>{const m=!lookOf(b).m;set({m});cardTab();$('c-m').focus({preventScroll:true})};lookWire('card',gv,()=>{set({g:gv.g,gc:gv.c,i:gv.i});reArt(CS.all?R:[b])});
  $('pop').querySelectorAll('[data-p]').forEach(e=>e.onclick=()=>{const j=+e.dataset.p,i=R.indexOf(b);if(i===j)return;const o=R[j];swap(i,j);cardTab();$('c-om').textContent=`Swapped with ${o.name}`;$('pop').querySelector(`[data-p="${j}"]`).focus({preventScroll:true})});
  $('c-t').oninput=e=>{$('c-tv').textContent=e.target.value+'%';set({t:+e.target.value})};
  $('pop').querySelectorAll('[name=cc]').forEach(e=>e.onchange=()=>{$('c-own').className='';set({c:e.value||null})});
  $('c-pick').oninput=e=>{$('pop').querySelectorAll('[name=cc]').forEach(x=>x.checked=false);$('c-own').className='sel';$('c-own').style.setProperty('--c',e.target.value);set({c:e.target.value})};
- $('c-reset').onclick=()=>{set({t:0,c:null,m:true});cardTab()};
+ $('c-reset').onclick=()=>{set({t:0,c:null,m:true,g:false,gc:null,i:true});reArt(CS.all?R:[b]);cardTab()};
 }
 function popup(which){if(which&&dr.run)stop();open=which;for(const k of['wifi','bell','gear'])$(k).setAttribute('aria-expanded',k===which);const p=$('pop');p.hidden=!which;if(!which)return;
  if(which==='bell'){const l=notes();p.innerHTML=`<h2 id="popt">Notifications</h2>${l.length?l.map((n,i)=>`<button class="it ${n.bad?'bad':''}" data-n="${i}"><em></em><span><b>${esc(n.t)}</b><span class="small">${esc(n.d)}</span></span></button>`).join(''):'<p class="small" style="padding:8px 0 12px">Nothing needs your attention.</p>'}`;
@@ -568,9 +584,9 @@ function popup(which){if(which&&dr.run)stop();open=which;for(const k of['wifi','
  }else if(which==='wifi'){const on=navigator.onLine,live=R.filter(b=>!b.off);p.innerHTML=`<h2 id="popt">Connection</h2><div class="kv"><b>This device</b><span>Internet</span><span>${on?'Online':'Offline'}</span><span>Controller</span><span style="text-align:right;max-width:190px;overflow-wrap:anywhere">${padName?esc(padName.replace(/\s*\(.*$/,'').replace(/ Extended Gamepad$/i,'')):'Not detected'}</span></div>${live.map(b=>`<div class="kv"><b>${esc(b.name)}</b><span>Network</span><span>Workshop 2.4 GHz</span><span>Signal at robot</span><span>−54 dBm, strong</span><span>Address</span><span>192.168.1.42</span><span>Delay</span><span>11 ms</span></div>`).join('')}<p class="small" style="padding-bottom:10px">Reported by the robot. Sample data.</p>`;
  }else if(stab==='cards')cardTab();
  else{const row2=(k,t,d)=>`<button class="it" role="switch" id="set-${k}" aria-checked="${SET[k]}"><span><b>${t}</b><span class="small">${d}</span></span><span class="tg"></span></button>`;
-  p.innerHTML=TABS()+`${row2('nums','Battery numbers on every card','Off shows a fill level on smaller cards')}${row2('skyOn','Time of day and weather','Stars, headlights and light rain')}${!SET.skyOn?'':`<div class="sk"><div class="cho" role="group" aria-label="Sky">${['Auto','Day','Night','Rain'].map(x=>`<button data-sky="${x}" aria-pressed="${SET.sky===x}">${x}</button>`).join('')}</div></div>`}${row2('splash','Splash screen','Plays your logo when the app opens')}<div class="two"><button id="spplay">Play it now</button></div>${installed?'':`<button class="it" role="switch" id="fs" aria-checked="${!!fsEl()}"><span><b>Full screen</b><span class="small" id="fsmsg" aria-live="polite">Hides the bars around the app</span></span><span class="tg"></span></button>`}<div class="pic"><span><b>Background image</b><span class="small" id="bgmsg" aria-live="polite">${bg?'Shows behind the garage':'Put your own photo behind the garage'}</span></span>${bg?`<span class="th" style="background-image:url(${bg})"></span>`:''}</div><div class="two"><button class="main" id="bgpick">${bg?'Change image':'Choose image'}</button>${bg?'<button id="bgoff">Remove</button>':''}</div>${row2('big','Large model','The big one in the garage')}<button class="it" role="switch" id="cardm" aria-checked="${cardM()}"><span><b>Models on cards</b><span class="small">Off shows plain color cards</span></span><span class="tg"></span></button>${bg?bgRow('load','Use on the loading screen','Shows behind the tips and progress bar')+bgRow('proj','Use in the project menu','Shows behind the see-through model'):''}<input type="file" id="bgfile" accept="image/*" hidden>`;
-  for(const k in SET)if($('set-'+k))$('set-'+k).onclick=()=>{SET[k]=!SET[k];$('set-'+k).setAttribute('aria-checked',SET[k]);store('garage-set',SET);chrome();if(k==='skyOn'){popup('gear');$('set-skyOn').focus({preventScroll:true})}};
-  if($('fs'))$('fs').onclick=toggleFs;$('spplay').onclick=splashPlay;p.querySelectorAll('[data-sky]').forEach(e=>e.onclick=()=>{SET.sky=e.dataset.sky;store('garage-set',SET);p.querySelectorAll('[data-sky]').forEach(x=>x.setAttribute('aria-pressed',x===e))});tabs();bgWire();$('cardm').onclick=()=>{const m=!cardM();setCardM(m);$('cardm').setAttribute('aria-checked',m)};$('bgpick').onclick=()=>$('bgfile').click();$('bgfile').onchange=e=>e.target.files[0]&&useImage(e.target.files[0]);if($('bgoff'))$('bgoff').onclick=()=>{bg='';try{localStorage.removeItem('garage-bg')}catch{}draw();popup('gear')};}
+  p.innerHTML=TABS()+`${row2('nums','Battery numbers on every card','Off shows a fill level on smaller cards')}${row2('skyOn','Time of day and weather','Stars, headlights and light rain')}${!SET.skyOn?'':`<div class="sk"><div class="cho" role="group" aria-label="Sky">${['Auto','Day','Night','Rain'].map(x=>`<button data-sky="${x}" aria-pressed="${SET.sky===x}">${x}</button>`).join('')}</div></div>`}${row2('splash','Splash screen','Plays your logo when the app opens')}<div class="two"><button id="spplay">Play it now</button></div>${installed?'':`<button class="it" role="switch" id="fs" aria-checked="${!!fsEl()}"><span><b>Full screen</b><span class="small" id="fsmsg" aria-live="polite">Hides the bars around the app</span></span><span class="tg"></span></button>`}${bg?`<button class="it" role="switch" id="set-bgOn" aria-checked="${SET.bgOn}"><span><b>Background image</b><span class="small" id="bgmsg" aria-live="polite">${SET.bgOn?'Showing behind the garage':'Saved, not showing'}</span></span><span class="tg"></span></button><div class="two bgr"><span class="th${SET.bgOn?'':' off'}" role="img" aria-label="Saved image" style="background-image:url(${bg})"></span><button id="bgpick">Change</button><button id="bgoff">Remove</button></div>`:'<div class="pic"><span><b>Background image</b><span class="small" id="bgmsg" aria-live="polite">Put your own photo behind the garage</span></span></div><div class="two"><button class="main" id="bgpick">Choose image</button></div>'}${row2('big','Large model','The big one in the garage')}${SET.big?lookHtml('big',LOOK.big):''}<button class="it" role="switch" id="cardm" aria-checked="${cardM()}"><span><b>Models on cards</b><span class="small">Style them in the Cards tab</span></span><span class="tg"></span></button>${bg&&SET.bgOn?bgRow('load','Use on the loading screen','Shows behind the tips and progress bar')+bgRow('proj','Use in the project menu','Shows behind the see-through model'):''}<input type="file" id="bgfile" accept="image/*" hidden>`;
+  for(const k in SET)if($('set-'+k))$('set-'+k).onclick=()=>{SET[k]=!SET[k];$('set-'+k).setAttribute('aria-checked',SET[k]);store('garage-set',SET);chrome();if(k==='bgOn')photo();if(k==='skyOn'||k==='big'||k==='bgOn'){popup('gear');$('set-'+k).focus({preventScroll:true})}};
+  if($('fs'))$('fs').onclick=toggleFs;$('spplay').onclick=splashPlay;p.querySelectorAll('[data-sky]').forEach(e=>e.onclick=()=>{SET.sky=e.dataset.sky;store('garage-set',SET);p.querySelectorAll('[data-sky]').forEach(x=>x.setAttribute('aria-pressed',x===e))});tabs();bgWire();$('cardm').onclick=()=>{const m=!cardM();setCardM(m);popup('gear');$('cardm').focus({preventScroll:true})};lookWire('big',LOOK.big,()=>store('garage-look',LOOK));$('bgpick').onclick=()=>$('bgfile').click();$('bgfile').onchange=e=>e.target.files[0]&&useImage(e.target.files[0]);if($('bgoff'))$('bgoff').onclick=()=>{bg='';try{localStorage.removeItem('garage-bg')}catch{}draw();popup('gear')};}
 }
 for(const k of['wifi','bell','gear'])$(k).onclick=()=>popup(open===k?null:k);
 // A tap outside only closes the panel; it doesn't also press what is underneath
@@ -584,7 +600,7 @@ const TIPS={car:[['System stability','Rapid throttle changes can trigger thermal
 const STEPS={on:[[0,'Powering Systems...'],[34,'Initializing Components...'],[67,'Syncing Telemetry...'],[90,'Finalizing Processes...']],off:[[0,'Loading Saved Data...']]};
 const splash=$('splash'),splashOn=()=>splash.classList.contains('play');
 // The timers close the splash even if its animations never run
-let spT=0;const spDone=()=>{clearTimeout(spT);splash.classList.remove('play','bye')},spGuard=ms=>{clearTimeout(spT);spT=setTimeout(spDone,ms)};if(splashOn())spGuard(7500);
+let spT=0;const spDone=()=>{clearTimeout(spT);splash.classList.remove('play','bye');setTimeout(()=>wakeAsk(),150)},spGuard=ms=>{clearTimeout(spT);spT=setTimeout(spDone,ms)};if(splashOn())spGuard(7500);
 const splashEnd=()=>{splash.classList.add('bye');spGuard(400)},splashPlay=()=>{spGuard(7500);popup(null);splash.classList.remove('play','bye');void splash.offsetWidth;splash.classList.add('play')};
 splash.addEventListener('animationend',e=>{if(e.target===splash)spDone()});splash.onclick=splashEnd;
 let ld=null,tipN={};
@@ -622,7 +638,17 @@ const dr={run:false,gear:1,steer:0,thr:0,cmd:0,act:0,v:0,X:0,Z:0,h:0,far:0,temp:
 const canDrive=b=>b.kind==='car'||b.kind==='bot',TABV=()=>canDrive(cur3)?['drive','over','cfg']:['over','cfg'];
 const stop=note=>{dr.run=false;dr.thr=dr.steer=0;keys.clear();for(const k in touch)delete touch[k];$('stk1').hidden=$('stk2').hidden=true;dr.note=note||'';dgo()};
 const start=()=>{if(cur3.off||view!=='drive')return;const tip=pdrive?'':matchMedia('(pointer:coarse)').matches?'Left thumb steers, right thumb drives':'Arrow keys to drive, space to stop';dr.note=tip;dr.run=true;dgo();setTimeout(()=>{if(dr.note===tip)dr.note=''},2600)};
-const dgo=()=>{dgo2();chrome()};
+const dgo=()=>{dgo2();$('drive').classList.toggle('run',dr.run);if(dr.run)units(false);chrome()};
+// Speed is kept in mph everywhere and only converted when shown
+const UN={mph:[1,'mph'],kph:[1.609344,'km/h'],ms:[.44704,'m/s']},spd=v=>v*UN[SET.unit][0],spdT=v=>spd(v).toFixed(SET.unit==='ms'?1:0)+' '+UN[SET.unit][1];
+function units(on){const m=$('dunit');if(on){const a=$('dspd');m.style.setProperty('--ux',a.offsetLeft+'px');m.style.setProperty('--uy',a.offsetTop+a.offsetHeight+8+'px')}m.hidden=!on;$('dspd').lastChild.textContent=UN[SET.unit][1];m.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===SET.unit))}
+// Press and hold the speed to pick a unit. Only while stopped, because that area steers the car once you are driving.
+{const e=$('dspd');let t=0,x=0,y=0;const off=()=>{clearTimeout(t);e.classList.remove('hold')};
+ e.onpointerdown=v=>{if(dr.run||v.button)return;x=v.clientX;y=v.clientY;e.classList.add('hold');t=setTimeout(()=>{off();units(true)},450)};
+ e.onpointermove=v=>{if(Math.hypot(v.clientX-x,v.clientY-y)>12)off()};e.onpointerup=e.onpointercancel=e.onpointerleave=off;e.oncontextmenu=v=>v.preventDefault();
+ e.onclick=v=>{if(!v.detail&&!dr.run){units(true);$('dunit').querySelector('[aria-pressed=true]').focus()}};
+ $('dunit').onclick=v=>{const u=v.target.dataset.u;if(!u)return;SET.unit=u;store('garage-set',SET);units(false)};
+ addEventListener('pointerdown',v=>{if(!$('dunit').hidden&&!$('dunit').contains(v.target))units(false)},true)}
 const gear=g=>{if(cur3.off)return;if(Math.abs(dr.v)>.6&&g*dr.gear<0){dr.note='Stop before changing direction';return}dr.note='';dr.gear=g;document.querySelectorAll('#dgear button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===g))};
 const put=(id,t)=>{const e=$(id);if(e.textContent!==t)e.textContent=t};
 // One step of the made-up car. In the real app, v, act and temp come from the ESP32 instead.
@@ -639,12 +665,12 @@ function driveStep(dt,pad){
  dr.temp+=((sc==='hot'?94:46+Math.abs(dr.v)*1.1)-dr.temp)*Math.min(1,dt*.4);
  // readouts
  const deg=Math.round(dr.act),off=Math.abs(dr.cmd-dr.act)>6&&(sc==='jam'||sc==='plug');
- put2($('dspd').firstChild,live?Math.abs(dr.v).toFixed(1):'–');$('dthr').querySelector('i').style.transform=`scaleX(${Math.max(0,t).toFixed(2)})`;
+ put2($('dspd').firstChild,live?spd(Math.abs(dr.v)).toFixed(1):'–');$('dthr').querySelector('i').style.transform=`scaleX(${Math.max(0,t).toFixed(2)})`;
  put('d-l',live?'11 ms':'Offline');$('dst').className=live?'ok':'';put('d-b',cur3.bat==null?'–':cur3.bat+'%');put('d-m',live?Math.round(dr.temp)+' °C':'–');put('d-s',!live?'–':!deg?'Straight':Math.abs(deg)+(deg<0?'° left':'° right'));
  const f=fault();let msg=dr.note,bad=false;
  if(!msg){if(!live)msg=cur3.own?'Pair this robot to drive it':'Offline. Driving needs a live link';
   else if(off){msg=`Steering stuck: asked ${Math.abs(Math.round(dr.cmd))}°, at ${Math.abs(deg)}°`;bad=true}
-  else if(f&&(!dr.run||sc==='hot')){msg=sc==='hot'?'Motor hot: limited to 5 mph':`${P[f.part].name}: limited to 3 mph`;bad=true}
+  else if(f&&(!dr.run||sc==='hot')){msg=sc==='hot'?'Motor hot: limited to '+spdT(5):`${P[f.part].name}: limited to ${spdT(3)}`;bad=true}
   else if(!dr.run)msg='Press Start to drive';else if(dr.gear<0)msg='Reversing, no rear sensor';else msg=(1.2+2.6*(.5+.5*Math.cos(dr.far/4))).toFixed(1)+' m clear'}
  put('dmsg',msg);$('dmsg').className=bad?'bad':'';
 }
@@ -661,9 +687,10 @@ addEventListener('keyup',e=>keys.delete(e.key.length===1?e.key.toLowerCase():e.k
 // Leaving the app always stops the motors
 addEventListener('visibilitychange',()=>{if(document.hidden&&dr.run)stop('Stopped because you left the app')});addEventListener('blur',()=>{if(dr.run)stop('Stopped because you left the app')});
 $('diag').addEventListener('animationend',e=>e.target.classList.remove('grow'));
-const go=v=>v===view?0:leave(()=>go1(v)),go1=v=>{if(view==='drive')stop();if(v==='drive'){sel=null;dr.note='';Object.assign(dr,{act:0,v:0,cmd:0})}view=v;draw()};
+units(false);const go=v=>v===view?0:leave(()=>go1(v)),go1=v=>{units(false);if(view==='drive')stop();if(v==='drive'){sel=null;dr.note='';Object.assign(dr,{act:0,v:0,cmd:0})}view=v;draw()};
 // One set of actions for touch, keyboard and controller
 function act(k){
+ if(k==='b'&&!$('dunit').hidden)return units(false);
  if(splashOn())return splashEnd();
  if(ld){if(k==='b')endLoad();return}
  if(open){const l=[...$('pop').querySelectorAll('button,input:not([hidden])')],i=l.indexOf(document.activeElement);if(k==='b'){const o=open;popup(null);$(o).focus({preventScroll:true})}else if(k==='down')l[Math.min(l.length-1,i+1)]?.focus();else if(k==='up')l[Math.max(0,i-1)]?.focus();else if(k==='a'&&i>=0)l[i].click();else if((k==='left'||k==='right')&&l[i]?.type==='range'){l[i][k==='left'?'stepDown':'stepUp']();l[i].dispatchEvent(new Event('input'))}return}
@@ -681,7 +708,7 @@ function act(k){
 $('row').onclick=e=>{if(performance.now()-dragged<120)return;const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;i===ri?act('a'):pick(i)};
 $('parts').onclick=e=>{const k=e.target.dataset.k;if(k&&k!==sel)leave(()=>{sel=k;draw();$('diag').scrollTop=0})};
 $('back').onclick=()=>leave(()=>{stop();view='home';sel=null;draw()});for(const v of['drive','over','cfg'])$('n-'+v).onclick=()=>go(v);
-$('call').onclick=()=>{sel=fault().part;draw()};$('scene').onchange=e=>{scene=e.target.value;sel=null;draw();$('diag').scrollTop=0};
+$('call').onclick=()=>{sel=fault().part;draw()};$('scene').onchange=e=>{scene=e.target.value;reArt(R.filter(b=>lookOf(b).g));sel=null;draw();$('diag').scrollTop=0};
 addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||(e.target.tagName==='INPUT'&&e.key!=='Escape')||(!$('add').hidden&&e.key!=='Escape'))return;const k={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',Escape:'b',q:'lb',e:'rb'}[e.key]||(e.key==='Enter'&&e.target.tagName!=='BUTTON'?'a':0);if(k){e.preventDefault();act(k)}});
 const ro=new ResizeObserver(()=>view==='diag'&&plot(cur));ro.observe($('diag'));
 const tick=()=>$('clock').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});tick();setInterval(tick,5000);
@@ -689,9 +716,20 @@ draw();
 
 // Controller: standard Gamepad API
 let held={},spin=[0,0],pdrive=null;
-const pads=()=>{let g=null;try{g=[...navigator.getGamepads()].find(Boolean)}catch{return}
+// iPhones ignore the controller after the app is opened or returned to, until the page is tapped. The page cannot read that
+// state, so it is worked out: just opened or came back, and no tap or controller input since. Only shown once a controller has been used here.
+let asleep=true,stamp=0,padUsed=false;try{padUsed=!!localStorage.getItem('garage-pad')}catch{}
+const touchy=matchMedia('(pointer:coarse)').matches;
+const wakeUp=()=>{asleep=false;$('wake').hidden=true},wakeAsk=()=>{if(asleep&&padUsed&&!document.hidden&&!splashOn()&&(touchy||!document.hasFocus()))$('wake').hidden=false};
+$('wake').onclick=wakeUp;addEventListener('pointerdown',e=>{asleep=false;if(!$('wake').contains(e.target))$('wake').hidden=true},true);addEventListener('keydown',wakeUp,true);if(!touchy)addEventListener('focus',wakeUp);
+addEventListener('visibilitychange',()=>{if(document.hidden){asleep=true;$('wake').hidden=true}else{stamp=0;try{window.focus()}catch{}setTimeout(wakeAsk,350)}});
+setTimeout(wakeAsk,600);
+// True when this press only woke the app, so it does not also open something
+const wokeBy=g=>{const live=g.buttons.some(b=>b.pressed)||g.axes.some(a=>Math.abs(a)>.5);if(!stamp)stamp=g.timestamp||1;if(!live)return false;if(!padUsed){padUsed=true;try{localStorage.setItem('garage-pad','1')}catch{}}if(!asleep||g.timestamp===stamp)return false;const seen=!$('wake').hidden;wakeUp();return seen};
+const pads=()=>{let g=null;try{g=[...navigator.getGamepads()].find(p=>p&&p.connected!==false)}catch{return}
  const name=g?g.id||'Controller':'';if(name!==padName){padName=name;isPS=PSRE.test(name)&&!/xbox/i.test(name);document.body.classList.toggle('pad',!!g);$('pad').setAttribute('aria-label',g?'Controller connected':'No controller');if(!g){held={};if(dr.run)stop('Controller disconnected, motors stopped')}chrome();if(open==='wifi')popup('wifi')}
  if(!g){spin=[0,0];pdrive=null;return}const b=i=>g.buttons[i]?.pressed,x=g.axes[0]||0,y=g.axes[1]||0,s={view:b(8),menu:b(9),x:b(2),gu:b(12),gd:b(13),a:b(0),b:b(1),lb:b(4),rb:b(5),up:b(12)||y<-.6,down:b(13)||y>.6,left:b(14)||x<-.6,right:b(15)||x>.6};
+ if(wokeBy(g))held={...s};
  for(const k in s){if(s[k]&&!held[k])ld?act(k):splashOn()?act(k):k==='view'?popup(open==='bell'?null:'bell'):k==='menu'?popup(open==='gear'?null:'gear'):act(k);held[k]=s[k]}const z=v=>Math.abs(v)>.15?v:0;spin=[z(g.axes[2]||0),z(g.axes[3]||0)];pdrive={s:z(x),t:(g.buttons[7]?.value||0)-(g.buttons[6]?.value||0)}};
 
 // ---------- 3D ----------
@@ -699,18 +737,21 @@ try{
  const c=$('gl'),r=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true});r.outputEncoding=THREE.sRGBEncoding;
  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,100),V=(x,y,z)=>new THREE.Vector3(x,y,z);
  const hemi=new THREE.HemisphereLight(0xffffff,0x3a383c,.75);sc.add(hemi);const key=new THREE.DirectionalLight(0xffffff,.8);key.position.set(3,6,4);sc.add(key);
- const solid={value:1},lum={value:1};// 1 = painted, 0 = x-ray
- const glass=(b,e,paint,accent=0,kind=0)=>new THREE.ShaderMaterial({transparent:true,side:THREE.DoubleSide,uniforms:{s:solid,u:lum,b:{value:b},e:{value:e},k:{value:kind},p:{value:new THREE.Color(paint)},a:{value:new THREE.Color(accent)}},
+ const solid={value:1},lum={value:1},ghost={value:new THREE.Color(GRAY)};// 1 = painted, 0 = x-ray
+ const glass=(b,e,paint,accent=0,kind=0)=>new THREE.ShaderMaterial({transparent:true,side:THREE.DoubleSide,uniforms:{s:solid,u:lum,q:ghost,b:{value:b},e:{value:e},k:{value:kind},p:{value:new THREE.Color(paint)},a:{value:new THREE.Color(accent)}},
   vertexShader:'varying vec3 n;varying vec3 v;varying vec3 o;varying vec3 m;void main(){vec4 q=modelViewMatrix*vec4(position,1.);n=normalMatrix*normal;m=normal;o=position;v=-q.xyz;gl_Position=projectionMatrix*q;}',
-  fragmentShader:`uniform float s,b,e,k,u;uniform vec3 p,a;varying vec3 n,v,o,m;void main(){vec3 N=normalize(n),E=normalize(v);if(dot(N,E)<0.)N=-N;float f=1.-dot(N,E);
+  fragmentShader:`uniform float s,b,e,k,u;uniform vec3 p,a,q;varying vec3 n,v,o,m;void main(){vec3 N=normalize(n),E=normalize(v);if(dot(N,E)<0.)N=-N;float f=1.-dot(N,E);
    vec3 L=normalize(vec3(.35,.85,.5));float d=max(dot(N,L),0.),h=pow(max(dot(N,normalize(L+E)),0.),50.);vec3 col=p;float g=0.;
    if(k>2.5&&k<3.5)col=a;else if(k>.5&&k<2.5){if(abs(o.z)>.12&&abs(o.z)<.24)col=a;if(k<1.5&&o.y>1.1&&abs(m.y)<.86){col=vec3(.05,.055,.07);g=.5;}}
-   if(k<3.5)col=col*(.3+.75*d)+h*.5+pow(f,3.)*(.22+g*.5);col*=u;gl_FragColor=mix(vec4(vec3(.86,.85,.87),b+e*pow(f,2.2)),vec4(col,1.),s);}`});
+   if(k<3.5)col=col*(.3+.75*d)+h*.5+pow(f,3.)*(.22+g*.5);col*=u;gl_FragColor=mix(vec4(q,b+e*pow(f,2.2)),vec4(col,1.),s);}`});
  const skins=[],lns=[];let made=null;
  const box=(a,b,d)=>new THREE.BoxGeometry(a,b,d),cyl=(a,b,n=28)=>new THREE.CylinderGeometry(a,a,b,n),cyl0=cyl,H=Math.PI/2;
+ const TWIN=glass(.2,.5,0xffffff);
  const kit=b=>{made=b;const g=b.g=new THREE.Group();g.visible=false;sc.add(g);b.parts={};b.mats={};b.tick=[];
   const part=(id,x,y,z)=>{const o=new THREE.Group();o.position.set(x,y,z);o.userData.id=id;g.add(o);b.parts[id]=o;b.mats[id]=[];return o};
-  const add=(o,geo,col,x=0,y=0,z=0,rx=0,rz=0)=>{const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:col,roughness:.55,metalness:.15}));m.position.set(x,y,z);m.rotation.set(rx,0,rz);m.userData.c=col;o.add(m);const id=o.userData.id;if(id){m.userData.id=id;b.mats[id].push(m)}return m};
+  const add=(o,geo,col,x=0,y=0,z=0,rx=0,rz=0)=>{const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:col,roughness:.55,metalness:.15}));m.position.set(x,y,z);m.rotation.set(rx,0,rz);m.userData.c=col;o.add(m);const id=o.userData.id;if(id){m.userData.id=id;b.mats[id].push(m)}
+   // ghost twin, shown in place of the solid piece in the garage's ghost look
+   const t=new THREE.Mesh(geo,TWIN);t.visible=false;t.renderOrder=5;m.add(t);(g.userData.hard||=[]).push([m,t]);return m};
   const skin=(o,geo,mat,op=.3,ang=30)=>{const m=new THREE.Mesh(geo,mat);m.renderOrder=5;o.add(m);skins.push(mat);if(mat.uniforms.k.value&&mat.uniforms.k.value<4)made.accent=mat.uniforms.a.value;if(!op)return m;const l=new THREE.LineSegments(new THREE.EdgesGeometry(geo,ang),new THREE.LineBasicMaterial({color:0xe6e3e8,transparent:true,depthWrite:false}));l.renderOrder=6;l.userData.o=op;lns.push(l);o.add(l);return m};
   const wheel=(x,y,z,rad,w)=>{const h=new THREE.Group(),q=new THREE.Group();h.position.set(x,y,z);h.add(q);g.add(h);const t=cyl(rad,w,40);t.rotateX(H);const u=cyl(rad*.62,w+.02,10);u.rotateX(H);skin(q,t,glass(.1,.4,0x3b3b42),.42,24);skin(q,u,glass(0,.12,0xc9ccd4),.4,10);
    for(let i=0;i<5;i++){const m=add(q,box(.04,rad*.55,.03),0x4a484e),a=i*Math.PI*.4;m.position.set(Math.sin(a)*rad*.3,Math.cos(a)*rad*.3,Math.sign(z)*(w/2+.012));m.rotation.z=-a}return[h,q]};
@@ -791,7 +832,7 @@ try{
    const zc=(r,l,z,m,sg=22)=>{const e=new T.CylinderGeometry(r,r,l,sg);e.rotateX(H);add(e,m,[0,0,z])};const t=new T.LatheGeometry(pr.map(p=>new T.Vector2(...p)),26);t.rotateX(H);add(t,'tyre');zc(.295,wd-.09,0,blk);add(new T.TorusGeometry(.28,.024,5,26),blue,[0,0,k*(n-.018)]);
    for(let i=0;i<8;i++){const a=i*.7854;B(.24,.04,.04,grey,[Math.cos(a)*.15,Math.sin(a)*.15,k*(n-.035)],[0,0,a+.18])}zc(.05,.1,k*(n-.02),grey,6);bake(q,1)}
   // the six parts that report to Status and Config
-  put(g,box(2.9,.04,.36),0x545157,-.1,.255,0);put(g,cyl0(.13,.05,28),0x77737b,-1.42,.53,-.1,H);
+  g.userData.guts=[put(g,box(2.9,.04,.36),0x545157,-.1,.255,0),put(g,cyl0(.13,.05,28),0x77737b,-1.42,.53,-.1,H)];
   let o=part('battery',-.15,.41,.15);put(o,box(1.05,.24,.36),0x8d8991);put(o,box(.12,.25,.37),0xc4c0c8,-.28);put(o,box(.08,.1,.16),0x5b575f,.56);
   const pin=motor('motor',-1,.475,0,.4);
   o=part('esc',-.15,.38,-.2);put(o,box(.42,.14,.24),0x78747c);for(let i=0;i<5;i++)put(o,box(.03,.08,.22),0xb4b0b8,-.14+i*.07,.1);
@@ -848,8 +889,10 @@ try{
  let W=1,h=1,yaw=.72,pitch=.32,drag=null,touched=still,look=V(0,.6,0),st=0,sol=1,rg=null,flat=false;
  const size=()=>{W=$('app').clientWidth;h=$('app').clientHeight;if(!W||!h)return;r.setSize(W,h,false);cam.aspect=W/h;rg=null};const so=new ResizeObserver(size);so.observe($('app'));
  // card art, rendered from the same models in the project's color
- const shot=b=>{if(!b.g)return;lamps.visible=false;lum.value=1;hemi.intensity=.75;key.intensity=.8;for(const k in KIND)KIND[k].g.visible=KIND[k].g===b.g;b.accent.set(b.c[0]);for(const k in b.mats)for(const m of b.mats[k]){m.material.color.set(m.userData.c);m.material.emissiveIntensity=0}
-  r.setPixelRatio(1);r.setSize(640,360,false);cam.clearViewOffset();cam.aspect=16/9;cam.updateProjectionMatrix();paint(1);cam.position.set(4.7,2.9,6.1);cam.lookAt(.1,b.kind==='drone'?.85:.5,0);r.render(sc,cam);b.pic=c.toDataURL('image/png')};
+ // ghost color and inside parts for the garage and the cards; inside a project it is always the gray one
+ const OUT=['sonar','motors'],GRC=new THREE.Color(GRAY),want=new THREE.Color(),dress=(b,l,home,k=1)=>{want.set(home&&l.g&&l.c||GRAY);ghost.value.lerp(want,k);lns.forEach(m=>m.material.color.copy(ghost.value).lerp(white0,.25));const on=!home||!l.g||l.i;for(const q in b.parts)if(!OUT.includes(q))b.parts[q].visible=on;for(const m of b.g.userData.guts||[])m.visible=on;for(const[m,t]of b.g.userData.hard){const id=m.userData.id,z=home&&l.g&&!b.g.userData.guts?.includes(m)&&(!id||OUT.includes(id)&&!l.i);m.material.visible=!z;t.visible=z}},white0=new THREE.Color(0xffffff);
+ const shot=b=>{if(!b.g)return;lamps.visible=false;lum.value=1;hemi.intensity=.75;key.intensity=.8;for(const k in KIND)KIND[k].g.visible=KIND[k].g===b.g;b.accent.set(b.c[0]);const bad=lookOf(b).g&&fault(b)?.part;for(const k in b.mats)for(const m of b.mats[k]){m.material.color.set(k===bad?0xff5c7c:m.userData.c);m.material.emissiveIntensity=0}
+  r.setPixelRatio(1);r.setSize(640,360,false);cam.clearViewOffset();cam.aspect=16/9;cam.updateProjectionMatrix();const cl=lookOf(b);dress(b,{g:cl.g,c:cl.gc,i:cl.i},true);paint(cl.g?0:1);cam.position.set(4.7,2.9,6.1);cam.lookAt(.1,b.kind==='drone'?.85:.5,0);r.render(sc,cam);b.pic=c.toDataURL('image/png')};
  art=b=>{shot(b);r.setPixelRatio(Math.min(devicePixelRatio,2));size()};R.forEach(art);draw();
  const region=()=>{const n=W<=640; // x centre, y centre, width, height
   if(view==='home')return n?[W/2,(230+h-210)/2,W*1.05,h-440]:[W*.665,h*.37,W*.49,h*.66];
@@ -873,7 +916,7 @@ try{
   const drv=view==='drive';if(drv){driveStep(dt,pdrive);flat=true;touched=still;yaw+=(-Math.PI/2+Math.PI*2*Math.round((yaw+Math.PI/2)/(Math.PI*2))-yaw)*k;pitch+=(1.54-pitch)*k;ground()}
   else{if(flat){pitch+=(.32-pitch)*k;if(still)yaw=.72;if(Math.abs(pitch-.32)<.02)flat=false}if(!touched)yaw+=(.68+Math.sin(now/2600)*.2-yaw)*k;yaw-=spin[0]*dt*2.4;pitch=Math.max(.08,Math.min(flat?1.54:1.45,pitch+spin[1]*dt*1.6))}
   aid.visible=drv;
-  sol+=((home?1:0)-sol)*(still?1:1-Math.exp(-dt*3.2));if(Math.abs(sol-+home)<.004)sol=+home;paint(sol);fl.material.opacity=.35+.65*sol;
+  const full=+(home&&!bigLook().g);sol+=(full-sol)*(still?1:1-Math.exp(-dt*3.2));if(Math.abs(sol-full)<.004)sol=full;dress(cur3,bigLook(),home,k);paint(sol);fl.material.opacity=.35+.65*sol;
   const t=region();rg=rg?rg.map((v,i)=>v+(t[i]-v)*k):t;slide*=1-k*1.2;if(Math.abs(slide)<.002)slide=0;
   look.lerp(sel?cur3.parts[sel].position.clone().multiply(V(.8,1,.8)):drv?V(cur3.off?0:(cur3.kind==='car'?.75:.95)*(dr.gear<0?-1:1),.4,0):V(0,cur3.kind==='drone'?1:.62,0),k);
   const ppu=Math.min(rg[2]/(cur3.kind==='drone'&&home?5.6:cur3.kind==='car'?5:4.5),rg[3]/(cur3.kind==='car'?2.75:2.5))*(sel?1.45:1)*1;const ppd=Math.min(rg[2]/2.4,rg[3]/(cur3.kind==='car'?7.7:7));const T15=Math.tan(Math.PI/12),want=h/(2*T15*(drv?ppd:ppu));cam.userData.d=(cam.userData.d||want)+(want-(cam.userData.d||want))*k;const d=cam.userData.d;
