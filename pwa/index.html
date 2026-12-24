@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Robot garage</title>
-<meta name="claude:search" content="Interactive prototype of a robot launcher app with a dark graphite look, styled like a handheld game console home screen. A person drags a carousel of project cards with battery icons, where the selected card is larger, adds, renames and edits projects, and opens one through a loading screen with tips to see a see-through grayscale 3D model with failed parts glowing pinkish red, plus diagnostics charts and a sweep test. A Config tab shows each part's settings, glowing orange on the model, and breathing while they are edited. A Drive tab shows the car from above with turning wheels, path lines, speed and a stop button. Works by touch, mouse, keyboard or game controller. Icons open small connection, notification and settings panels, and a photo can be set as the background of the garage, loading screen and project menu, and card color, transparency, artwork and order can be changed. Opens with a short animated logo splash. Uses sample data.">
+<meta name="claude:search" content="Interactive prototype of a robot launcher app with a dark graphite look, styled like a handheld game console home screen. A person drags a carousel of project cards with battery icons, where the selected card is larger, adds, renames and edits projects, and opens one through a loading screen with tips to see a see-through grayscale 3D model with failed parts glowing pinkish red, plus diagnostics charts and a sweep test. A Config tab shows each part's settings, glowing orange on the model, and breathing while they are edited. A Drive tab shows the car from above with turning wheels, path lines, speed and a stop button. Works by touch, mouse, keyboard or game controller. The garage can show stars and headlights at night or light rain. Icons open small connection, notification and settings panels, and a photo can be set as the background of the garage, loading screen and project menu, and card color, transparency, artwork and order can be changed. Opens with a short animated logo splash. Uses sample data.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MKARD">
@@ -21,6 +21,7 @@ button,select{font:inherit;color:inherit;min-height:44px;cursor:pointer}button{b
 body:not(.pad) .key{display:none!important}.chev{width:12px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-right:5px;vertical-align:-2px}body.pad .chev{display:none}#pad{opacity:.4;transition:opacity .2s,color .2s}body.pad #pad{opacity:1;color:#c8f031}
 .main{background:#fff;color:#161518;border-radius:22px;font-weight:600;padding:0 18px;display:inline-flex;align-items:center;gap:9px;justify-content:center}.main .key{background:#161518;color:#fff}
 #app,#wash,#wash div,#gl,#wire{position:absolute;inset:0;width:100%;height:100%}
+#sky{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s;-webkit-mask-image:linear-gradient(#000 10%,transparent 50%);mask-image:linear-gradient(#000 10%,transparent 50%)}
 #bgp,#lbg{position:absolute;inset:0;background:center/cover no-repeat;opacity:0}#bgp{transition:opacity .35s}
 #bgp::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(15,15,16,.6),transparent 34%)}#lbg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,14,14,.45),transparent 60%)}
 #bg{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity .35s}#bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,15,16,.72),transparent 62%),linear-gradient(0deg,rgba(15,15,16,.8),transparent 55%)}
@@ -69,7 +70,7 @@ section{position:absolute;inset:var(--st) var(--sr) var(--sb) var(--sl);pointer-
 {let on=true;try{on=JSON.parse(localStorage.getItem('garage-set')||'{}').splash!==false&&!sessionStorage.getItem('splashed');sessionStorage.setItem('splashed','1')}catch{}
 if(on)document.getElementById('splash').classList.add('play')}
 </script>
-<div id="app"><div id="wash"></div><div id="bg"></div><div id="bgp"></div><canvas id="gl"></canvas><svg id="wire" aria-hidden="true"></svg>
+<div id="app"><div id="wash"></div><div id="bg"></div><canvas id="sky"></canvas><div id="bgp"></div><canvas id="gl"></canvas><svg id="wire" aria-hidden="true"></svg>
 
 <style>
 #pill{position:absolute;right:calc(20px + var(--sr));top:calc(14px + var(--st));display:flex;align-items:center;gap:10px;background:rgba(24,24,25,.78);border-radius:16px;padding:5px 13px;font-size:14px;z-index:2}
@@ -130,6 +131,7 @@ if(on)document.getElementById('splash').classList.add('play')}
 .fld{border-top:1px solid var(--line);padding:10px 0 6px}.fld label.t,.fld .t{display:flex;justify-content:space-between;font-weight:600}.fld .t span{font-weight:400;color:var(--mute)}
 .fld input[type=range]{width:100%;height:40px;margin:0;accent-color:#3f8cff;touch-action:none}
 .cs{display:grid;grid-template-columns:repeat(8,1fr)}.cs label{position:relative;height:46px;display:grid;place-items:center;cursor:pointer}.cs label::before{content:"";width:30px;height:30px;border-radius:50%;background:var(--c)}.cs label:has(:checked)::before,.cs label.sel::before{outline:3px solid #fff;outline-offset:2px}.cs label:has(:focus-visible){outline:3px solid #fff;border-radius:10px}.cs input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+#pop .cho{margin:9px 0 2px}#pop .cho [aria-pressed=true]{background:#fff;color:#161518}#pop .sk{border-top:1px solid var(--line);padding:0 0 12px;border:0!important}
 .tg{flex:none!important;width:48px;height:28px;border-radius:14px;background:#55555a;position:relative;transition:background .15s}.tg::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s}
 [aria-checked=true]>.tg{background:#3f8cff}[aria-checked=true]>.tg::after{transform:translateX(20px)}
 #row.nums .bat{width:36px;height:21px}#row.nums .bat i{display:none}#row.nums .bat b{display:block;font-size:13px;line-height:15px}#row.nums .on .bat{width:50px;height:26px}#row.nums .on .bat b{font-size:16px;line-height:20px}
@@ -153,13 +155,13 @@ if(on)document.getElementById('splash').classList.add('play')}
 #call{position:absolute;left:20px;top:72px;background:var(--bad);color:#26060d;border-radius:12px;padding:8px 14px;text-align:left;line-height:1.25}#call b{display:block;font-weight:600}
 #sheet{position:absolute;right:20px;top:72px;bottom:20px;width:270px;background:var(--panel);border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:center;overflow-y:auto;pointer-events:auto}
 #sheet h2{font-size:24px}#sheet .main{width:100%;flex:none}
-.mid{margin-top:8px;overflow-y:auto;scrollbar-width:none;flex:0 1 auto;-webkit-mask-image:linear-gradient(#000 calc(100% - 14px),transparent);mask-image:linear-gradient(#000 calc(100% - 14px),transparent)}.mid .stats{margin:5px 0 14px}.pad #dtl .ch{display:none}@media(min-width:641px){#sheet:has(.mid){width:300px}}#sheet:has(.mid){justify-content:flex-start;overflow:hidden;padding:18px}
-#det{border-top:1px solid var(--line);padding:9px 0 14px}#det>p:first-child{font-size:15px}.ln{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}.ln:first-of-type{margin-top:8px}.ln span:first-child{color:var(--mute);flex:none}.ln span:last-child{text-align:right;font-weight:500}
+.mid{margin-top:8px;overflow-y:auto;scrollbar-width:none;flex:0 1 auto;-webkit-mask-image:linear-gradient(#000 calc(100% - 14px),transparent);mask-image:linear-gradient(#000 calc(100% - 14px),transparent)}.mid .stats{margin:5px 0 14px}@media(min-width:641px){#sheet:has(.mid){width:300px}}#sheet:has(.mid){justify-content:flex-start;overflow:hidden;padding:18px}
+.ln{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}.ln:first-of-type{margin-top:8px}.ln span:first-child{color:var(--mute);flex:none}.ln span:last-child{text-align:right;font-weight:500}
 .acts{display:flex;gap:8px;margin-top:auto;padding-top:10px;flex:none}#dtl{flex:1 1 0;border-radius:22px;background:rgba(255,255,255,.12);font-weight:600;padding:0 8px;display:flex;align-items:center;justify-content:center;gap:7px}#sheet .acts .main{flex:1.25 1 0;width:auto;padding:0 8px;gap:7px}.ch{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}[aria-expanded=true]>.ch{transform:rotate(180deg)}
 :root{--org:#ff9a3d}#diag.flt{--org:#ff6a4d}
 #parts .org{background:var(--org)!important;color:#2b1300!important;font-weight:600}
 .chd{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:8px;background:#17161a;margin:-22px -22px 0;padding:16px 22px 10px;border-radius:18px 18px 0 0}.chd>div{flex:1}#body .chd h2{font-size:24px}.chd .state{font-size:15px}.chd .state.o,.chd .state .o{color:var(--org)}
-.chd button{flex:none}.alt2{border-radius:22px;background:rgba(255,255,255,.12);font-weight:600;padding:0 16px}#body:has(.chd){gap:6px}
+.chd button{flex:none}.alt2{border-radius:22px;background:rgba(255,255,255,.12);font-weight:600;padding:0 16px}#proj.cfgv #body:has(.chd){gap:6px}#body:has(#d-less){gap:22px}#body:has(#d-less)>.chd{margin-bottom:-18px}#d-less{padding:0 15px;gap:7px}.lf{transform:none!important}#diag.grow{animation:grow .24s ease-out}@keyframes grow{from{opacity:0;clip-path:inset(0 0 0 46%)}to{opacity:1;clip-path:inset(0)}}
 .cr{border-top:1px solid var(--line);padding:10px 0}.cr>div:first-child,.cr>label:first-child{display:flex;justify-content:space-between;gap:14px;align-items:baseline}.cr span{color:var(--mute)}.cr b{font-weight:600;text-align:right}
 .cr input[type=range]{width:100%;height:38px;margin:2px 0 -6px;accent-color:var(--org);touch-action:pan-y}.cho{display:flex;gap:6px;margin-top:9px}.cho button{flex:1;padding:0 6px;border-radius:12px;background:rgba(255,255,255,.1);font-weight:500}.cho [aria-pressed=true]{background:var(--org);color:#2b1300;font-weight:600}
 .cr.sw2{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left}.cr.sw2[aria-checked=true]>.tg{background:var(--org)}
@@ -167,10 +169,10 @@ if(on)document.getElementById('splash').classList.add('play')}
 .state{color:var(--mute);font-weight:500;margin-top:3px}.state.bad{color:var(--bad)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.stats .num{font-size:22px;display:block}
 #sheet .stats{grid-template-columns:1fr 1fr}
-@media(max-width:640px){#pill.in{display:none}#bar{padding:0 12px 0 4px}#bar h1,#tabs .key{display:none}#tabs{margin-left:auto}#sheet{left:12px;right:12px;top:auto;bottom:12px;width:auto}#sheet .stats{grid-template-columns:repeat(3,minmax(0,1fr))}#sheet:has(.mid){max-height:56%}#tabs button{white-space:nowrap}.chd{margin:-18px -16px 0;padding:14px 16px 10px}#body .chd h2{font-size:21px}.chd button{padding:0 13px}#proj.cfgv #diag{top:300px;background:none;padding-bottom:16px}#tabs button{font-size:15px}#call{left:12px}}
+@media(max-width:640px){#pill.in{gap:4px;padding:5px 6px}#pill.in :is(#clock,#pad,#wifi){display:none!important}#pill.in #bell,#pill.in #gear{margin-left:0}#bar{padding:0 12px 0 4px}#bar h1,#tabs .key{display:none}#sheet{left:12px;right:12px;top:auto;bottom:12px;width:auto}#sheet .stats{grid-template-columns:repeat(3,minmax(0,1fr))}#sheet:has(.mid){max-height:56%}#tabs button{white-space:nowrap}.chd{margin:-18px -16px 0;padding:14px 16px 10px}#body .chd h2{font-size:21px}.chd button{padding:0 13px}#d-less{padding:0 11px;gap:4px}#d-set{padding:0 11px}#body:has(#d-less) .chd h2{font-size:19px}#proj #diag{top:300px;background:none;padding-bottom:16px}#tabs button{font-size:15px}#call{left:12px}}
 </style>
 <section id="proj" aria-label="Project" hidden>
-<div id="bar"><button id="back" aria-label="Back to garage"><span class="key">B</span><svg class="chev" viewBox="0 0 12 16" aria-hidden="true"><path d="M9 2L3 8l6 6"/></svg><span class="gw"> Garage</span></button><h1 id="pname"></h1><div id="tabs"><span class="key">LB</span><button id="n-drive">Drive</button><button id="n-over">Overview</button><button id="n-diag">Diagnostics</button><button id="n-cfg">Config</button><span class="key">RB</span></div></div>
+<div id="bar"><button id="back" aria-label="Back to garage"><span class="key">B</span><svg class="chev" viewBox="0 0 12 16" aria-hidden="true"><path d="M9 2L3 8l6 6"/></svg><span class="gw"> Garage</span></button><h1 id="pname"></h1><div id="tabs"><span class="key">LB</span><button id="n-drive">Drive</button><button id="n-over">Status</button><button id="n-cfg">Config</button><span class="key">RB</span></div></div>
 <button id="call" hidden></button><div id="sheet" aria-live="polite"></div>
 
 <style>
@@ -217,7 +219,7 @@ ol{margin:0;padding:0;list-style:none}ol li{padding:12px 0;border-top:1px solid 
 #lpc{font-size:clamp(36px,4.800vw,70px);line-height:1}#ltrk{height:clamp(5px,.650vw,9px);border-radius:9px;background:#303030;overflow:hidden;margin:7px 0 9px}#ltrk i{display:block;height:100%;width:100%;border-radius:9px;background:#fff;transform:translateX(-100%)}#lmsg{font-size:clamp(15px,1.900vw,27px);white-space:nowrap}
 #lcan{position:absolute;left:calc(var(--mx) - 12px);bottom:calc(var(--my) - 10px + var(--sb));color:#b9b9bd;font:500 15px Figtree,sans-serif}
 @media(max-width:640px){#load{--mx:20px;--my:20px}#lid{max-width:56%}#ltip{top:30%;max-width:calc(100% - 40px)}#ltip h2{font-size:27px}#ltip p{font-size:17px;margin-left:4px}#lbar{bottom:130px;width:calc(100% - 40px)}#lpc{font-size:52px}#lmsg{font-size:18px}}
-@media(min-width:641px) and (max-width:1000px){#bar h1{max-width:min(98px,11.6vw)}.pad #bar h1{max-width:min(72px,8.5vw)}.pad .gw{display:none}#tabs button{padding:0 10px}}
+@media(min-width:641px) and (max-width:1000px){#bar h1{max-width:min(210px,24vw)}.pad #bar h1{max-width:min(150px,17.5vw)}#tabs button{padding:0 10px}}
 </style>
 <div id="load" role="dialog" aria-label="Loading project" aria-hidden="true"><div id="lbg"></div><img src="logo.png" alt="MKARD" width="720" height="226"><div id="lid"><div id="lname"></div><div id="lst"><i></i><span></span></div></div>
 <div id="ltip"><h2></h2><p></p></div>
@@ -325,8 +327,6 @@ const tint=()=>R.forEach((b,i)=>{const e=$('k'+i)?.firstChild;if(!e)return;const
  e.children[0].style.background=g;e.children[0].style.opacity=1-t/100;
  e.children[1].style.backgroundImage=b.pic&&m?`url(${b.pic})`:'';e.style.boxShadow=t?`inset 0 0 0 1.5px rgba(255,255,255,${(t/100*.35).toFixed(2)})`:''});
 let art=()=>{};
-let detail=false;
-const details=on=>{detail=on;$('dtl').setAttribute('aria-expanded',on);$('det').hidden=!on;const m=$('mid');m.scrollTo({top:on?$('det').offsetTop-m.offsetTop:0,behavior:still?'auto':'smooth'})};
 // Settings for each part: [key, label, type, default, ...]. Ranges add min, max, step, unit. Choices add their options.
 const RG=(k,l,d,min,max,step,u)=>({k,l,d,min,max,step,u}),CH=(k,l,d,...o)=>({k,l,d,o}),SW=(k,l,d)=>({k,l,d,sw:1});
 const SETUP={
@@ -393,25 +393,28 @@ const INFO={
   jetson:['Runs the heavy work, like cameras and AI.',['Role','Companion computer'],['Reach it by','WiFi, over SSH'],['Mounted','On top of the body'],['Warns above','85 °C']],
   battery:['Powers the motors and electronics.',['Type','4S LiPo'],['Capacity','5,200 mAh'],['Full charge','16.8 V'],['Warns below','14.0 V']],
   gps:['Tells the drone where it is and which way it faces.',['Type','GPS and compass'],['Mounted','On a mast, away from motors'],['Needs','6 or more satellites']]}};
+const about=id=>{const b=cur3,d=INFO[b.kind]?.[id];return!d?'':`<div id="det"><h3>About this part</h3><p>${d[0]}</p>${b.own?'<p class="small" style="margin-top:8px">No details saved for this part yet.</p>':d.slice(1).map(([k,v])=>`<div class="ln"><span>${k}</span><span>${LINK[id]?.[k]?LINK[id][k](conf(b,id),v):v}</span></div>`).join('')+'<p class="small" style="padding-top:8px">Sample details</p>'}</div>`};
 function sheet(){
  const f=fault(),b=cur3,k=Object.keys(b.P).length;
  if(!sel){$('sheet').innerHTML=`<h2>${f?'1 part needs attention':b.own?'Not paired yet':b.off?'Last session':'Ready to drive'}</h2><p class="state ${f?'bad':''}">${f?b.P[f.part].name+': '+f.short.toLowerCase():b.own?'Pair its ESP32 to see live readings':b.off?b.on:`All ${k} parts are healthy`}</p>${stats(b.vit)}<button class="main" id="more"><span class="key">A</span>${f?'See the problem':'Inspect parts'}</button>`;
   $('more').onclick=()=>act('a');return}
  const p=info(sel),d=INFO[b.kind]?.[sel];
- $('sheet').innerHTML=`<h2>${p.name}</h2><p class="state ${p.bad?'bad':''}">${p.bad?p.short:p.none?'No readings yet':'Healthy'}</p><div class="mid" id="mid">${stats(p.stats)}<div id="det" ${detail?'':'hidden'} role="region" aria-label="Details"><p>${d[0]}</p>${b.own?'<p class="small" style="margin-top:8px">No details saved for this part yet.</p>':d.slice(1).map(([k,v])=>`<div class="ln"><span>${k}</span><span>${LINK[sel]?.[k]?LINK[sel][k](conf(b,sel),v):v}</span></div>`).join('')+'<p class="small" style="padding-top:8px">Sample details</p>'}</div></div>
- <div class="acts"><button id="dtl" aria-expanded="${detail}" aria-controls="det"><span class="key">X</span>Details<svg class="ch" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5"/></svg></button><button class="main" id="more" aria-label="Open in Diagnostics"><span class="key">A</span>Diagnostics</button></div>`;
- $('more').onclick=()=>act('a');$('dtl').onclick=()=>details(!detail);if(detail)$('mid').scrollTop=$('det').offsetTop-$('mid').offsetTop;
+ $('sheet').innerHTML=`<h2>${p.name}</h2><p class="state ${p.bad?'bad':''}">${p.bad?p.short:p.none?'No readings yet':'Healthy'}</p><div class="mid" id="mid">${stats(p.stats)}</div>
+ <div class="acts"><button id="dtl"><span class="key">X</span>Settings</button><button class="main" id="more" aria-label="More about this part"><span class="key">A</span>More<svg class="ch lf" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2L4 7l5 5"/></svg></button></div>`;
+ $('more').onclick=()=>act('a');$('dtl').onclick=()=>go('cfg');
 }
 const order=()=>Object.keys(cur3.P).sort((a,b)=>(fault()?.part===b)-(fault()?.part===a));
 function diag(){
  const id=sel||=order()[0],p=info(id);
  $('parts').innerHTML=order().map(k=>`<button data-k="${k}" class="${fault()?.part===k?'bad':''}" aria-pressed="${k===id}">${cur3.P[k].name}</button>`).join('');
  $('parts').querySelector('[aria-pressed=true]').scrollIntoView({block:'nearest',inline:'nearest'});
- $('body').innerHTML=`<div><h2>${p.name}</h2><p class="state ${p.bad?'bad':''}">${p.bad?p.short:p.none?'No readings yet':'Healthy'}</p><p class="say">${p.say}</p>${stats(p.stats)}
+ $('body').innerHTML=`<div class="chd"><div><h2>${p.name}</h2><p class="state ${p.bad?'bad':''}">${p.bad?p.short:p.none?'No readings yet':'Healthy'}</p></div><button class="alt2" id="d-set"><span class="key">X</span> Settings</button><button class="main" id="d-less"><span class="key">B</span>Less<svg class="ch lf" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5"/></svg></button></div><div><p class="say">${p.say}</p>${stats(p.stats)}
  ${p.charts.map((c,i)=>`<h3 id="h${i}" style="margin-top:22px">${c.h}</h3><svg class="chart" id="c${i}" role="img" aria-label="${c.h}"></svg>`).join('')}</div>
  ${p.why?`<div><h3>Check these, most likely first</h3><ol>${p.why.map(([a,b])=>`<li><b>${a}</b><span class="small">${b}</span></li>`).join('')}</ol></div>`:''}
  ${id==='servo'&&!p.none?`<div><h3>Sweep test</h3><p class="small">Turns the wheels from full left to full right and watches the current. Lift the car first.</p><button class="main" id="sweep" style="margin-top:12px">Run sweep test</button><p id="res" aria-live="polite"></p></div>`:''}
+ ${about(id)}
  ${p.rule?`<div><h3>How it knows</h3><p class="small" style="max-width:60ch">${p.rule}</p></div>`:''}`;
+ $('d-set').onclick=()=>go('cfg');$('d-less').onclick=()=>act('b');
  plot(p.charts);if($('sweep'))$('sweep').onclick=()=>sweep(p);
 }
 let cur=[];
@@ -439,8 +442,8 @@ function paintUI(){
  if(home){cards();lay();$('hero').innerHTML=`<h1 class="${b.name.length>14?'long':''}">${esc(b.name)}</h1><p>${b.kind?b.on+(b.bat==null?'':`, ${b.bat}% battery`):'Pick a type to get started'}${f?`<br>${b.P[f.part].name}: ${f.short.toLowerCase()}`:''}</p><div class="btns"><button class="main" id="open"><span class="key">A</span>${!b.kind?'Set up':b.own?'Look inside':b.off?'View last session':'Open'}</button>${b.kind?'<button class="alt" id="edit">Edit</button>':''}</div>`;$('open').onclick=()=>act('a');if($('edit'))$('edit').onclick=()=>form(cur3);return}
  $('pname').textContent=b.name;$('temp').hidden=b.id!=='car'||view==='cfg';
  $('sheet').hidden=view!=='over';$('drive').hidden=view!=='drive';$('proj').classList.toggle('drv',view==='drive');$('n-drive').hidden=!canDrive(b);$('diag').hidden=view!=='diag'&&view!=='cfg';$('proj').classList.toggle('cfgv',view==='cfg');
- for(const v of['drive','over','diag','cfg']){$('n-'+v).removeAttribute('aria-current');if(view===v)$('n-'+v).setAttribute('aria-current','page')}
- $('n-diag').innerHTML='Diagnostics'+(f?'<i role="img" aria-label="1 fault"></i>':'');
+ for(const v of['drive','over','cfg']){$('n-'+v).removeAttribute('aria-current');if((view==='diag'?'over':view)===v)$('n-'+v).setAttribute('aria-current','page')}
+ $('n-over').innerHTML='Status'+(f?'<i role="img" aria-label="1 fault"></i>':'');
  $('call').hidden=!f||!!sel||view!=='over';if(f)$('call').innerHTML=`<b>${b.P[f.part].name}</b>${f.short}`;
  view==='drive'?dgo2():view==='over'?sheet():view==='cfg'?config():diag();
 }
@@ -468,7 +471,7 @@ const rowo=new ResizeObserver(()=>lay());rowo.observe(row);
 function choose(i){slide=Math.sign(i-ri);const f=row.contains(document.activeElement);ri=i;cur3=R[i];sel=null;draw();if(f)$('k'+i).focus({preventScroll:true})}
 function pick(i){i=Math.max(0,Math.min(R.length-1,i));if(i!==ri)choose(i);glide(i)}
 // Notifications and settings
-const SET={nums:false,splash:true};
+const SET={nums:false,splash:true,sky:'Auto',skyOn:true};
 // The connected controller's name, and whether it is a PlayStation one (054c is Sony's USB id)
 let padName='',isPS=false;const PSRE=/054c|playstation|dualsense|dualshock|^wireless controller/i;
 let bg='';try{bg=localStorage.getItem('garage-bg')||'';if(!bg.startsWith('data:image/'))bg=''}catch{}
@@ -495,6 +498,19 @@ const bgRow=(k,t,d)=>{const x=BX[k];return`<button class="it" role="switch" id="
 const bgWire=()=>{for(const k in BX){const x=BX[k],done=()=>{store('garage-bgx',BX);photo();if($('p-'+k))$('p-'+k).style.filter=look(x)};if(!$('b-'+k))continue;
  $('b-'+k).onclick=()=>{x.on=!x.on;done();popup('gear');$('b-'+k).focus({preventScroll:true});if(x.on)$('p-'+k).scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'})};
  if(x.on){$('g-'+k).onclick=()=>{x.gray=!x.gray;$('g-'+k).setAttribute('aria-checked',x.gray);done()};$('r-'+k).oninput=e=>{x.br=+e.target.value;$('v-'+k).textContent=x.br+'%';done()}}}};
+// Sky behind the garage. Auto uses the clock; rain needs a weather source, so for now it is picked by hand.
+const skyNow=()=>{if(SET.sky!=='Auto'&&['Day','Night','Rain'].includes(SET.sky))return SET.sky;const h=new Date().getHours();return h>=6&&h<18?'Day':'Night'};
+const sky=(()=>{const c=$('sky'),x=c.getContext('2d');let W=0,H=0,mode='',stars=[],drops=[],last=0;
+ const rnd=(i=>()=>{i=(i*16807)%2147483647;return i/2147483647})(77);
+ const spark=(px,py,r,a)=>{x.globalAlpha=a;x.beginPath();x.moveTo(px,py-r);x.quadraticCurveTo(px,py,px+r,py);x.quadraticCurveTo(px,py,px,py+r);x.quadraticCurveTo(px,py,px-r,py);x.quadraticCurveTo(px,py,px,py-r);x.fill()};
+ const TINT={Day:['rgba(92,140,196,.2)','rgba(92,140,196,0)'],Night:['rgba(14,20,44,.5)','rgba(12,16,34,0)'],Rain:['rgba(78,92,110,.2)','rgba(78,92,110,0)']};
+ return{draw(now,show){c.style.opacity=+show;if(!show)return;const m=skyNow(),r=Math.min(devicePixelRatio,2),w=c.clientWidth,h=c.clientHeight;
+  const fresh=m!==mode||w!==W||h!==H;if(!fresh&&(still||now-last<(m==='Rain'?25:66)))return;const dt=Math.min(.1,(now-last)/1000);last=now;
+  if(w!==W||h!==H){W=w;H=h;c.width=w*r;c.height=h*r;stars=Array.from({length:Math.round(w*h/5000)},()=>({x:rnd()*w,y:rnd()**1.15*h*.5,r:rnd()<.2?4.2+rnd()*2.6:1.6+rnd()*1.7,a:.12+rnd()*.32,p:rnd()*7}));drops=Array.from({length:Math.round(w/12)},()=>({x:rnd()*w*1.2,y:rnd()*h,l:9+rnd()*13,v:420+rnd()*260,a:.12+rnd()*.18}))}
+  mode=m;x.setTransform(r,0,0,r,0,0);x.globalAlpha=1;x.clearRect(0,0,W,H);const g=x.createLinearGradient(0,0,0,H*.5);g.addColorStop(0,TINT[m][0]);g.addColorStop(1,TINT[m][1]);x.fillStyle=g;x.fillRect(0,0,W,H);
+  if(m==='Night'){x.fillStyle='#fff';for(const s of stars)spark(s.x,s.y,s.r,s.a*(still?1:.72+.28*Math.sin(now/1400+s.p)))}
+  else if(m==='Rain'){x.strokeStyle='#cfdcec';x.lineWidth=1;for(const d of drops){if(!still){d.y+=d.v*dt;d.x-=d.v*dt*.16;if(d.y>H){d.y=-20;d.x=rnd()*W*1.2}}x.globalAlpha=d.a;x.beginPath();x.moveTo(d.x,d.y);x.lineTo(d.x-d.l*.16,d.y+d.l);x.stroke()}}
+ }}})();
 // Shrinks the photo so it loads fast and fits in browser storage
 function useImage(file){const u=URL.createObjectURL(file),im=new Image(),say=t=>{if($('bgmsg'))$('bgmsg').textContent=t};say('Loading…');
  im.onload=()=>{const k=Math.min(1,1920/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));const x=c.getContext('2d');x.fillStyle='#1f1f1f';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
@@ -539,9 +555,9 @@ function popup(which){if(which&&dr.run)stop();open=which;for(const k of['wifi','
  }else if(which==='wifi'){const on=navigator.onLine,live=R.filter(b=>!b.off);p.innerHTML=`<h2 id="popt">Connection</h2><div class="kv"><b>This device</b><span>Internet</span><span>${on?'Online':'Offline'}</span><span>Controller</span><span style="text-align:right;max-width:190px;overflow-wrap:anywhere">${padName?esc(padName.replace(/\s*\(.*$/,'').replace(/ Extended Gamepad$/i,'')):'Not detected'}</span></div>${live.map(b=>`<div class="kv"><b>${esc(b.name)}</b><span>Network</span><span>Workshop 2.4 GHz</span><span>Signal at robot</span><span>−54 dBm, strong</span><span>Address</span><span>192.168.1.42</span><span>Delay</span><span>11 ms</span></div>`).join('')}<p class="small" style="padding-bottom:10px">Reported by the robot. Sample data.</p>`;
  }else if(stab==='cards')cardTab();
  else{const row2=(k,t,d)=>`<button class="it" role="switch" id="set-${k}" aria-checked="${SET[k]}"><span><b>${t}</b><span class="small">${d}</span></span><span class="tg"></span></button>`;
-  p.innerHTML=TABS()+`${row2('nums','Battery numbers on every card','Off shows a fill level on smaller cards')}${row2('splash','Splash screen','Plays your logo when the app opens')}<div class="two"><button id="spplay">Play it now</button></div>${installed?'':`<button class="it" role="switch" id="fs" aria-checked="${!!fsEl()}"><span><b>Full screen</b><span class="small" id="fsmsg" aria-live="polite">Hides the bars around the app</span></span><span class="tg"></span></button>`}<div class="pic"><span><b>Background image</b><span class="small" id="bgmsg" aria-live="polite">${bg?'Replaces the large model in the garage':'Use your own photo in place of the large model'}</span></span>${bg?`<span class="th" style="background-image:url(${bg})"></span>`:''}</div><div class="two"><button class="main" id="bgpick">${bg?'Change image':'Choose image'}</button>${bg?'<button id="bgoff">Remove</button>':''}</div>${bg?bgRow('load','Use on the loading screen','Shows behind the tips and progress bar')+bgRow('proj','Use in the project menu','Shows behind the see-through model'):''}<input type="file" id="bgfile" accept="image/*" hidden>`;
-  for(const k in SET)if($('set-'+k))$('set-'+k).onclick=()=>{SET[k]=!SET[k];$('set-'+k).setAttribute('aria-checked',SET[k]);store('garage-set',SET);chrome()};
-  if($('fs'))$('fs').onclick=toggleFs;$('spplay').onclick=splashPlay;tabs();bgWire();$('bgpick').onclick=()=>$('bgfile').click();$('bgfile').onchange=e=>e.target.files[0]&&useImage(e.target.files[0]);if($('bgoff'))$('bgoff').onclick=()=>{bg='';try{localStorage.removeItem('garage-bg')}catch{}draw();popup('gear')};}
+  p.innerHTML=TABS()+`${row2('nums','Battery numbers on every card','Off shows a fill level on smaller cards')}${row2('skyOn','Time of day and weather','Stars, headlights and light rain')}${!SET.skyOn?'':`<div class="sk"><div class="cho" role="group" aria-label="Sky">${['Auto','Day','Night','Rain'].map(x=>`<button data-sky="${x}" aria-pressed="${SET.sky===x}">${x}</button>`).join('')}</div></div>`}${row2('splash','Splash screen','Plays your logo when the app opens')}<div class="two"><button id="spplay">Play it now</button></div>${installed?'':`<button class="it" role="switch" id="fs" aria-checked="${!!fsEl()}"><span><b>Full screen</b><span class="small" id="fsmsg" aria-live="polite">Hides the bars around the app</span></span><span class="tg"></span></button>`}<div class="pic"><span><b>Background image</b><span class="small" id="bgmsg" aria-live="polite">${bg?'Replaces the large model in the garage':'Use your own photo in place of the large model'}</span></span>${bg?`<span class="th" style="background-image:url(${bg})"></span>`:''}</div><div class="two"><button class="main" id="bgpick">${bg?'Change image':'Choose image'}</button>${bg?'<button id="bgoff">Remove</button>':''}</div>${bg?bgRow('load','Use on the loading screen','Shows behind the tips and progress bar')+bgRow('proj','Use in the project menu','Shows behind the see-through model'):''}<input type="file" id="bgfile" accept="image/*" hidden>`;
+  for(const k in SET)if($('set-'+k))$('set-'+k).onclick=()=>{SET[k]=!SET[k];$('set-'+k).setAttribute('aria-checked',SET[k]);store('garage-set',SET);chrome();if(k==='skyOn'){popup('gear');$('set-skyOn').focus({preventScroll:true})}};
+  if($('fs'))$('fs').onclick=toggleFs;$('spplay').onclick=splashPlay;p.querySelectorAll('[data-sky]').forEach(e=>e.onclick=()=>{SET.sky=e.dataset.sky;store('garage-set',SET);p.querySelectorAll('[data-sky]').forEach(x=>x.setAttribute('aria-pressed',x===e))});tabs();bgWire();$('bgpick').onclick=()=>$('bgfile').click();$('bgfile').onchange=e=>e.target.files[0]&&useImage(e.target.files[0]);if($('bgoff'))$('bgoff').onclick=()=>{bg='';try{localStorage.removeItem('garage-bg')}catch{}draw();popup('gear')};}
 }
 for(const k of['wifi','bell','gear'])$(k).onclick=()=>popup(open===k?null:k);
 // A tap outside only closes the panel; it doesn't also press what is underneath
@@ -560,7 +576,6 @@ const splashEnd=()=>{splash.classList.add('bye');spGuard(400)},splashPlay=()=>{s
 splash.addEventListener('animationend',e=>{if(e.target===splash)spDone()});splash.onclick=splashEnd;
 let ld=null,tipN={};
 function launch(part){
- detail=false;
  const b=cur3,on=!b.off,l=TIPS[b.kind],n=tipN[b.kind]=((tipN[b.kind]??-1)+1)%l.length,ms=on?2600:900,t0=performance.now();popup(null);
  $('lname').textContent=b.name;$('lst').className=on?'ok':'';$('lst').lastChild.textContent=on?'Connected':b.own?'Offline mode, not paired':'Offline mode, l'+b.on.split(', l')[1];
  $('ltip').children[0].textContent=l[n][0];$('ltip').children[1].textContent=l[n][1];$('load').classList.add('go');$('load').setAttribute('aria-hidden','false');$('lcan').focus({preventScroll:true});
@@ -591,7 +606,7 @@ function step(d){leave(()=>step1(d))}
 function step1(d){const o=order(),i=o.indexOf(sel);sel=o[(i+d+o.length)%o.length];if(i<0)sel=o[0];draw();$('diag').scrollTop=0}
 // Drive. Everything shown is what the car reports (dr.act), not what was asked for (dr.cmd).
 const dr={run:false,gear:1,steer:0,thr:0,cmd:0,act:0,v:0,X:0,Z:0,h:0,far:0,temp:46,note:''},keys=new Set(),touch={};
-const canDrive=b=>b.kind==='car'||b.kind==='bot',TABV=()=>canDrive(cur3)?['drive','over','diag','cfg']:['over','diag','cfg'];
+const canDrive=b=>b.kind==='car'||b.kind==='bot',TABV=()=>canDrive(cur3)?['drive','over','cfg']:['over','cfg'];
 const stop=note=>{dr.run=false;dr.thr=dr.steer=0;keys.clear();for(const k in touch)delete touch[k];$('stk1').hidden=$('stk2').hidden=true;dr.note=note||'';dgo()};
 const start=()=>{if(cur3.off||view!=='drive')return;const tip=pdrive?'':matchMedia('(pointer:coarse)').matches?'Left thumb steers, right thumb drives':'Arrow keys to drive, space to stop';dr.note=tip;dr.run=true;dgo();setTimeout(()=>{if(dr.note===tip)dr.note=''},2600)};
 const dgo=()=>{dgo2();chrome()};
@@ -632,6 +647,7 @@ addEventListener('keydown',e=>{if(view!=='drive'||open||ld||e.target.tagName==='
 addEventListener('keyup',e=>keys.delete(e.key.length===1?e.key.toLowerCase():e.key));
 // Leaving the app always stops the motors
 addEventListener('visibilitychange',()=>{if(document.hidden&&dr.run)stop('Stopped because you left the app')});addEventListener('blur',()=>{if(dr.run)stop('Stopped because you left the app')});
+$('diag').addEventListener('animationend',e=>e.target.classList.remove('grow'));
 const go=v=>v===view?0:leave(()=>go1(v)),go1=v=>{if(view==='drive')stop();if(v==='drive'){sel=null;dr.note='';Object.assign(dr,{act:0,v:0,cmd:0})}view=v;draw()};
 // One set of actions for touch, keyboard and controller
 function act(k){
@@ -643,15 +659,15 @@ function act(k){
  if(view==='drive'&&/^(left|right|up|down)$/.test(k))return;
  if(view==='cfg'){if(draft&&/^(left|right|up|down)$/.test(k))return nudge(k);if(k==='a')return after?saveCfg():draft?saveCfg():editCfg();if(k==='b'&&draft)return after?(after=null,config()):dirty()?leave(cancelCfg):cancelCfg();if(k==='up'||k==='down')return $('diag').scrollBy({top:k==='up'?-120:120})}
  if(k==='left'||k==='right'){const d=k==='left'?-1:1;view==='home'?pick(ri+d):step(d)}
- else if(k==='up'||k==='down'){if(view==='over'&&detail)$('mid')?.scrollBy({top:k==='up'?-90:90,behavior:still?'auto':'smooth'});if(view==='diag')$('diag').scrollBy({top:k==='up'?-160:160,behavior:still?'auto':'smooth'})}
- else if(view==='drive'&&k==='gu')gear(1);else if(view==='drive'&&k==='gd')gear(-1);else if(k==='x'){if(dr.run)stop();else if(view==='over'&&sel)details(!detail)}
- else if(k==='a'){if(view==='drive')start();else if(view==='home')launch();else if(view==='over'){if(!sel)step(1);else{view='diag';draw()}}else $('sweep')?.click()}
+ else if(k==='up'||k==='down'){if(view==='diag')$('diag').scrollBy({top:k==='up'?-160:160,behavior:still?'auto':'smooth'})}
+ else if(view==='drive'&&k==='gu')gear(1);else if(view==='drive'&&k==='gd')gear(-1);else if(k==='x'){if(dr.run)stop();else if((view==='over'||view==='diag')&&sel)go('cfg')}
+ else if(k==='a'){if(view==='drive')start();else if(view==='home')launch();else if(view==='over'){if(!sel)step(1);else{view='diag';draw();const g=$('diag');g.scrollTop=0;g.classList.remove('grow');void g.offsetWidth;g.classList.add('grow')}}else $('sweep')?.click()}
  else if(k==='b'){if(view==='drive'){if(dr.run)return stop();view='home'}else if(view==='diag'||view==='cfg'){view='over';draft=null}else if(view==='over'){if(sel)sel=null;else view='home'}draw()}
- else if((k==='lb'||k==='rb')&&view!=='home'&&!dr.run){const l=TABV();go(l[Math.max(0,Math.min(l.length-1,l.indexOf(view)+(k==='lb'?-1:1)))])}
+ else if((k==='lb'||k==='rb')&&view!=='home'&&!dr.run){const l=TABV();go(l[Math.max(0,Math.min(l.length-1,l.indexOf(view==='diag'?'over':view)+(k==='lb'?-1:1)))])}
 }
 $('row').onclick=e=>{if(performance.now()-dragged<120)return;const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;i===ri?act('a'):pick(i)};
 $('parts').onclick=e=>{const k=e.target.dataset.k;if(k&&k!==sel)leave(()=>{sel=k;draw();$('diag').scrollTop=0})};
-$('back').onclick=()=>leave(()=>{stop();view='home';sel=null;draw()});for(const v of['drive','over','diag','cfg'])$('n-'+v).onclick=()=>go(v);
+$('back').onclick=()=>leave(()=>{stop();view='home';sel=null;draw()});for(const v of['drive','over','cfg'])$('n-'+v).onclick=()=>go(v);
 $('call').onclick=()=>{sel=fault().part;draw()};$('scene').onchange=e=>{scene=e.target.value;sel=null;draw();$('diag').scrollTop=0};
 addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||(e.target.tagName==='INPUT'&&e.key!=='Escape')||(!$('add').hidden&&e.key!=='Escape'))return;const k={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',Escape:'b',q:'lb',e:'rb'}[e.key]||(e.key==='Enter'&&e.target.tagName!=='BUTTON'?'a':0);if(k){e.preventDefault();act(k)}});
 const ro=new ResizeObserver(()=>view==='diag'&&plot(cur));ro.observe($('diag'));
@@ -669,14 +685,14 @@ const pads=()=>{let g=null;try{g=[...navigator.getGamepads()].find(Boolean)}catc
 try{
  const c=$('gl'),r=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true});r.outputEncoding=THREE.sRGBEncoding;
  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,100),V=(x,y,z)=>new THREE.Vector3(x,y,z);
- sc.add(new THREE.HemisphereLight(0xffffff,0x3a383c,.75));const key=new THREE.DirectionalLight(0xffffff,.8);key.position.set(3,6,4);sc.add(key);
- const solid={value:1};// 1 = painted, 0 = x-ray
- const glass=(b,e,paint,accent=0,kind=0)=>new THREE.ShaderMaterial({transparent:true,side:THREE.DoubleSide,uniforms:{s:solid,b:{value:b},e:{value:e},k:{value:kind},p:{value:new THREE.Color(paint)},a:{value:new THREE.Color(accent)}},
+ const hemi=new THREE.HemisphereLight(0xffffff,0x3a383c,.75);sc.add(hemi);const key=new THREE.DirectionalLight(0xffffff,.8);key.position.set(3,6,4);sc.add(key);
+ const solid={value:1},lum={value:1};// 1 = painted, 0 = x-ray
+ const glass=(b,e,paint,accent=0,kind=0)=>new THREE.ShaderMaterial({transparent:true,side:THREE.DoubleSide,uniforms:{s:solid,u:lum,b:{value:b},e:{value:e},k:{value:kind},p:{value:new THREE.Color(paint)},a:{value:new THREE.Color(accent)}},
   vertexShader:'varying vec3 n;varying vec3 v;varying vec3 o;varying vec3 m;void main(){vec4 q=modelViewMatrix*vec4(position,1.);n=normalMatrix*normal;m=normal;o=position;v=-q.xyz;gl_Position=projectionMatrix*q;}',
-  fragmentShader:`uniform float s,b,e,k;uniform vec3 p,a;varying vec3 n,v,o,m;void main(){vec3 N=normalize(n),E=normalize(v);if(dot(N,E)<0.)N=-N;float f=1.-dot(N,E);
+  fragmentShader:`uniform float s,b,e,k,u;uniform vec3 p,a;varying vec3 n,v,o,m;void main(){vec3 N=normalize(n),E=normalize(v);if(dot(N,E)<0.)N=-N;float f=1.-dot(N,E);
    vec3 L=normalize(vec3(.35,.85,.5));float d=max(dot(N,L),0.),h=pow(max(dot(N,normalize(L+E)),0.),50.);vec3 col=p;float g=0.;
    if(k>.5){if(abs(o.z)>.12&&abs(o.z)<.24)col=a;if(k<1.5&&o.y>1.1&&abs(m.y)<.86){col=vec3(.05,.055,.07);g=.5;}}
-   col=col*(.3+.75*d)+h*.5+pow(f,3.)*(.22+g*.5);gl_FragColor=mix(vec4(vec3(.86,.85,.87),b+e*pow(f,2.2)),vec4(col,1.),s);}`});
+   col=col*(.3+.75*d)+h*.5+pow(f,3.)*(.22+g*.5);col*=u;gl_FragColor=mix(vec4(vec3(.86,.85,.87),b+e*pow(f,2.2)),vec4(col,1.),s);}`});
  const skins=[],lns=[];let made=null;
  const box=(a,b,d)=>new THREE.BoxGeometry(a,b,d),cyl=(a,b,n=28)=>new THREE.CylinderGeometry(a,a,b,n),H=Math.PI/2;
  const kit=b=>{made=b;const g=b.g=new THREE.Group();g.visible=false;sc.add(g);b.parts={};b.mats={};b.tick=[];
@@ -733,6 +749,14 @@ try{
  const bend=(m,deg,side,dir)=>{const t=Math.tan((deg||.01)*Math.PI/180)/2.7,p=m.geometry.attributes.position,F=dir<0?-.95:3.62;for(let i=0;i<PN;i++){const a=dir*(.12+i/(PN-1)*2.1)*t,cs=Math.cos(a),sn=Math.sin(a);for(const j of[0,1]){const o=side*.82+(j-.5)*.075;p.setXYZ(i*2+j,-1.35+sn/t+cs*F-sn*o,.02,(1-cs)/t+sn*F+cs*o)}}p.needsUpdate=true};
  const ground=()=>{const p=dots.geometry.attributes.position,G=.75,ax=dr.X-1.35*0,az=dr.Z,i0=Math.round(ax/G),j0=Math.round(az/G),c=Math.cos(dr.h),s=Math.sin(dr.h);let n=0;for(let i=-8;i<=8;i++)for(let j=-8;j<=8;j++){const x=(i0+i)*G-ax,z=(j0+j)*G-az;p.setXYZ(n++,-1.35+x*c+z*s,.01,-x*s+z*c)}p.needsUpdate=true;
   const d=dr.gear<0?-1:1;ribs.forEach((m,i)=>bend(m,dr.act,i?1:-1,d));const ask=Math.abs(dr.cmd-dr.act)>6;asks.forEach((m,i)=>{m.visible=ask;if(ask)bend(m,dr.cmd,i?1:-1,d)});ribs.forEach(m=>m.visible=!cur3.off&&cur3.kind==='car')};
+ // headlights: glowing lenses, a soft halo, faint beams and light on the ground
+ const lamps=new THREE.Group();KIND.car.g.add(lamps);{const tex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));return new THREE.CanvasTexture(c)};
+  const halo=tex(128,128,g=>{const q=g.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,'rgba(255,250,235,1)');q.addColorStop(.18,'rgba(255,246,222,.55)');q.addColorStop(1,'rgba(255,240,205,0)');g.fillStyle=q;g.fillRect(0,0,128,128)});
+  const pool=tex(256,256,g=>{for(let i=0;i<256;i++){const t=i/255,q=g.createLinearGradient(0,0,0,256),w=.1+.38*t,a=.36*Math.pow(1-t,1.3)*Math.min(1,t*7);q.addColorStop(Math.max(0,.5-w),'rgba(255,244,214,0)');q.addColorStop(.5,`rgba(255,244,214,${a})`);q.addColorStop(Math.min(1,.5+w),'rgba(255,244,214,0)');g.fillStyle=q;g.fillRect(i,0,1,256)}});
+  for(const z of[-.5,.5]){const l=new THREE.Mesh(new THREE.SphereGeometry(1,20,12),new THREE.MeshBasicMaterial({color:0xfffbef,transparent:true}));l.scale.set(.07,.075,.17);l.position.set(2.24,.69,z);l.renderOrder=7;lamps.add(l);
+   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:halo,transparent:true,depthWrite:false,depthTest:false,opacity:.75}));s.scale.set(.8,.8,1);s.position.set(2.32,.69,z);s.renderOrder=8;lamps.add(s);
+   const b=new THREE.Mesh(new THREE.ConeGeometry(.62,3.4,40,1,true),new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,vertexShader:'varying float q;varying vec3 n,v;void main(){q=uv.y;vec4 p=modelViewMatrix*vec4(position,1.);n=normalMatrix*normal;v=-p.xyz;gl_Position=projectionMatrix*p;}',fragmentShader:'varying float q;varying vec3 n,v;void main(){float f=abs(dot(normalize(n),normalize(v)));gl_FragColor=vec4(1.,.96,.85,.11*pow(q,1.6)*pow(f,1.4));}'}));b.rotation.z=Math.PI/2+.09;b.position.set(3.93,.55,z);b.renderOrder=7;lamps.add(b)}
+  const p=new THREE.Mesh(new THREE.PlaneGeometry(5.6,4.4),new THREE.MeshBasicMaterial({map:pool,transparent:true,depthWrite:false}));p.rotation.x=-H;p.position.set(5,.012,0);lamps.add(p)}
  // soft contact shadow
  const sh=document.createElement('canvas');sh.width=sh.height=128;const x2=sh.getContext('2d'),gr=x2.createRadialGradient(64,64,8,64,64,64);gr.addColorStop(0,'rgba(0,0,0,.6)');gr.addColorStop(1,'rgba(0,0,0,0)');x2.fillStyle=gr;x2.fillRect(0,0,128,128);
  const fl=new THREE.Mesh(new THREE.PlaneGeometry(6,3.6),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sh),transparent:true,depthWrite:false}));fl.rotation.x=-H;sc.add(fl);
@@ -743,11 +767,11 @@ try{
  let W=1,h=1,yaw=.72,pitch=.32,drag=null,touched=still,look=V(0,.6,0),st=0,sol=1,rg=null,flat=false;
  const size=()=>{W=$('app').clientWidth;h=$('app').clientHeight;if(!W||!h)return;r.setSize(W,h,false);cam.aspect=W/h;rg=null};const so=new ResizeObserver(size);so.observe($('app'));
  // card art, rendered from the same models in the project's color
- const shot=b=>{if(!b.g)return;for(const k in KIND)KIND[k].g.visible=KIND[k].g===b.g;b.accent.set(b.c[0]);for(const k in b.mats)for(const m of b.mats[k]){m.material.color.set(m.userData.c);m.material.emissiveIntensity=0}
+ const shot=b=>{if(!b.g)return;lamps.visible=false;lum.value=1;hemi.intensity=.75;key.intensity=.8;for(const k in KIND)KIND[k].g.visible=KIND[k].g===b.g;b.accent.set(b.c[0]);for(const k in b.mats)for(const m of b.mats[k]){m.material.color.set(m.userData.c);m.material.emissiveIntensity=0}
   r.setPixelRatio(1);r.setSize(640,360,false);cam.clearViewOffset();cam.aspect=16/9;cam.updateProjectionMatrix();paint(1);cam.position.set(4.7,2.9,6.1);cam.lookAt(.1,b.kind==='drone'?.85:.5,0);r.render(sc,cam);b.pic=c.toDataURL('image/png')};
  art=b=>{shot(b);r.setPixelRatio(Math.min(devicePixelRatio,2));size()};R.forEach(art);draw();
  const region=()=>{const n=W<=640; // x centre, y centre, width, height
-  if(view==='home')return n?[W/2,(230+h-210)/2,W*1.05,h-440]:[W*.7,h*.36,W*.58,h*.7];
+  if(view==='home')return n?[W/2,(230+h-210)/2,W*1.05,h-440]:[W*.665,h*.37,W*.49,h*.66];
   if(view==='drive')return n?[W/2,(262+h-150)/2,W*.7,h-420]:[W/2,(62+h)/2+8,W*.34,h-74];
   if(view==='over'){const s=$('sheet').offsetHeight;return n?[W/2,(110+h-s)/2,W-20,h-s-150]:[(W-290)/2,h*.54,W-330,h-110]}
   if(n)return[W/2,182,W*1.02,236];
@@ -761,8 +785,8 @@ try{
   let id=ray.intersectObjects(Object.values(cur3.mats).flat())[0]?.object.userData.id;if(!id){let best=34;for(const k in cur3.parts){const[a,d]=scr(k),m=Math.hypot(a-x,d-y);if(m<best){best=m;id=k}}}
   if(id&&id!==sel)leave(()=>{sel=id;draw()});else if(!id&&view==='over'){sel=null;draw()}};
  const pink=new THREE.Color(0xff3d66).convertSRGBToLinear(),amber=new THREE.Color(0xff7a0a).convertSRGBToLinear(),ember=new THREE.Color(0xff4526).convertSRGBToLinear(),white=new THREE.Color(0xffffff),col=new THREE.Color();
- let last=0;const frame=now=>{requestAnimationFrame(frame);pads();if(view==='diag'&&W<=640)return;
-  const dt=Math.min(.05,(now-last)/1000);last=now;const f=fault(),home=view==='home',k=still?1:1-Math.exp(-dt*5);
+ let last=0;const frame=now=>{requestAnimationFrame(frame);pads();
+  const dt=Math.min(.05,(now-last)/1000);last=now;const f=fault(),home=view==='home';sky.draw(now,home&&SET.skyOn);const nite=home&&SET.skyOn?skyNow():'';lamps.visible=nite==='Night'||nite==='Rain';const want2=nite==='Night'?.7:nite==='Rain'?.88:1;lum.value+=(want2-lum.value)*(still?1:.08);hemi.intensity=.75*lum.value;key.intensity=.8*lum.value;const k=still?1:1-Math.exp(-dt*5);
   for(const q in KIND)KIND[q].g.visible=KIND[q].g===cur3.g;
   if(!cur3.g||(home&&bg)){for(const q in KIND)KIND[q].g.visible=false;fl.visible=false;sol=1;r.render(sc,cam);$('wire').innerHTML='';return}fl.visible=true;cur3.accent.set(cur3.c[0]);if(!still)cur3.tick.forEach(t=>t(dt,now));
   const drv=view==='drive';if(drv){driveStep(dt,pdrive);flat=true;touched=still;yaw+=(-Math.PI/2+Math.PI*2*Math.round((yaw+Math.PI/2)/(Math.PI*2))-yaw)*k;pitch+=(1.54-pitch)*k;ground()}
