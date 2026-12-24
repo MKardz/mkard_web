@@ -73,7 +73,7 @@ if(on)document.getElementById('splash').classList.add('play')}
 <div id="app"><div id="wash"></div><div id="bg"></div><canvas id="sky"></canvas><div id="bgp"></div><canvas id="gl"></canvas><svg id="wire" aria-hidden="true"></svg>
 
 <style>
-#pill{position:absolute;right:calc(20px + var(--sr));top:calc(14px + var(--st));display:flex;align-items:center;gap:10px;background:rgba(24,24,25,.78);border-radius:16px;padding:5px 13px;font-size:14px;z-index:2}
+#pill{position:absolute;right:calc(20px + var(--sr));top:calc(8px + var(--st));height:44px;display:flex;align-items:center;gap:10px;background:rgba(24,24,25,.78);border-radius:16px;padding:5px 13px;font-size:14px;z-index:2}
 #pill svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #home{--big:clamp(118px,33vh,220px);--low:calc(var(--big)*.6);--name:36px;--at:32px}
 #hero{position:absolute;left:32px;top:32px;max-width:min(46vw,460px)}
@@ -114,7 +114,7 @@ if(on)document.getElementById('splash').classList.add('play')}
 #pill button{position:relative;width:40px;padding:0;margin:-5px 0;display:grid;place-items:center;border-radius:14px}#pill button[aria-expanded=true]{background:rgba(255,255,255,.18)}
 #pill{padding-right:5px}#pill #wifi{margin-left:-8px;margin-right:-6px}#pill #bell{margin-left:-6px}#pill #gear{margin-left:-8px}
 #cnt{position:absolute;right:2px;top:5px;min-width:17px;height:17px;border-radius:9px;background:var(--bad);color:#26060d;font-size:12px;line-height:17px;font-weight:700;text-align:center}
-#pop{position:absolute;right:calc(20px + var(--sr));top:calc(62px + var(--st));width:min(360px,calc(100% - 40px));max-height:calc(100% - 76px - var(--st) - var(--sb));overflow-y:auto;background:#2b2b2d;border-radius:20px;padding:18px 20px 12px;z-index:4;box-shadow:0 14px 40px rgba(0,0,0,.5);transform-origin:85% 0;animation:pop .16s ease-out}
+#pop{position:absolute;right:calc(20px + var(--sr));top:calc(58px + var(--st));width:min(360px,calc(100% - 40px));max-height:calc(100% - 72px - var(--st) - var(--sb));overflow-y:auto;background:#2b2b2d;border-radius:20px;padding:18px 20px 12px;z-index:4;box-shadow:0 14px 40px rgba(0,0,0,.5);transform-origin:85% 0;animation:pop .16s ease-out}
 @keyframes pop{from{opacity:0;transform:scale(.94)}}
 #pop h2{font-size:22px;margin-bottom:8px}
 #pop .it{display:flex;width:100%;align-items:center;gap:12px;text-align:left;padding:11px 0;border-top:1px solid var(--line);min-height:56px}
