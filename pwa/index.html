@@ -41,6 +41,7 @@ html #dspd,html #dthr,html #dgear{left:var(--g)}html #dst,html #dgo{right:var(--
 #look{position:absolute;left:20px;bottom:20px;display:flex;align-items:center;gap:2px;background:rgba(24,24,25,.82);border-radius:16px;padding:4px;pointer-events:auto;z-index:1}#look[hidden]{display:none}#look button{height:40px;min-height:0;padding:0 14px;border-radius:12px;background:none;color:var(--mute);font-weight:500;font-size:15px}#look [aria-pressed=true]{background:#fff;color:#161518}#look .key{margin:0 4px 0 8px}@media(min-width:641px){html #look{left:var(--g)}}@media(max-width:640px){#look{left:auto;right:12px;bottom:auto;top:68px}}
 /* Config panel: four fifths as wide as the Status one */
 @media(min-width:641px){#diag.cfgv{width:calc(49.6% + (var(--g) + 8px)*.2)}}
+@media(max-width:640px){html #dgear{gap:4px}html #dgear button{width:40px;min-width:0}#drive #dgo{width:min(170px,calc(100% - 226px))}}
 #wake{position:fixed;inset:0;width:100%;height:100%;border:0;border-radius:0;padding:0;background:rgba(12,12,13,.62);z-index:40;display:grid;place-items:center;color:#fff;pointer-events:auto;animation:wk .25s}#wake[hidden]{display:none}#wake>span{display:grid;justify-items:center;gap:4px;background:#2b2b2d;border-radius:20px;padding:20px 30px 22px;box-shadow:0 14px 40px rgba(0,0,0,.5);font-size:17px}#wake svg{width:40px;height:40px;margin-bottom:4px;fill:none;stroke:#c8f031;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}#wake:focus-visible{outline:0}@keyframes wk{from{opacity:0}}
 </style></head><body>
 <style>
@@ -214,7 +215,7 @@ ol{margin:0;padding:0;list-style:none}ol li{padding:12px 0;border-top:1px solid 
 <div id="drive" hidden><div id="dpad"></div><button id="dspd" aria-label="Speed, hold to change units"><b>0.0</b><span class="small">mph</span></button><div id="dunit" role="group" aria-label="Speed units" hidden><button data-u="mph">mph</button><button data-u="kph">km/h</button><button data-u="ms">m/s</button></div><div id="dthr"><span class="small">Throttle</span><div><i></i></div></div>
 <div id="dst"><div><span class="small">Link</span><span><i></i><b id="d-l"></b></span></div><div><span class="small">Battery</span><b id="d-b"></b></div><div><span class="small">Motor</span><b id="d-m"></b></div><div><span class="small">Steering</span><b id="d-s"></b></div></div>
 <div id="dmsg" role="status"></div><div class="stk" id="stk1" hidden><i></i></div><div class="stk" id="stk2" hidden><i></i></div>
-<div id="dgear" role="group" aria-label="Gear"><button data-g="-1" aria-label="Reverse">R</button><button data-g="0" aria-label="Neutral">N</button><button data-g="1" aria-label="Drive">D</button></div><button id="dgo"></button></div>
+<div id="dgear" role="group" aria-label="Gear"><button data-g="-1" aria-label="Reverse">R</button><button data-g="0" aria-label="Neutral">N</button><button data-g="1" aria-label="Drive">D</button><button data-g="2" aria-label="Automatic">A</button></div><button id="dgo"></button></div>
 <div id="diag" hidden><div id="parts" role="group" aria-label="Parts"></div><div id="body"></div>
 <div id="temp"><h3>Simulated condition <span>Temporary</span></h3><p class="small">For testing the design until a real robot is connected. It changes what the car reports on every tab.</p><select id="scene" aria-label="Simulated condition"><option value="jam">Servo jammed</option><option value="plug">Servo unplugged</option><option value="hot">Motor overheating</option><option value="ok">All healthy</option></select></div></div>
 </section>
@@ -488,7 +489,7 @@ const rowo=new ResizeObserver(()=>lay());rowo.observe(row);
 function choose(i){slide=Math.sign(i-ri);const f=row.contains(document.activeElement);ri=i;cur3=R[i];sel=null;draw();if(f)$('k'+i).focus({preventScroll:true})}
 function pick(i){i=Math.max(0,Math.min(R.length-1,i));if(i!==ri)choose(i);glide(i)}
 // Notifications and settings
-const SET={nums:false,splash:true,sky:'Auto',skyOn:true,unit:'mph',bgOn:true,bgBr:100,stGhost:true};
+const SET={nums:false,splash:true,sky:'Auto',skyOn:true,unit:'mph',auto:false,bgOn:true,bgBr:100,stGhost:true};
 // The connected controller's name, and whether it is a PlayStation one (054c is Sony's USB id)
 let padName='',isPS=false;const PSRE=/054c|playstation|dualsense|dualshock|^wireless controller/i;
 let bg='';try{bg=localStorage.getItem('garage-bg')||'';if(!bg.startsWith('data:image/'))bg=''}catch{}
@@ -643,7 +644,7 @@ function step1(d){const o=order(),i=o.indexOf(sel);sel=o[(i+d+o.length)%o.length
 const dr={run:false,gear:1,steer:0,thr:0,cmd:0,act:0,v:0,X:0,Z:0,h:0,far:0,temp:46,note:''},keys=new Set(),touch={};
 const canDrive=b=>b.kind==='car'||b.kind==='bot',TABV=()=>canDrive(cur3)?['drive','over','cfg']:['over','cfg'];
 const stop=note=>{dr.run=false;dr.thr=dr.steer=0;keys.clear();for(const k in touch)delete touch[k];$('stk1').hidden=$('stk2').hidden=true;dr.note=note||'';dgo()};
-const start=()=>{if(cur3.off||view!=='drive')return;const tip=pdrive?'':matchMedia('(pointer:coarse)').matches?'Left thumb drives, right thumb steers':'Arrow keys to drive, space to stop';dr.note=tip;dr.run=true;dgo();setTimeout(()=>{if(dr.note===tip)dr.note=''},2600)};
+const start=()=>{if(cur3.off||view!=='drive')return;dr.run=true;dgo();say(driveTip())};
 const dgo=()=>{dgo2();$('drive').classList.toggle('run',dr.run);if(dr.run)units(false);chrome()};
 // Speed is kept in mph everywhere and only converted when shown
 const UN={mph:[1,'mph'],kph:[1.609344,'km/h'],ms:[.44704,'m/s']},spd=v=>v*UN[SET.unit][0],spdT=v=>spd(v).toFixed(SET.unit==='ms'?1:0)+' '+UN[SET.unit][1];
@@ -655,17 +656,28 @@ function units(on){const m=$('dunit');if(on){const a=$('dspd');m.style.setProper
  e.onclick=v=>{if(!v.detail&&!dr.run){units(true);$('dunit').querySelector('[aria-pressed=true]').focus()}};
  $('dunit').onclick=v=>{const u=v.target.dataset.u;if(!u)return;SET.unit=u;store('garage-set',SET);units(false)};
  addEventListener('pointerdown',v=>{if(!$('dunit').hidden&&!$('dunit').contains(v.target))units(false)},true)}
-const gear=g=>{if(cur3.off)return;if(Math.abs(dr.v)>.6&&g*dr.gear<0){dr.note='Stop before changing direction';return}dr.note='';dr.gear=g;document.querySelectorAll('#dgear button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===g))};
+// Gears: R, N, D, and A. A picks the direction itself: forward input drives forward, backward input brakes, then reverses.
+const TOUCH=()=>matchMedia('(pointer:coarse)').matches,driveTip=()=>dr.auto?pdrive?'Right trigger forward, left trigger back':TOUCH()?'Up is forward, down is back, let go to stop':'W forward, S back, space to stop':pdrive?'':dr.gear<0?TOUCH()?'Slide down to reverse, up to brake':'Down arrow to reverse, up to brake':TOUCH()?'Left thumb drives, right thumb steers':'Arrow keys to drive, space to stop';
+const say=t=>{dr.note=t;if(t)setTimeout(()=>{if(dr.note===t)dr.note=''},2600)};
+const gear=(g,quiet)=>{if(cur3.off&&!quiet)return;const a=g===2;if(!a&&Math.abs(dr.v)>.6&&g*dr.gear<0){dr.note='Stop before changing direction';return}
+ const was=dr.sel;dr.note='';if(g!==was)dr.hold=true;// an input still held from the last gear must be let go first
+ dr.sel=g;dr.auto=a;dr.gear=a?dr.gear||1:g;if(!quiet){if(SET.auto!==a){SET.auto=a;store('garage-set',SET)}if(g!==was&&(a||g<0))say(driveTip())}
+ document.querySelectorAll('#dgear button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===g))};
 const put=(id,t)=>{const e=$(id);if(e.textContent!==t)e.textContent=t};
 // One step of the made-up car. In the real app, v, act and temp come from the ESP32 instead.
 function driveStep(dt,pad){
  const live=!cur3.off,sc=cur3.id==='car'?scene:'ok',K=(a,b)=>keys.has(a)||keys.has(b)?1:0;
  let s=0,t=0;
- if(dr.run){s=pad?.s||touch.s?.v||K('ArrowRight','d')-K('ArrowLeft','a');t=pad?.t||touch.t?.v||K('ArrowUp','w')-K('ArrowDown','s')}
+ if(dr.run){s=pad?.s||touch.s?.v||K('ArrowRight','d')-K('ArrowLeft','a');// In reverse, pulling down (or the down key) goes and pushing up brakes. Triggers keep their meaning.
+  const u=touch.t?.v||K('ArrowUp','w')-K('ArrowDown','s'),still0=Math.abs(dr.v)<.3;
+  if(dr.auto){const q=pad?.t||u;if(!dr.hold&&still0&&Math.abs(q)>.1)dr.gear=q<0?-1:1;t=q*dr.gear;dr.idle=still0&&!q?(dr.idle||0)+dt:0;if(dr.idle>1.5)dr.gear=1}
+  else t=pad?.t||(dr.gear<0?-1:1)*u;
+  if(dr.hold){if(Math.abs(t)<.1)dr.hold=false;t=0}}
+ if(dr.auto&&!dr.run&&Math.abs(dr.v)<.3)dr.gear=1;
  dr.steer+=(s-dr.steer)*Math.min(1,dt*12);dr.thr=t;{const c=conf(cur3,'servo');dr.cmd=dr.steer*((dr.steer<0?c.left:c.right)||25)}const mc=conf(cur3,'motor');
  let want=dr.cmd;if(sc==='jam')want=Math.min(want,4);if(sc==='plug')want=0;
  dr.act+=Math.max(-160*dt,Math.min(160*dt,want-dr.act));
- const max=(sc==='jam'||sc==='plug'?Math.min(3,mc.top||3):sc==='hot'?Math.min(5,mc.top||12):mc.top||12)*(dr.gear<0?.4:1),go=dr.run?Math.max(0,t)*max*dr.gear:0,rate=t<0||!dr.run?14:Math.abs(go)>Math.abs(dr.v)?({Gentle:3,Quick:11}[mc.acc]||6):4;
+ const max=(sc==='jam'||sc==='plug'?Math.min(3,mc.top||3):sc==='hot'?Math.min(5,mc.top||12):mc.top||12)*(dr.gear<0?.4:1),go=dr.run?Math.max(0,t)*max*dr.gear:0,rate=t<0||!dr.run?14:dr.auto&&Math.abs(t)<.1?10:Math.abs(go)>Math.abs(dr.v)?({Gentle:3,Quick:11}[mc.acc]||6):4;
  dr.v+=Math.max(-rate*dt,Math.min(rate*dt,go-dr.v));
  const m=dr.v*.8*dt;dr.h+=Math.tan(dr.act*Math.PI/180)/2.95*m;dr.X+=Math.cos(dr.h)*m;dr.Z+=Math.sin(dr.h)*m;dr.far+=m;
  dr.temp+=((sc==='hot'?94:46+Math.abs(dr.v)*1.1)-dr.temp)*Math.min(1,dt*.4);
@@ -677,11 +689,11 @@ function driveStep(dt,pad){
  if(!msg){if(!live)msg=cur3.own?'Pair this robot to drive it':'Offline. Driving needs a live link';
   else if(off){msg=`Steering stuck: asked ${Math.abs(Math.round(dr.cmd))}°, at ${Math.abs(deg)}°`;bad=true}
   else if(f&&(!dr.run||sc==='hot')){msg=sc==='hot'?'Motor hot: limited to '+spdT(5):`${P[f.part].name}: limited to ${spdT(3)}`;bad=true}
-  else if(!dr.run)msg='Press Start to drive';else if(dr.gear<0)msg='Reversing, no rear sensor';else msg=(1.2+2.6*(.5+.5*Math.cos(dr.far/4))).toFixed(1)+' m clear'}
+  else if(!dr.run)msg='Press Start to drive';else if(dr.gear<0&&(!dr.auto||dr.v<-.2))msg='Reversing, no rear sensor';else msg=(1.2+2.6*(.5+.5*Math.cos(dr.far/4))).toFixed(1)+' m clear'}
  put('dmsg',msg);$('dmsg').className=bad?'bad':'';
 }
 const put2=(e,t)=>{if(e.textContent!==t)e.textContent=t};
-$('dgo').onclick=()=>dr.run?stop():start();$('dgear').onclick=e=>{const g=e.target.dataset.g;if(g)gear(+g)};gear(1);
+$('dgo').onclick=()=>dr.run?stop():start();$('dgear').onclick=e=>{const g=e.target.dataset.g;if(g)gear(+g)};dr.gear=1;gear(SET.auto?2:1,true);
 // Thumbs: a stick appears wherever you touch. Left half is throttle (down brakes), right half steers.
 {const pad=$('dpad'),end=e=>{for(const k of['s','t'])if(touch[k]?.id===e.pointerId){delete touch[k];$(k==='s'?'stk1':'stk2').hidden=true}};
 pad.addEventListener('pointerdown',e=>{if(!dr.run||e.button)return;const k=e.clientX<innerWidth/2?'t':'s';if(touch[k])return;pad.setPointerCapture(e.pointerId);touch[k]={id:e.pointerId,x:e.clientX,y:e.clientY,v:0};const q=$(k==='s'?'stk1':'stk2'),r=$('drive').getBoundingClientRect();q.style.left=e.clientX-r.left+'px';q.style.top=e.clientY-r.top+'px';q.firstChild.style.transform='';q.hidden=false});
@@ -707,7 +719,7 @@ function act(k){
  if(k==='y'){if(view==='over'||view==='diag')setGhost(!SET.stGhost);return}
  if(k==='left'||k==='right'){const d=k==='left'?-1:1;view==='home'?pick(ri+d):step(d)}
  else if(k==='up'||k==='down'){if(view==='diag')$('diag').scrollBy({top:k==='up'?-160:160,behavior:still?'auto':'smooth'})}
- else if(view==='drive'&&k==='gu')gear(1);else if(view==='drive'&&k==='gd')gear(-1);else if(k==='x'){if(dr.run)stop();else if((view==='over'||view==='diag')&&sel)go('cfg')}
+ else if(view==='drive'&&(k==='gu'||k==='gd')){const G=[-1,1,2],i=Math.max(0,G.indexOf(dr.sel));gear(G[Math.max(0,Math.min(2,i+(k==='gu'?1:-1)))])}else if(k==='x'){if(dr.run)stop();else if((view==='over'||view==='diag')&&sel)go('cfg')}
  else if(k==='a'){if(view==='drive')start();else if(view==='home')launch();else if(view==='over'){if(!sel)step(1);else{view='diag';draw();const g=$('diag');g.scrollTop=0;g.classList.remove('grow');void g.offsetWidth;g.classList.add('grow')}}else $('sweep')?.click()}
  else if(k==='b'){if(view==='drive'){if(dr.run)return stop();view='home'}else if(view==='diag'||view==='cfg'){view='over';draft=null}else if(view==='over'){if(sel)sel=null;else view='home'}draw()}
  else if((k==='lb'||k==='rb')&&view!=='home'&&!dr.run){const l=TABV();go(l[Math.max(0,Math.min(l.length-1,l.indexOf(view==='diag'?'over':view)+(k==='lb'?-1:1)))])}
