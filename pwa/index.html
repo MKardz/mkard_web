@@ -643,12 +643,12 @@ function step1(d){const o=order(),i=o.indexOf(sel);sel=o[(i+d+o.length)%o.length
 const dr={run:false,gear:1,steer:0,thr:0,cmd:0,act:0,v:0,X:0,Z:0,h:0,far:0,temp:46,note:''},keys=new Set(),touch={};
 const canDrive=b=>b.kind==='car'||b.kind==='bot',TABV=()=>canDrive(cur3)?['drive','over','cfg']:['over','cfg'];
 const stop=note=>{dr.run=false;dr.thr=dr.steer=0;keys.clear();for(const k in touch)delete touch[k];$('stk1').hidden=$('stk2').hidden=true;dr.note=note||'';dgo()};
-const start=()=>{if(cur3.off||view!=='drive')return;const tip=pdrive?'':matchMedia('(pointer:coarse)').matches?'Left thumb steers, right thumb drives':'Arrow keys to drive, space to stop';dr.note=tip;dr.run=true;dgo();setTimeout(()=>{if(dr.note===tip)dr.note=''},2600)};
+const start=()=>{if(cur3.off||view!=='drive')return;const tip=pdrive?'':matchMedia('(pointer:coarse)').matches?'Left thumb drives, right thumb steers':'Arrow keys to drive, space to stop';dr.note=tip;dr.run=true;dgo();setTimeout(()=>{if(dr.note===tip)dr.note=''},2600)};
 const dgo=()=>{dgo2();$('drive').classList.toggle('run',dr.run);if(dr.run)units(false);chrome()};
 // Speed is kept in mph everywhere and only converted when shown
 const UN={mph:[1,'mph'],kph:[1.609344,'km/h'],ms:[.44704,'m/s']},spd=v=>v*UN[SET.unit][0],spdT=v=>spd(v).toFixed(SET.unit==='ms'?1:0)+' '+UN[SET.unit][1];
 function units(on){const m=$('dunit');if(on){const a=$('dspd');m.style.setProperty('--ux',a.offsetLeft+'px');m.style.setProperty('--uy',a.offsetTop+a.offsetHeight+8+'px')}m.hidden=!on;$('dspd').lastChild.textContent=UN[SET.unit][1];m.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===SET.unit))}
-// Press and hold the speed to pick a unit. Only while stopped, because that area steers the car once you are driving.
+// Press and hold the speed to pick a unit. Only while stopped, because that area is the throttle once you are driving.
 {const e=$('dspd');let t=0,x=0,y=0;const off=()=>{clearTimeout(t);e.classList.remove('hold')};
  e.onpointerdown=v=>{if(dr.run||v.button)return;x=v.clientX;y=v.clientY;e.classList.add('hold');t=setTimeout(()=>{off();units(true)},450)};
  e.onpointermove=v=>{if(Math.hypot(v.clientX-x,v.clientY-y)>12)off()};e.onpointerup=e.onpointercancel=e.onpointerleave=off;e.oncontextmenu=v=>v.preventDefault();
@@ -682,9 +682,9 @@ function driveStep(dt,pad){
 }
 const put2=(e,t)=>{if(e.textContent!==t)e.textContent=t};
 $('dgo').onclick=()=>dr.run?stop():start();$('dgear').onclick=e=>{const g=e.target.dataset.g;if(g)gear(+g)};gear(1);
-// Thumbs: a stick appears wherever you touch. Left half steers, right half is throttle (down brakes).
+// Thumbs: a stick appears wherever you touch. Left half is throttle (down brakes), right half steers.
 {const pad=$('dpad'),end=e=>{for(const k of['s','t'])if(touch[k]?.id===e.pointerId){delete touch[k];$(k==='s'?'stk1':'stk2').hidden=true}};
-pad.addEventListener('pointerdown',e=>{if(!dr.run||e.button)return;const k=e.clientX<innerWidth/2?'s':'t';if(touch[k])return;pad.setPointerCapture(e.pointerId);touch[k]={id:e.pointerId,x:e.clientX,y:e.clientY,v:0};const q=$(k==='s'?'stk1':'stk2'),r=$('drive').getBoundingClientRect();q.style.left=e.clientX-r.left+'px';q.style.top=e.clientY-r.top+'px';q.firstChild.style.transform='';q.hidden=false});
+pad.addEventListener('pointerdown',e=>{if(!dr.run||e.button)return;const k=e.clientX<innerWidth/2?'t':'s';if(touch[k])return;pad.setPointerCapture(e.pointerId);touch[k]={id:e.pointerId,x:e.clientX,y:e.clientY,v:0};const q=$(k==='s'?'stk1':'stk2'),r=$('drive').getBoundingClientRect();q.style.left=e.clientX-r.left+'px';q.style.top=e.clientY-r.top+'px';q.firstChild.style.transform='';q.hidden=false});
 pad.addEventListener('pointermove',e=>{for(const k of['s','t']){const o=touch[k];if(o?.id!==e.pointerId)continue;const d=Math.max(-56,Math.min(56,k==='s'?e.clientX-o.x:e.clientY-o.y));o.v=(k==='s'?d:-d)/56;$(k==='s'?'stk1':'stk2').firstChild.style.transform=k==='s'?`translateX(${d}px)`:`translateY(${d}px)`}});
 pad.addEventListener('pointerup',end);pad.addEventListener('pointercancel',end)}
 const DK=/^(Arrow(Up|Down|Left|Right)|[wasd])$/;
